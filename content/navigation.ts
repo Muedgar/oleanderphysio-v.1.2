@@ -13,22 +13,19 @@ export const footerNavigation = [
   {
     title: "Oleander Physio Clinic",
     links: [
-      { label: "Services", href: "/services/" },
       { label: "About", href: "/about/" },
       { label: "Our clinics", href: "/our-clinics/" },
-      { label: "Videos", href: "/videos/" },
       { label: "Partner with us", href: "/foundation/" },
       { label: "Book an appointment", href: "/book/" },
     ],
   },
   {
-    title: "Services",
+    title: "Our services",
     links: [
-      { label: "Sports Rehabilitation", href: "/services/#sports-physiotherapy" },
-      { label: "Neurological Rehabilitation", href: "/services/#neurological-physiotherapy" },
-      { label: "Paediatric Rehabilitation", href: "/services/#paediatric-physiotherapy" },
-      { label: "Sports and event physiotherapy", href: "/sports-events/" },
+      { label: "Clinical services", href: "/services/" },
+      { label: "Sports & event physiotherapy", href: "/sports-events/" },
       { label: "Occupational health & safety and ergonomics", href: "/occupational-health/" },
+      { label: "Health videos", href: "/videos/" },
     ],
   },
   {
