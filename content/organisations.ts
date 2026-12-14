@@ -92,7 +92,7 @@ export type WorkplacePackage = {
 };
 
 export const occupationalHealth = {
-  title: "Occupational health",
+  title: "Occupational health & safety",
   titleLight: "and ergonomics",
   intro:
     "Put your safety policy to work. Occupational health and ergonomics for employers: fewer injuries, fewer sick days, safer work.",

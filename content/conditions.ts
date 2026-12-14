@@ -41,8 +41,8 @@ export const conditions: Condition[] = [
     ],
     seeSoon: urgentLine,
     relatedServices: [
-      { label: "Orthopaedic Physiotherapy", href: "/services/#orthopaedic-physiotherapy" },
-      { label: "Occupational Health and Ergonomics", href: "/services/#occupational-health-ergonomics" },
+      { label: "Musculoskeletal Rehabilitation", href: "/services/#orthopaedic-physiotherapy" },
+      { label: "Workplace Ergonomics", href: "/services/#occupational-health-ergonomics" },
     ],
     videoId: "low-back-pain",
   },
@@ -69,8 +69,8 @@ export const conditions: Condition[] = [
     ],
     seeSoon: urgentLine,
     relatedServices: [
-      { label: "Orthopaedic Physiotherapy", href: "/services/#orthopaedic-physiotherapy" },
-      { label: "Neurological Physiotherapy", href: "/services/#neurological-physiotherapy" },
+      { label: "Musculoskeletal Rehabilitation", href: "/services/#orthopaedic-physiotherapy" },
+      { label: "Neurological Rehabilitation", href: "/services/#neurological-physiotherapy" },
     ],
   },
   {
@@ -97,8 +97,8 @@ export const conditions: Condition[] = [
     seeSoon:
       "Get medical help straight away if you cannot put weight on the leg, the knee looks deformed, or it swells quickly after an injury.",
     relatedServices: [
-      { label: "Sports Physiotherapy", href: "/services/#sports-physiotherapy" },
-      { label: "Orthopaedic Physiotherapy", href: "/services/#orthopaedic-physiotherapy" },
+      { label: "Sports Rehabilitation", href: "/services/#sports-physiotherapy" },
+      { label: "Musculoskeletal Rehabilitation", href: "/services/#orthopaedic-physiotherapy" },
     ],
     videoId: "knee-pain",
   },
@@ -126,8 +126,8 @@ export const conditions: Condition[] = [
     seeSoon:
       "Get medical help straight away after a head injury, a suspected fracture or dislocation, or an injury you cannot put weight on.",
     relatedServices: [
-      { label: "Sports Physiotherapy", href: "/services/#sports-physiotherapy" },
-      { label: "Exercise Therapy and Fitness Conditioning", href: "/services/#exercise-therapy-fitness-conditioning" },
+      { label: "Sports Rehabilitation", href: "/services/#sports-physiotherapy" },
+      { label: "Wellness & Fitness Conditioning", href: "/services/#exercise-therapy-fitness-conditioning" },
     ],
     videoId: "agility-drills",
   },
@@ -155,8 +155,8 @@ export const conditions: Condition[] = [
     seeSoon:
       "A new stroke is an emergency. If someone's face drops, an arm is weak or speech is slurred, get emergency help straight away.",
     relatedServices: [
-      { label: "Neurological Physiotherapy", href: "/services/#neurological-physiotherapy" },
-      { label: "Geriatric Physiotherapy", href: "/services/#geriatric-physiotherapy" },
+      { label: "Neurological Rehabilitation", href: "/services/#neurological-physiotherapy" },
+      { label: "Geriatric Rehabilitation", href: "/services/#geriatric-physiotherapy" },
     ],
   },
   {
@@ -183,8 +183,8 @@ export const conditions: Condition[] = [
     seeSoon:
       "Get medical help straight away if neck pain follows an accident, or comes with fever, severe headache, or numbness or weakness in the arms.",
     relatedServices: [
-      { label: "Occupational Health and Ergonomics", href: "/services/#occupational-health-ergonomics" },
-      { label: "Orthopaedic Physiotherapy", href: "/services/#orthopaedic-physiotherapy" },
+      { label: "Workplace Ergonomics", href: "/services/#occupational-health-ergonomics" },
+      { label: "Musculoskeletal Rehabilitation", href: "/services/#orthopaedic-physiotherapy" },
     ],
     videoId: "tech-neck",
   },

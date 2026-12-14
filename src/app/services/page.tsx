@@ -163,7 +163,7 @@ export default function Services() {
               },
               {
                 href: "/occupational-health/",
-                title: "Occupational health and ergonomics",
+                title: "Occupational health & safety and ergonomics",
                 body: "Workplace assessments, staff training and corporate wellness. Start with a pilot.",
               },
             ].map((item, index) => (
