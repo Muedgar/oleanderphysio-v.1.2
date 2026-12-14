@@ -79,6 +79,10 @@ export default function Footer() {
             <span>{siteConfig.tagline}</span>
           </p>
         </div>
+
+        <p className="mt-8 text-center text-[11px] italic text-white/25 transition-colors hover:text-white/60">
+          &ldquo;Commit to the LORD whatever you do, and he will establish your plans.&rdquo; Proverbs 16:3 (NIV)
+        </p>
       </div>
     </footer>
   );
