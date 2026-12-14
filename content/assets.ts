@@ -7,9 +7,9 @@ export const brandAssets = {
 export const serviceImages = {
   sportsPhysiotherapy: "/images/services/sports-physiotherapy.jpeg",
   neurologicalPhysiotherapy: "/images/services/neurological-physiotherapy.jpeg",
-  orthopedicPhysiotherapy: "/images/services/orthopedic-physiotherapy.jpeg",
+  orthopaedicPhysiotherapy: "/images/services/orthopaedic-physiotherapy.jpeg",
   womensHealthPhysiotherapy: "/images/services/womens-health-physiotherapy.jpeg",
-  pediatricPhysiotherapy: "/images/services/pediatric-physiotherapy.jpeg",
+  paediatricPhysiotherapy: "/images/services/paediatric-physiotherapy.jpeg",
   cardiorespiratoryPhysiotherapy:
     "/images/services/cardiorespiratory-physiotherapy.jpeg",
   geriatricPhysiotherapy: "/images/services/geriatric-physiotherapy.jpeg",
@@ -24,9 +24,8 @@ export const promoImages = {
 } as const;
 
 export const clinicImages = {
-  hallwayOne: "/images/clinic/hallway-1.avif",
-  hallwayTwo: "/images/clinic/hallway-2.avif",
-  doctorEric: "/images/clinic/doctor-eric.png",
+  hallwayOne: "/images/clinic/hallway-1.webp",
+  hallwayTwo: "/images/clinic/hallway-2.webp",
 } as const;
 
 export const imageAltText = {
@@ -39,5 +38,4 @@ export const imageAltText = {
     "Oleander Physio Clinic services overview poster with clinic address and contact details",
   hallwayOne: "Oleander Physio Clinic hallway and treatment room atmosphere",
   hallwayTwo: "Oleander Physio Clinic interior hallway and care environment",
-  doctorEric: "Oleander Physio Clinic physiotherapist portrait",
 } as const;

@@ -1,57 +1,43 @@
 import type { Metadata } from "next";
 
-import { defaultSeo, pageSeo, siteConfig } from "../../content";
+import {
+  defaultSeo,
+  pageSeo,
+  seoKeywords,
+  siteConfig,
+  type PageSeo,
+} from "../../content";
 
 type PageSeoKey = keyof typeof pageSeo;
 
-export function createPageMetadata(page: PageSeoKey): Metadata {
-  const metadata = pageSeo[page];
-  const absoluteUrl = `${siteConfig.siteUrl}${metadata.path}`;
-  const title =
-    page === "home" ? { absolute: metadata.title } : metadata.title;
+export function buildMetadata(page: PageSeo, isHome = false): Metadata {
+  const absoluteUrl = `${siteConfig.siteUrl}${page.path}`;
+  const shareTitle = isHome ? page.title : `${page.title} | ${siteConfig.name}`;
+  const image = `${siteConfig.siteUrl}${page.image}`;
 
   return {
-    title,
-    description: metadata.description,
-    keywords: [
-      "Oleander Physio",
-      "Oleander Physio Clinic",
-      "Oleander Physio Clinic Gambia",
-      "physiotherapy in The Gambia",
-      "physiotherapy in Bakau",
-      "sports physiotherapy Gambia",
-      "rehabilitation clinic Bakau",
-    ],
-    alternates: {
-      canonical: metadata.path,
-    },
+    title: isHome ? { absolute: page.title } : page.title,
+    description: page.description,
+    keywords: seoKeywords,
+    alternates: { canonical: page.path },
     openGraph: {
-      title:
-        page === "home"
-          ? siteConfig.name
-          : `${metadata.title} | ${siteConfig.name}`,
-      description: metadata.description,
+      title: shareTitle,
+      description: page.description,
       url: absoluteUrl,
       siteName: defaultSeo.openGraph.siteName,
       locale: defaultSeo.openGraph.locale,
-      type: defaultSeo.openGraph.type,
-      images: [
-        {
-          url: defaultSeo.openGraph.image,
-          width: 905,
-          height: 1280,
-          alt: `${siteConfig.name} services overview`,
-        },
-      ],
+      type: "website",
+      images: [{ url: image, alt: page.imageAlt }],
     },
     twitter: {
-      card: defaultSeo.twitter.card,
-      title:
-        page === "home"
-          ? siteConfig.name
-          : `${metadata.title} | ${siteConfig.name}`,
-      description: metadata.description,
-      images: [defaultSeo.twitter.image],
+      card: "summary_large_image",
+      title: shareTitle,
+      description: page.description,
+      images: [image],
     },
   };
+}
+
+export function createPageMetadata(page: PageSeoKey): Metadata {
+  return buildMetadata(pageSeo[page], page === "home");
 }

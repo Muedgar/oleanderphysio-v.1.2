@@ -5,7 +5,7 @@ export type ServiceCategory =
   | "neurological"
   | "musculoskeletal"
   | "womens-health"
-  | "pediatric"
+  | "paediatric"
   | "cardiorespiratory"
   | "geriatric"
   | "occupational-health"
@@ -68,16 +68,16 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "orthopedic-physiotherapy",
-    title: "Orthopedic Physiotherapy",
-    shortTitle: "Orthopedic",
+    slug: "orthopaedic-physiotherapy",
+    title: "Orthopaedic Physiotherapy",
+    shortTitle: "Orthopaedic",
     category: "musculoskeletal",
-    image: serviceImages.orthopedicPhysiotherapy,
+    image: serviceImages.orthopaedicPhysiotherapy,
     summary:
       "Musculoskeletal care for joints, muscles, bones, ligaments, tendons, and post-operative recovery.",
     description: [
-      "Orthopedic physiotherapy focuses on conditions affecting the musculoskeletal system, including joints, muscles, bones, ligaments, and tendons.",
-      "Care may support pain reduction, movement restoration, strengthening, and recovery after orthopedic surgery.",
+      "Orthopaedic physiotherapy focuses on conditions affecting the musculoskeletal system, including joints, muscles, bones, ligaments, and tendons.",
+      "Care may support pain reduction, movement restoration, strengthening, and recovery after orthopaedic surgery.",
     ],
     examples: [
       "Fractures",
@@ -106,21 +106,21 @@ export const services: Service[] = [
       "Prenatal and postpartum musculoskeletal pain",
       "Osteoporosis",
       "Rehabilitation following breast surgery",
-      "Lymphedema",
+      "Lymphoedema",
       "Education, prevention, wellness, and exercise",
     ],
   },
   {
-    slug: "pediatric-physiotherapy",
+    slug: "paediatric-physiotherapy",
     title: "Paediatric Physiotherapy",
     shortTitle: "Paediatric",
-    category: "pediatric",
-    image: serviceImages.pediatricPhysiotherapy,
+    category: "paediatric",
+    image: serviceImages.paediatricPhysiotherapy,
     summary:
       "Physiotherapy for babies and children with congenital conditions, developmental needs, or acquired injuries.",
     description: [
       "Paediatric physiotherapy, also known as children's physiotherapy, helps manage congenital diseases and acquired injuries in babies and children.",
-      "Care may focus on orthopedic, neurological, developmental, and movement-related needs.",
+      "Care may focus on orthopaedic, neurological, developmental, and movement-related needs.",
     ],
     examples: ["Orthopaedics", "Congenital malformations", "Neurology"],
   },
@@ -207,7 +207,7 @@ export const services: Service[] = [
       "Exercise-based therapy to improve strength, conditioning, mobility, balance, and physical confidence.",
     description: [
       "Exercise therapy uses guided movement and progressive activity to support recovery, prevent injury, and improve physical capacity.",
-      "Programs can be adapted for rehabilitation, general conditioning, and safe return to active routines.",
+      "Programmes can be adapted for rehabilitation, general conditioning, and safe return to active routines.",
     ],
   },
   {
@@ -242,10 +242,10 @@ export const serviceGroups: ServiceGroup[] = [
     eyebrow: "Pathway 01",
     title: "Pain, injury, and recovery",
     description:
-      "For pain, sports injuries, orthopedic recovery, post-operative movement, and the strength needed to return with confidence.",
+      "For pain, sports injuries, orthopaedic recovery, post-operative movement, and the strength needed to return with confidence.",
     serviceSlugs: [
       "sports-physiotherapy",
-      "orthopedic-physiotherapy",
+      "orthopaedic-physiotherapy",
       "exercise-therapy-fitness-conditioning",
     ],
   },
@@ -269,7 +269,7 @@ export const serviceGroups: ServiceGroup[] = [
       "For women's health, children, breathing support, and changing bodies that need careful physiotherapy at the right pace.",
     serviceSlugs: [
       "womens-health-physiotherapy",
-      "pediatric-physiotherapy",
+      "paediatric-physiotherapy",
       "cardiorespiratory-physiotherapy",
     ],
   },
