@@ -14,6 +14,20 @@ export const ourStory = {
     "Oleander Physio Clinic was founded by PT SIBO Erick, a physiotherapist with a vision for accessible rehabilitation across Africa.",
 } as const;
 
+// DRAFT founder note for PT SIBO Erick to approve or rewrite.
+export const founderNote = {
+  heading: "A note from",
+  headingLight: "our founder",
+  paragraphs: [
+    "I started Oleander Physio Clinic to change how physiotherapy reaches people in Africa. Too many people live with pain, injury or disability simply because good rehabilitation is too far away or too expensive.",
+    "We began in Bakau, The Gambia, and opened in Masaka, Kigali. Our goal is rehabilitation for all: care that restores function and helps people return to the life they know. This is Africans coming together to solve an African problem, one clinic and one country at a time.",
+    "Thank you for trusting us with your recovery.",
+  ],
+  name: "PT SIBO Erick",
+  role: "Founder and managing director",
+  photo: "/images/team/sibo-erick.webp",
+};
+
 export const values = [
   {
     title: "Professional excellence",
@@ -191,7 +205,36 @@ export const firstVisitSteps = [
   },
 ] as const;
 
-export type TeamMember = { name: string; role: string; photo?: string };
+export type TeamMember = {
+  name: string;
+  role: string;
+  photo: string;
+  clinics: ("gambia" | "rwanda")[];
+};
 
-// Not shown for now. Add people here later and the About page shows a team section.
-export const teamMembers: TeamMember[] = [];
+export const teamMembers: TeamMember[] = [
+  {
+    name: "Muhammad Abubakar",
+    role: "Lead physiotherapist",
+    photo: "/images/team/muhammad-abubakar.webp",
+    clinics: ["gambia"],
+  },
+  {
+    name: "Binta Jaiteh",
+    role: "Physiotherapy assistant",
+    photo: "/images/team/binta-jaiteh.webp",
+    clinics: ["gambia"],
+  },
+  {
+    name: "Fateema Bah",
+    role: "Physiotherapy assistant",
+    photo: "/images/team/fateema-bah.webp",
+    clinics: ["gambia"],
+  },
+  {
+    name: "PT SIBO Erick",
+    role: "Founder and managing director",
+    photo: "/images/team/sibo-erick.webp",
+    clinics: ["rwanda", "gambia"],
+  },
+];

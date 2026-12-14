@@ -11,6 +11,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { VideoCard } from "@/components/video/video-card";
+import { TeamGrid } from "@/components/story/team-grid";
 
 export const metadata = createPageMetadata("clinics");
 
@@ -34,6 +35,12 @@ export default function OurClinics() {
                 <ClinicCard clinic={clinic} />
               </div>
             ))}
+          </div>
+          <div className="mt-16">
+            <SectionHeading eyebrow="Our team" title="Who you will" titleLight="meet." />
+            <div className="mt-8">
+              <TeamGrid />
+            </div>
           </div>
           {tour ? (
             <div className="mt-14 grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">

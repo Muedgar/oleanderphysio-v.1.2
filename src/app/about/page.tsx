@@ -5,7 +5,6 @@ import {
   aboutPage,
   ourStory,
   publishedPatientStories,
-  teamMembers,
   testimonials,
   values,
 } from "../../../content";
@@ -18,6 +17,7 @@ import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { AfricaMap } from "@/components/story/africa-map";
 import { QuotesBlock } from "@/components/story/quotes-block";
+import { TeamGrid } from "@/components/story/team-grid";
 import { VideoCard } from "@/components/video/video-card";
 import { Button } from "@/components/ui/button";
 
@@ -121,6 +121,21 @@ export default function About() {
         </Container>
       </Section>
 
+      {/* Team */}
+      <Section tone="muted">
+        <Container>
+          <SectionHeading
+            eyebrow="Our team"
+            title="The people behind"
+            titleLight="your recovery."
+            description="Licensed physiotherapists supported by physiotherapy assistants, nurses and administrative staff."
+          />
+          <div className="mt-10">
+            <TeamGrid />
+          </div>
+        </Container>
+      </Section>
+
       {/* Patient stories */}
       {publishedPatientStories.length ? (
         <Section>
@@ -170,32 +185,6 @@ export default function About() {
       ) : null}
 
       <QuotesBlock testimonials={testimonials} />
-
-      {/* Team: hidden until members are added in content/story.ts */}
-      {teamMembers.length ? (
-        <Section>
-          <Container>
-            <SectionHeading eyebrow="Our team" title="The people behind" titleLight="your recovery." />
-            <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {teamMembers.map((member) => (
-                <li key={member.name} className="rounded-2xl border border-border p-5">
-                  <p className="font-bold">{member.name}</p>
-                  <p className="text-sm text-muted-foreground">{member.role}</p>
-                </li>
-              ))}
-            </ul>
-          </Container>
-        </Section>
-      ) : null}
-
-      {/* Founder line */}
-      <Section className="py-12 md:py-14">
-        <Container>
-          <p className="mx-auto max-w-2xl text-center text-sm leading-7 text-muted-foreground" data-reveal>
-            {ourStory.founderLine}
-          </p>
-        </Container>
-      </Section>
 
       <BookBlock />
     </>

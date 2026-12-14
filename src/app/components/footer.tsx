@@ -72,7 +72,12 @@ export default function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <p>{siteConfig.tagline}</p>
+          <p className="flex gap-4">
+            <Link href="/privacy/" className="hover:text-white">
+              Privacy notice
+            </Link>
+            <span>{siteConfig.tagline}</span>
+          </p>
         </div>
       </div>
     </footer>
