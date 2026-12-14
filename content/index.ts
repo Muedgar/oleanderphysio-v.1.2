@@ -7,3 +7,4 @@ export * from "./seo";
 export * from "./services";
 export * from "./site";
 export * from "./story";
+export * from "./videos";

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/inter";
 import "./globals.css";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
@@ -15,6 +16,7 @@ import {
 import { JsonLd } from "@/components/seo/json-ld";
 import { ClinicProvider } from "@/components/clinic/clinic-context";
 import { FloatingWhatsApp } from "@/components/clinic/floating-whatsapp";
+import { RevealLayer } from "@/components/motion/reveal-layer";
 
 config.autoAddCss = false;
 
@@ -59,6 +61,7 @@ export default function RootLayout({
       <body>
         <JsonLd data={[organizationJsonLd, ...clinicsJsonLd, websiteJsonLd]} />
         <ClinicProvider>
+          <RevealLayer />
           <a
             href="#main"
             className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold"

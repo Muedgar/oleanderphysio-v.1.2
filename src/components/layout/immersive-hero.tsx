@@ -1,87 +1,75 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Container } from "./container";
+import { DecoBars } from "./deco-bars";
 
-type HeroAction = {
-  label: string;
-  href: string;
-  icon?: ReactNode;
-};
+type HeroAction = { label: string; href: string; icon?: ReactNode };
 
 type ImmersiveHeroProps = {
   eyebrow?: string;
   title: string;
+  titleLight?: string;
   description: string;
   image: string;
   imageAlt: string;
   primaryAction?: HeroAction;
   secondaryAction?: HeroAction;
-  priority?: boolean;
-  imagePosition?: string;
-  className?: string;
 };
 
 export function ImmersiveHero({
   eyebrow,
   title,
+  titleLight,
   description,
   image,
   imageAlt,
   primaryAction,
   secondaryAction,
-  priority = true,
-  imagePosition = "center",
-  className,
 }: ImmersiveHeroProps) {
   return (
-    <section
-      className={cn(
-        "relative isolate overflow-hidden bg-clinic-ink text-white",
-        className,
-      )}
-    >
-      <Image
-        src={image}
-        alt={imageAlt}
-        fill
-        priority={priority}
-        className="editorial-image absolute inset-0 -z-30 h-full w-full opacity-72"
-        style={{ objectPosition: imagePosition }}
-        sizes="100vw"
-      />
-      <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,rgba(7,20,20,0.92),rgba(16,42,42,0.72)_48%,rgba(16,42,42,0.2))]" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-clinic-ink via-clinic-ink/85 to-transparent md:h-1/3 md:from-clinic-ink/70 md:via-transparent" />
+    <section className="relative isolate overflow-hidden bg-clinic-ink text-white">
+      <div className="absolute inset-0 -z-30 overflow-hidden">
+        <Image
+          src={image}
+          alt={imageAlt}
+          fill
+          priority
+          className="animate-slow-zoom object-cover"
+          sizes="100vw"
+        />
+      </div>
+      <div className="absolute inset-0 -z-20 bg-[linear-gradient(100deg,rgba(10,51,64,0.95),rgba(10,51,64,0.8)_45%,rgba(5,126,145,0.35))]" />
+      <DecoBars tone="dark" className="-z-10" />
 
-      <Container className="grid min-h-[88svh] items-end pb-16 pt-32 md:pb-20 md:pt-40 lg:min-h-[92svh]">
-        <div className="max-w-4xl">
+      <Container className="grid min-h-[78svh] items-end pb-14 pt-24 md:min-h-[82svh] md:pb-20">
+        <div className="max-w-3xl">
           {eyebrow ? (
-            <p className="editorial-eyebrow" data-reveal="hero">
-              {eyebrow}
-            </p>
+            <p className="editorial-eyebrow animate-rise text-clinic-aqua">{eyebrow}</p>
           ) : null}
           <h1
-            className="editorial-hero-title mt-5 max-w-[8ch] sm:max-w-3xl"
-            data-reveal="hero"
-            data-reveal-delay="0.08"
+            className="editorial-hero-title animate-rise mt-4"
+            style={{ ["--rise-delay" as string]: "0.1s" }}
           >
             {title}
+            {titleLight ? <span className="title-light">{titleLight}</span> : null}
           </h1>
+          <span
+            className="title-bar animate-rise bg-clinic-aqua"
+            style={{ ["--rise-delay" as string]: "0.18s" }}
+            aria-hidden="true"
+          />
           <p
-            className="mt-6 max-w-[28ch] text-base leading-8 text-white/82 sm:max-w-2xl md:text-xl md:leading-9"
-            data-reveal="hero"
-            data-reveal-delay="0.16"
+            className="animate-rise mt-6 max-w-xl text-lg leading-8 text-white/85 md:text-xl"
+            style={{ ["--rise-delay" as string]: "0.26s" }}
           >
             {description}
           </p>
-
           {primaryAction || secondaryAction ? (
             <div
-              className="mt-9 flex flex-col gap-3 sm:flex-row"
-              data-reveal="hero"
-              data-reveal-delay="0.24"
+              className="animate-rise mt-9 flex flex-col gap-3 sm:flex-row"
+              style={{ ["--rise-delay" as string]: "0.34s" }}
             >
               {primaryAction ? (
                 <Button asChild size="lg" className="w-full sm:w-auto">
@@ -96,7 +84,7 @@ export function ImmersiveHero({
                   asChild
                   size="lg"
                   variant="secondary"
-                  className="w-full bg-white/12 text-white ring-1 ring-white/26 backdrop-blur hover:bg-white hover:text-clinic-ink sm:w-auto"
+                  className="w-full bg-white/10 text-white border border-white/30 backdrop-blur hover:bg-white hover:text-clinic-ink sm:w-auto"
                 >
                   <a href={secondaryAction.href}>
                     {secondaryAction.icon}

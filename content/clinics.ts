@@ -72,8 +72,9 @@ export const clinics: Clinic[] = [
       "Workshops on safe lifting and football injury prevention",
       "Outreach for people who cannot afford care",
     ],
-    photo: "/images/clinic/hallway-1.webp",
-    photoAlt: "Treatment area at Oleander Physio Clinic in Bakau, The Gambia",
+    photo: "/images/clinic/gambia-cornerstone.webp",
+    photoAlt:
+      "The Cornerstone Center in Bakau, home of Oleander Physio Clinic in The Gambia",
     mapsUrl: "https://maps.google.com/maps?cid=10863566040862206522",
     mapEmbedUrl:
       "https://maps.google.com/maps?cid=10863566040862206522&output=embed",
@@ -108,11 +109,10 @@ export const clinics: Clinic[] = [
     partners: [],
     communityWork: [
       "Free consultations for neighbours",
-      "Physiotherapy health talk at Umuganda (December 2026)",
+      "Physiotherapy health talks in the community and in schools",
     ],
-    // Add a photo of the Rwanda clinic here, e.g. "/images/clinic/rwanda.webp"
-    photo: "",
-    photoAlt: "Oleander Physio Clinic in Masaka, Kigali, Rwanda",
+    photo: "/images/clinic/rwanda-courtyard.webp",
+    photoAlt: "Courtyard and entrance of Oleander Physio Clinic in Masaka, Kigali",
     mapsUrl: "https://maps.google.com/maps?cid=1294217400945870437",
     mapEmbedUrl:
       "https://maps.google.com/maps?cid=1294217400945870437&output=embed",

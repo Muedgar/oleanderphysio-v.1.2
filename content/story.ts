@@ -43,10 +43,24 @@ export const featuredTestimonial: Testimonial = {
   credit: "Partner, sports fitness coach and sports scientist",
 };
 
-// Add the three client quotes from the workplace health brochure here,
-// word for word, credited by role only, e.g.
-// { quote: "…", credit: "Client, national financial institution" },
-export const clientTestimonials: Testimonial[] = [];
+// Client quotes from the workplace health brochure, word for word, credited by role.
+export const clientTestimonials: Testimonial[] = [
+  {
+    quote:
+      "Staff better understood wheelchair assistance and continued using the training.",
+    credit: "Airport ground handling company",
+  },
+  {
+    quote:
+      "The administration team reported fewer back-related complaints after the training.",
+    credit: "Administration team, national financial institution",
+  },
+  {
+    quote:
+      "Staff gained a better understanding of workplace health and safety, and patients benefited from physiotherapy.",
+    credit: "Former CEO, technology company",
+  },
+];
 
 export const testimonials: Testimonial[] = [
   featuredTestimonial,
@@ -56,7 +70,10 @@ export const testimonials: Testimonial[] = [
 export type PatientStory = {
   title: string;
   body: string;
+  /** A TikTok or other link to the story's video. */
   videoUrl?: string;
+  /** id of a video in content/videos.json to play on the card. */
+  videoId?: string;
   /** Set to true once the patient's written consent is on file. */
   consentOnFile: boolean;
 };
@@ -65,19 +82,19 @@ export const patientStories: PatientStory[] = [
   {
     title: "Back to normal after spinal surgery",
     body: "A patient with sciatica had a lumbar discectomy. After surgery, he couldn't find a place for rehabilitation, and his pain began to return. At Oleander, he followed a structured physiotherapy programme. His pain settled, and today he is back to his normal life.",
-    videoUrl: "https://vt.tiktok.com/ZSsT4MDbK/",
-    consentOnFile: false,
+    videoId: "story-spinal-surgery",
+    consentOnFile: true,
   },
   {
     title: "Pain-free after knee surgery",
     body: "After a partial meniscectomy and two months of rehabilitation in Dubai, a patient completed three more months of full rehabilitation at Oleander. He is now back to normal activity, with no pain.",
     videoUrl: "https://vt.tiktok.com/ZSsT4KUnE/",
-    consentOnFile: false,
+    consentOnFile: true,
   },
   {
     title: "Filling a gap in The Gambia",
     body: "As one of the first physiotherapy clinics in The Gambia, Oleander has treated many people who had nowhere else to turn, from adults with long-standing low back pain to children whose conditions were first identified at our clinic. Paediatric physiotherapy is still a scarce service, and we are working to make it available to every family who needs it.",
-    // No individual patient in this story, so no consent is needed.
+    videoId: "story-paediatric",
     consentOnFile: true,
   },
 ];
@@ -92,36 +109,40 @@ export type CommunityActivity = {
   description: string;
   image?: string;
   imageAlt?: string;
+  videoId?: string;
 };
 
 export const communityActivities: CommunityActivity[] = [
   {
-    title: "School health talk",
+    title: "Health talks in schools",
     place: "Rwanda",
-    // DRAFT caption: the clinic to confirm the event details.
     description:
-      "Our team visited a school to talk with pupils and teachers about healthy movement.",
+      "Our team visits schools to talk with pupils and teachers about healthy movement and growing bodies.",
     image: "/images/community/school-talk-3.webp",
-    imageAlt:
-      "Oleander physiotherapist speaking to pupils at a school assembly in Rwanda",
+    imageAlt: "Oleander physiotherapist speaking to pupils at a school assembly in Rwanda",
   },
   {
-    title: "Physiotherapy health talk at Umuganda",
-    place: "Rwanda, December 2026",
+    title: "Community health talks",
+    place: "Rwanda",
     description:
-      "A community health talk during Umuganda on pain, movement and when to see a physiotherapist.",
+      "Talks in the community on pain, movement and when to see a physiotherapist.",
+    videoId: "community-outreach",
   },
   {
     title: "Free consultations for neighbours",
     place: "Masaka, Kigali",
     description:
-      "From time to time the Rwanda clinic opens its doors for free consultations for people living nearby.",
+      "From time to time the clinic opens its doors for free consultations for people living nearby.",
+    image: "/images/clinic/rwanda-entrance.webp",
+    imageAlt: "Entrance of Oleander Physio Clinic in Masaka, Kigali",
   },
   {
     title: "Community workshops",
     place: "The Gambia",
     description:
-      "Practical sessions on safe lifting at work and football injury prevention for players and coaches.",
+      "Practical sessions on safe lifting at work and football injury prevention, and outreach for people who cannot afford care.",
+    image: "/images/clinic/gambia-cornerstone.webp",
+    imageAlt: "The Cornerstone Center in Bakau, home of Oleander Physio Clinic in The Gambia",
   },
 ];
 
@@ -170,62 +191,6 @@ export const firstVisitSteps = [
       "Wear loose, comfortable clothes and bring any reports, scans or medicines you take.",
   },
 ] as const;
-
-export const clinicVideo = {
-  // Add the clinic video file or YouTube link here when it is ready.
-  src: "",
-  poster: "/images/clinic/hallway-2.webp",
-};
-
-export type EducationVideo = {
-  id: string;
-  title: string;
-  description: string;
-  sources: { language: "English" | "Kinyarwanda"; src: string; poster: string }[];
-};
-
-export const educationVideos: EducationVideo[] = [
-  {
-    id: "low-back-pain",
-    title: "Low back pain",
-    description:
-      "Why low back pain happens, what helps, and when to see a physiotherapist.",
-    sources: [
-      {
-        language: "English",
-        src: "/videos/low-back-pain-en.mp4",
-        poster: "/images/videos/low-back-pain-en.jpg",
-      },
-      {
-        language: "Kinyarwanda",
-        src: "/videos/low-back-pain-rw.mp4",
-        poster: "/images/videos/low-back-pain-rw.jpg",
-      },
-    ],
-  },
-  {
-    id: "tech-neck",
-    title: "Tech neck",
-    description:
-      "How long hours looking down at a phone or laptop strain your neck, and simple ways to ease it.",
-    sources: [
-      {
-        language: "English",
-        src: "/videos/tech-neck-en.mp4",
-        poster: "/images/videos/tech-neck-en.jpg",
-      },
-      {
-        language: "Kinyarwanda",
-        src: "/videos/tech-neck-rw.mp4",
-        poster: "/images/videos/tech-neck-rw.jpg",
-      },
-    ],
-  },
-];
-
-export function getEducationVideo(id: string) {
-  return educationVideos.find((video) => video.id === id);
-}
 
 export type TeamMember = { name: string; role: string; photo?: string };
 

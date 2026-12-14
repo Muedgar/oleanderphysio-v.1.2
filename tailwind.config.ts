@@ -53,12 +53,14 @@ const config: Config = {
           foreground: "hsl(var(--card-foreground))",
         },
         clinic: {
-          teal: "#2bb4a7",
-          "teal-dark": "#168f86",
-          mint: "#d7f2ef",
-          ink: "#102a2a",
-          gold: "#f5c542",
-          mist: "#f5f7f7",
+          teal: "#057e91",
+          "teal-dark": "#066a7b",
+          deep: "#04586a",
+          aqua: "#7cccd4",
+          mint: "#cfedf0",
+          ice: "#e8f6f7",
+          ink: "#0a3340",
+          mist: "#f3fafb",
         },
       },
       borderRadius: {
@@ -77,8 +79,8 @@ const config: Config = {
         display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
       },
       boxShadow: {
-        soft: "0 18px 60px rgb(16 42 42 / 0.12)",
-        "clinic-card": "0 10px 30px rgb(22 143 134 / 0.14)",
+        soft: "0 18px 50px rgb(10 51 64 / 0.14)",
+        "clinic-card": "0 10px 30px rgb(5 126 145 / 0.18)",
       },
       backgroundImage: {
         "clinic-hero":

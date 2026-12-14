@@ -13,6 +13,7 @@ export const footerNavigation = [
       { label: "Services", href: "/services/" },
       { label: "About", href: "/about/" },
       { label: "Our clinics", href: "/our-clinics/" },
+      { label: "Videos", href: "/videos/" },
       { label: "Book an appointment", href: "/book/" },
     ],
   },

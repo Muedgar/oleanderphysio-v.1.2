@@ -1,13 +1,16 @@
-import { clinicImages, promoImages } from "./assets";
+import { clinicImages, imageAltText } from "./assets";
 import { serviceGroups, services } from "./services";
 import { siteConfig } from "./site";
 
 export const homePage = {
   eyebrow: siteConfig.tagline,
-  title: "Modern rehabilitation, across Africa.",
+  title: "Modern rehabilitation,",
+  titleLight: "across Africa.",
   intro: siteConfig.clinicsLine,
-  heroImage: clinicImages.hallwayOne,
-  heroImageAlt: "Treatment area at Oleander Physio Clinic",
+  heroImage: clinicImages.rwandaCourtyard,
+  heroImageAlt: imageAltText.rwandaCourtyard,
+  aboutLead:
+    "Accessible, evidence-based rehabilitation that restores function, not just eases pain.",
   servicesIntro:
     "The same specialist care at every Oleander clinic, from sports injuries to stroke recovery.",
   pathwaysIntro:
@@ -15,41 +18,50 @@ export const homePage = {
 } as const;
 
 export const servicesPage = {
-  title: "Physiotherapy services",
+  title: "Our clinic",
+  titleLight: "services",
   intro:
     "The same specialist care at every Oleander clinic. Start with what has changed in your body, then find the pathway closest to the support you need.",
+  heroImage: clinicImages.rwandaRehabRoom,
+  heroImageAlt: imageAltText.rwandaRehabRoom,
   groups: serviceGroups,
   services,
   employers: {
-    title: "For employers",
-    // DRAFT: the clinic will supply the final workplace health wording.
-    body: "Oleander works with employers on workplace health: task assessments, ergonomics and safe lifting training, and ongoing staff wellness programmes. Sessions are delivered by licensed health professionals, in Kinyarwanda and English, and fit within a shift.",
+    title: "For",
+    titleLight: "employers",
+    body: "Occupational health and ergonomics for employers: fewer injuries, fewer sick days, safer work. We observe how staff do a routine task, train them in safer ways to work, then recheck the task.",
     points: [
-      "Workplace task and ergonomics assessments",
-      "Safe lifting and injury prevention training",
-      "Monthly staff wellness programmes",
-      "Priority clinic appointments for referred staff",
+      "Delivered by licensed health professionals",
+      "Sessions take under an hour and fit within a shift",
+      "Training in Kinyarwanda and English",
+      "For factories, offices, banks, hospitals, schools and airports",
     ],
   },
 } as const;
 
 export const aboutPage = {
-  title: "About Oleander",
+  title: "About",
+  titleLight: "Oleander",
   intro:
     "A growing rehabilitation provider with clinics in The Gambia and Rwanda, and a goal to reach the places across Africa where care is needed most.",
-  heroImage: clinicImages.hallwayTwo,
-  heroImageAlt: "Oleander Physio Clinic care environment",
+  heroImage: clinicImages.rwandaReception,
+  heroImageAlt: imageAltText.rwandaReception,
 } as const;
 
 export const clinicsPage = {
-  title: "Our clinics",
+  title: "Our",
+  titleLight: "clinics",
   intro:
     "Two clinics, one standard of care. Call, WhatsApp or visit the clinic nearest to you.",
+  heroImage: clinicImages.rwandaEntrance,
+  heroImageAlt: imageAltText.rwandaEntrance,
 } as const;
 
-export const bookPage = {
-  title: "Book an appointment",
+export const videosPage = {
+  title: "Learn with",
+  titleLight: "Oleander",
   intro:
-    "Call or WhatsApp your nearest clinic. No forms: the team will find you a time and answer your questions.",
-  shareImage: promoImages.appointment,
+    "Health tips, exercises and stories from our physiotherapists and patients.",
+  heroImage: clinicImages.treatmentSession,
+  heroImageAlt: imageAltText.treatmentSession,
 } as const;

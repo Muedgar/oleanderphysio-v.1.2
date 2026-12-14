@@ -1,41 +1,34 @@
+// Only Oleander's own photos are used on the site.
 export const brandAssets = {
   logo: "/images/brand/oleander-logo.png",
   favicon: "/favicon.png",
   appleTouchIcon: "/apple-touch-icon.png",
 } as const;
 
-export const serviceImages = {
-  sportsPhysiotherapy: "/images/services/sports-physiotherapy.jpeg",
-  neurologicalPhysiotherapy: "/images/services/neurological-physiotherapy.jpeg",
-  orthopaedicPhysiotherapy: "/images/services/orthopaedic-physiotherapy.jpeg",
-  womensHealthPhysiotherapy: "/images/services/womens-health-physiotherapy.jpeg",
-  paediatricPhysiotherapy: "/images/services/paediatric-physiotherapy.jpeg",
-  cardiorespiratoryPhysiotherapy:
-    "/images/services/cardiorespiratory-physiotherapy.jpeg",
-  geriatricPhysiotherapy: "/images/services/geriatric-physiotherapy.jpeg",
-  occupationalHealthErgonomics:
-    "/images/services/occupational-health-ergonomics.jpeg",
+export const clinicImages = {
+  gambiaBuilding: "/images/clinic/gambia-cornerstone.webp",
+  rwandaCourtyard: "/images/clinic/rwanda-courtyard.webp",
+  rwandaEntrance: "/images/clinic/rwanda-entrance.webp",
+  rwandaExterior: "/images/clinic/rwanda-exterior.webp",
+  rwandaReception: "/images/clinic/rwanda-reception.webp",
+  rwandaRehabRoom: "/images/clinic/rwanda-rehab-room.webp",
+  rwandaPaediatricRoom: "/images/clinic/rwanda-paediatric-room.webp",
+  treatmentSession: "/images/clinic/treatment-session.webp",
 } as const;
 
 export const promoImages = {
-  appointment: "/images/promos/appointment-promo.jpeg",
   insuranceAccepted: "/images/promos/insurance-accepted.jpeg",
-  servicesOverview: "/images/promos/services-overview-poster.jpeg",
-} as const;
-
-export const clinicImages = {
-  hallwayOne: "/images/clinic/hallway-1.webp",
-  hallwayTwo: "/images/clinic/hallway-2.webp",
 } as const;
 
 export const imageAltText = {
   logo: "Oleander Physio Clinic logo with Your Path To Recovery tagline",
-  appointment:
-    "Oleander Physio Clinic appointment poster showing physiotherapy treatment",
-  insuranceAccepted:
-    "Oleander Physio Clinic insurance accepted poster featuring Central Bank of The Gambia and GamSwitch",
-  servicesOverview:
-    "Oleander Physio Clinic services overview poster with clinic address and contact details",
-  hallwayOne: "Oleander Physio Clinic hallway and treatment room atmosphere",
-  hallwayTwo: "Oleander Physio Clinic interior hallway and care environment",
+  gambiaBuilding:
+    "The Cornerstone Center in Bakau, home of Oleander Physio Clinic in The Gambia",
+  rwandaCourtyard: "Courtyard and entrance of Oleander Physio Clinic in Masaka, Kigali",
+  rwandaEntrance: "Entrance of Oleander Physio Clinic in Masaka, Kigali",
+  rwandaExterior: "Oleander Physio Clinic building in Masaka, Kigali",
+  rwandaReception: "Oleander Physio Clinic reception desk with the clinic logo",
+  rwandaRehabRoom: "Rehabilitation room with parallel bars and training stairs",
+  rwandaPaediatricRoom: "Paediatric room at Oleander Physio Clinic",
+  treatmentSession: "Oleander physiotherapist treating a patient",
 } as const;

@@ -1,57 +1,60 @@
-import Image from "next/image";
-
 import { cn } from "@/lib/utils";
 import { Container } from "./container";
+import { DecoBars } from "./deco-bars";
+import { DiamondImage } from "./diamond-image";
 
 type PageHeroProps = {
   eyebrow?: string;
   title: string;
+  titleLight?: string;
   description: string;
   image?: string;
   imageAlt?: string;
   className?: string;
 };
 
+// Light, brochure-style page header: spaced eyebrow, two-tone title, teal bar,
+// and a photo in a rounded-diamond frame.
 export function PageHero({
   eyebrow,
   title,
+  titleLight,
   description,
   image,
   imageAlt = "",
   className,
 }: PageHeroProps) {
   return (
-    <section
-      className={cn(
-        "relative isolate overflow-hidden bg-clinic-ink text-white",
-        className,
-      )}
-    >
-      {image ? (
-        <Image
-          src={image}
-          alt={imageAlt}
-          fill
-          priority
-          className="absolute inset-0 -z-20 h-full w-full object-cover opacity-38"
-          sizes="100vw"
-        />
-      ) : null}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(16,42,42,0.96),rgba(16,42,42,0.82)_54%,rgba(43,180,167,0.45))]" />
-      <Container className="py-16 md:py-24">
-        <div className="max-w-3xl">
+    <section className={cn("relative isolate overflow-hidden bg-clinic-mist", className)}>
+      <DecoBars />
+      <Container className="grid items-center gap-6 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-20">
+        <div className="max-w-2xl">
           {eyebrow ? (
-            <p className="editorial-eyebrow mb-5">
-              {eyebrow}
-            </p>
+            <p className="editorial-eyebrow animate-rise">{eyebrow}</p>
           ) : null}
-          <h1 className="font-display text-5xl font-semibold leading-[1.03] tracking-normal md:text-7xl">
+          <h1
+            className="animate-rise mt-3 text-[2.5rem] font-extrabold leading-[1.04] text-foreground md:text-6xl"
+            style={{ ["--rise-delay" as string]: "0.08s" }}
+          >
             {title}
+            {titleLight ? <span className="title-light">{titleLight}</span> : null}
           </h1>
-          <p className="mt-7 max-w-2xl text-base leading-8 text-white/82 md:text-xl md:leading-9">
+          <span className="title-bar animate-rise" style={{ ["--rise-delay" as string]: "0.14s" }} aria-hidden="true" />
+          <p
+            className="animate-rise mt-6 text-base leading-8 text-muted-foreground md:text-lg"
+            style={{ ["--rise-delay" as string]: "0.2s" }}
+          >
             {description}
           </p>
         </div>
+        {image ? (
+          <DiamondImage
+            src={image}
+            alt={imageAlt}
+            priority
+            className="mx-auto w-full max-w-[17rem] md:max-w-sm"
+          />
+        ) : null}
       </Container>
     </section>
   );

@@ -1,30 +1,49 @@
-import { clinicImages, clinics, clinicsPage } from "../../../content";
+import { clinics, clinicsPage, getVideo } from "../../../content";
 import { createPageMetadata } from "@/lib/seo";
 import { BookBlock } from "@/components/clinic/book-block";
 import { ClinicCard } from "@/components/clinic/clinic-card";
 import { Container } from "@/components/layout/container";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
+import { VideoCard } from "@/components/video/video-card";
 
 export const metadata = createPageMetadata("clinics");
 
 export default function OurClinics() {
+  const tour = getVideo("clinic-tour-rwanda");
   return (
     <>
       <PageHero
         eyebrow="The Gambia · Rwanda"
         title={clinicsPage.title}
+        titleLight={clinicsPage.titleLight}
         description={clinicsPage.intro}
-        image={clinicImages.hallwayTwo}
-        imageAlt=""
+        image={clinicsPage.heroImage}
+        imageAlt={clinicsPage.heroImageAlt}
       />
       <Section className="py-12 md:py-16">
         <Container>
           <div className="grid items-start gap-6 md:grid-cols-2">
-            {clinics.map((clinic) => (
-              <ClinicCard key={clinic.id} clinic={clinic} />
+            {clinics.map((clinic, index) => (
+              <div key={clinic.id} data-reveal data-reveal-delay={String(index * 0.1)}>
+                <ClinicCard clinic={clinic} />
+              </div>
             ))}
           </div>
+          {tour ? (
+            <div className="mt-14 grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+              <SectionHeading
+                eyebrow="Video tour"
+                title="Inside our"
+                titleLight="Kigali clinic"
+                description={tour.description}
+              />
+              <div data-reveal="image">
+                <VideoCard video={tour} shape="landscape" showText={false} />
+              </div>
+            </div>
+          ) : null}
         </Container>
       </Section>
       <BookBlock />

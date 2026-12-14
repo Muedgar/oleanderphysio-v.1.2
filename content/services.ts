@@ -1,4 +1,3 @@
-import { serviceImages } from "./assets";
 
 export type ServiceCategory =
   | "sports"
@@ -40,7 +39,6 @@ export const services: Service[] = [
     title: "Sports Physiotherapy",
     shortTitle: "Sports",
     category: "sports",
-    image: serviceImages.sportsPhysiotherapy,
     summary:
       "Assessment and treatment for injuries related to sport, exercise, training, and active lifestyles.",
     description: [
@@ -53,7 +51,6 @@ export const services: Service[] = [
     title: "Neurological Physiotherapy",
     shortTitle: "Neurological",
     category: "neurological",
-    image: serviceImages.neurologicalPhysiotherapy,
     summary:
       "Physiotherapy for people living with neurological conditions affecting movement, coordination, balance, and function.",
     description: [
@@ -72,7 +69,6 @@ export const services: Service[] = [
     title: "Orthopaedic Physiotherapy",
     shortTitle: "Orthopaedic",
     category: "musculoskeletal",
-    image: serviceImages.orthopaedicPhysiotherapy,
     summary:
       "Musculoskeletal care for joints, muscles, bones, ligaments, tendons, and post-operative recovery.",
     description: [
@@ -93,7 +89,6 @@ export const services: Service[] = [
     title: "Women's Health Physiotherapy",
     shortTitle: "Women's Health",
     category: "womens-health",
-    image: serviceImages.womensHealthPhysiotherapy,
     summary:
       "Specialist care for women's health needs, including antenatal, postnatal, pelvic health, and recovery support.",
     description: [
@@ -115,7 +110,6 @@ export const services: Service[] = [
     title: "Paediatric Physiotherapy",
     shortTitle: "Paediatric",
     category: "paediatric",
-    image: serviceImages.paediatricPhysiotherapy,
     summary:
       "Physiotherapy for babies and children with congenital conditions, developmental needs, or acquired injuries.",
     description: [
@@ -129,7 +123,6 @@ export const services: Service[] = [
     title: "Cardiorespiratory Physiotherapy",
     shortTitle: "Cardiorespiratory",
     category: "cardiorespiratory",
-    image: serviceImages.cardiorespiratoryPhysiotherapy,
     summary:
       "Physiotherapy for prevention, rehabilitation, and support for conditions affecting the heart and lungs.",
     description: [
@@ -153,7 +146,6 @@ export const services: Service[] = [
     title: "Geriatric Physiotherapy",
     shortTitle: "Geriatric",
     category: "geriatric",
-    image: serviceImages.geriatricPhysiotherapy,
     summary:
       "Physiotherapy for older adults focused on mobility, strength, coordination, balance, and daily function.",
     description: [
@@ -166,7 +158,6 @@ export const services: Service[] = [
     title: "Occupational Health and Ergonomics",
     shortTitle: "Occupational Health",
     category: "occupational-health",
-    image: serviceImages.occupationalHealthErgonomics,
     summary:
       "Workplace-focused care that promotes health, wellbeing, and injury prevention.",
     description: [

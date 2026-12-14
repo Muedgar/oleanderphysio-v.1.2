@@ -1,0 +1,160 @@
+{
+  "_howTo": "To add a video: upload the .mp4 to public/videos (or use a YouTube link), then add an entry below. See docs/ADDING-VIDEOS.md. Categories: tips, exercises, inside, stories, community.",
+  "videos": [
+    {
+      "id": "low-back-pain",
+      "category": "tips",
+      "title": "Low back pain",
+      "description": "Why low back pain happens, what helps, and when to see a physiotherapist.",
+      "sources": [
+        {
+          "language": "English",
+          "src": "/videos/low-back-pain-en.mp4",
+          "poster": "/images/videos/low-back-pain-en.jpg"
+        },
+        {
+          "language": "Kinyarwanda",
+          "src": "/videos/low-back-pain-rw.mp4",
+          "poster": "/images/videos/low-back-pain-rw.jpg"
+        }
+      ],
+      "shape": "portrait"
+    },
+    {
+      "id": "tech-neck",
+      "category": "tips",
+      "title": "Tech neck",
+      "description": "How long hours looking down at a phone or laptop strain your neck, and simple ways to ease it.",
+      "sources": [
+        {
+          "language": "English",
+          "src": "/videos/tech-neck-en.mp4",
+          "poster": "/images/videos/tech-neck-en.jpg"
+        },
+        {
+          "language": "Kinyarwanda",
+          "src": "/videos/tech-neck-rw.mp4",
+          "poster": "/images/videos/tech-neck-rw.jpg"
+        }
+      ],
+      "shape": "portrait"
+    },
+    {
+      "id": "knee-pain",
+      "category": "tips",
+      "title": "Knee pain",
+      "description": "Knee pain can have different causes. When to get it checked by a physiotherapist.",
+      "sources": [
+        {
+          "src": "/videos/tip-knee-pain.mp4",
+          "poster": "/images/videos/tip-knee-pain.jpg"
+        }
+      ],
+      "shape": "portrait"
+    },
+    {
+      "id": "lunges-balance",
+      "category": "exercises",
+      "title": "Lunges and single-leg balance",
+      "description": "Simple exercises to build leg strength, control and stability.",
+      "sources": [
+        {
+          "src": "/videos/exercise-lunges-balance.mp4",
+          "poster": "/images/videos/exercise-lunges-balance.jpg"
+        }
+      ],
+      "shape": "portrait"
+    },
+    {
+      "id": "balance-training",
+      "category": "exercises",
+      "title": "Balance training",
+      "description": "Balance work on unstable surfaces, part of getting back to sport.",
+      "sources": [
+        {
+          "src": "/videos/exercise-balance.mp4",
+          "poster": "/images/videos/exercise-balance.jpg"
+        }
+      ],
+      "shape": "portrait"
+    },
+    {
+      "id": "agility-drills",
+      "category": "exercises",
+      "title": "Agility drills",
+      "description": "Footwork and agility drills for players returning to the pitch.",
+      "sources": [
+        {
+          "src": "/videos/exercise-agility.mp4",
+          "poster": "/images/videos/exercise-agility.jpg"
+        }
+      ],
+      "shape": "portrait"
+    },
+    {
+      "id": "clinic-tour-rwanda",
+      "category": "inside",
+      "title": "Inside our Kigali clinic",
+      "description": "A short walk through the clinic in Masaka: the entrance, rehabilitation room and paediatric room.",
+      "sources": [
+        {
+          "src": "/videos/clinic-tour-rwanda.mp4",
+          "poster": "/images/videos/clinic-tour-rwanda.jpg"
+        }
+      ],
+      "shape": "landscape"
+    },
+    {
+      "id": "story-spinal-surgery",
+      "category": "stories",
+      "title": "Back to normal after spinal surgery",
+      "description": "A patient shares his recovery after back surgery.",
+      "sources": [
+        {
+          "src": "/videos/story-spinal-surgery.mp4",
+          "poster": "/images/videos/story-spinal-surgery.jpg"
+        }
+      ],
+      "shape": "portrait"
+    },
+    {
+      "id": "story-paediatric",
+      "category": "stories",
+      "title": "Helping children move",
+      "description": "Paediatric physiotherapy at Oleander.",
+      "sources": [
+        {
+          "src": "/videos/story-paediatric.mp4",
+          "poster": "/images/videos/story-paediatric.jpg"
+        }
+      ],
+      "shape": "landscape"
+    },
+    {
+      "id": "community-outreach",
+      "category": "community",
+      "title": "Community outreach",
+      "description": "Our team meeting people in the community.",
+      "sources": [
+        {
+          "src": "/videos/community-outreach.mp4",
+          "poster": "/images/videos/community-outreach.jpg"
+        }
+      ],
+      "shape": "landscape"
+    },
+    {
+      "id": "community-children",
+      "category": "community",
+      "title": "Health checks with children",
+      "description": "Children learning about health and the body with our team.",
+      "sources": [
+        {
+          "src": "/videos/community-children.mp4",
+          "poster": "/images/videos/community-children.jpg"
+        }
+      ],
+      "shape": "portrait"
+    }
+  ]
+}

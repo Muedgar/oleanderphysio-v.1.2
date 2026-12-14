@@ -22,10 +22,10 @@ export const siteConfig = {
 } as const;
 
 export const brandPalette = {
-  teal: "#2bb4a7",
-  deepTeal: "#168f86",
-  mint: "#d7f2ef",
-  ink: "#102a2a",
-  softGray: "#f5f7f7",
+  teal: "#057e91",
+  deepTeal: "#066a7b",
+  mint: "#cfedf0",
+  ink: "#0a3340",
+  softGray: "#f3fafb",
   white: "#ffffff",
 } as const;

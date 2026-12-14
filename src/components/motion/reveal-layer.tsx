@@ -1,134 +1,58 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const revealPresets = {
-  fade: { y: 18, opacity: 1 },
-  lift: { y: 36, opacity: 1 },
-  image: { scale: 1.06, opacity: 1 },
-  hero: { y: 28, opacity: 1 },
-} as const;
-
-type RevealPreset = keyof typeof revealPresets;
-
-function getRevealPreset(value: string | undefined): RevealPreset {
-  if (value === "image" || value === "hero" || value === "lift") {
-    return value;
-  }
-
-  return "fade";
-}
-
-function getRevealDelay(value: string | undefined) {
-  if (!value) {
-    return 0;
-  }
-
-  const parsed = Number(value);
-  return Number.isFinite(parsed) ? parsed : 0;
-}
-
+// Fades and lifts every [data-reveal] element into view as you scroll.
+// Runs again after each page change. Content stays visible if JS is off or
+// the person prefers reduced motion.
 export function RevealLayer() {
+  const pathname = usePathname();
+
   useEffect(() => {
-    let isCancelled = false;
-    let observer: IntersectionObserver | undefined;
-    let fallbackTimer: number | undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const root = document.documentElement;
+    const elements = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)"),
+    );
 
-    if (reduceMotion) {
-      return;
-    }
-
-    async function setupReveals() {
-      const gsapModule = await import("gsap");
-      const gsap = gsapModule.gsap;
-
-      if (isCancelled) {
-        return;
-      }
-
-      const elements = gsap.utils.toArray<HTMLElement>("[data-reveal]");
-      const heroElements = elements.filter(
-        (element) => getRevealPreset(element.dataset.reveal) === "hero",
-      );
-      const scrollElements = elements.filter(
-        (element) => getRevealPreset(element.dataset.reveal) !== "hero",
-      );
-
-      heroElements.forEach((element) => {
-        const delay = getRevealDelay(element.dataset.revealDelay);
-
-        gsap.fromTo(
-          element,
-          revealPresets.hero,
-          {
-            y: 0,
-            opacity: 1,
-            delay,
-            duration: 1,
-            ease: "power3.out",
-            clearProps: "transform,opacity,willChange",
-          },
-        );
-      });
-
-      scrollElements.forEach((element) => {
-        const preset = getRevealPreset(element.dataset.reveal);
-
-        gsap.set(element, revealPresets[preset]);
-      });
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
-              return;
-            }
-
-            const element = entry.target as HTMLElement;
-            const preset = getRevealPreset(element.dataset.reveal);
-            const delay = getRevealDelay(element.dataset.revealDelay);
-
-            gsap.to(element, {
-              y: 0,
-              scale: 1,
-              opacity: 1,
-              delay,
-              duration: preset === "image" ? 1.05 : 0.9,
-              ease: "power3.out",
-              clearProps: "transform,opacity,willChange",
-            });
-            observer?.unobserve(element);
-          });
-        },
-        { rootMargin: "0px 0px -16% 0px", threshold: 0.12 },
-      );
-
-      scrollElements.forEach((element) => observer?.observe(element));
-
-      fallbackTimer = window.setTimeout(() => {
-        gsap.set(elements, {
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          clearProps: "transform,opacity,willChange",
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
         });
-      }, 2400);
-    }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
 
-    setupReveals();
+    elements.forEach((element) => {
+      const delay = element.dataset.revealDelay;
+      if (delay) element.style.setProperty("--reveal-delay", `${delay}s`);
+      // Anything already on screen shows straight away.
+      const rect = element.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        requestAnimationFrame(() => element.classList.add("is-visible"));
+      } else {
+        observer.observe(element);
+      }
+    });
+
+    root.classList.add("anim-ready");
+
+    // Safety net: never leave content hidden.
+    const fallback = window.setTimeout(() => {
+      elements.forEach((element) => element.classList.add("is-visible"));
+    }, 6000);
 
     return () => {
-      isCancelled = true;
-      observer?.disconnect();
-      if (fallbackTimer) {
-        window.clearTimeout(fallbackTimer);
-      }
+      observer.disconnect();
+      window.clearTimeout(fallback);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

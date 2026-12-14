@@ -15,7 +15,7 @@ export function CountrySwitch({ className }: { className?: string }) {
       role="radiogroup"
       aria-label="Choose your clinic"
       className={cn(
-        "inline-flex rounded-full bg-white/10 p-0.5 ring-1 ring-white/20",
+        "inline-flex rounded-full bg-white/10 p-0.5 border border-white/20",
         className,
       )}
     >

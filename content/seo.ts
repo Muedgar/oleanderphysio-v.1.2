@@ -1,4 +1,4 @@
-import { clinicImages, promoImages } from "./assets";
+import { clinicImages } from "./assets";
 import { activeSocialLinks, clinics } from "./clinics";
 import { conditions } from "./conditions";
 import { siteConfig } from "./site";
@@ -13,7 +13,7 @@ export const defaultSeo = {
     locale: siteConfig.locale,
     siteName: siteConfig.name,
     url: siteConfig.siteUrl,
-    image: `${siteConfig.siteUrl}${clinicImages.hallwayOne}`,
+    image: `${siteConfig.siteUrl}${clinicImages.rwandaCourtyard}`,
   },
 } as const;
 
@@ -31,48 +31,56 @@ export const pageSeo = {
     description:
       "Physiotherapy and rehabilitation in Bakau, The Gambia and Masaka, Kigali, Rwanda. Sports, musculoskeletal, neurological and workplace care.",
     path: "/",
-    image: clinicImages.hallwayOne,
-    imageAlt: "Treatment area at Oleander Physio Clinic",
+    image: clinicImages.rwandaCourtyard,
+    imageAlt: "Courtyard and entrance of Oleander Physio Clinic in Masaka, Kigali",
   },
   services: {
     title: "Physiotherapy Services",
     description:
       "Sports, orthopaedic, neurological, paediatric, women's health, cardiorespiratory, geriatric and workplace physiotherapy at Oleander clinics in Kigali, Rwanda and Bakau, The Gambia.",
     path: "/services/",
-    image: promoImages.servicesOverview,
-    imageAlt: "Oleander Physio Clinic services overview",
+    image: clinicImages.rwandaRehabRoom,
+    imageAlt: "Rehabilitation room at Oleander Physio Clinic",
   },
   about: {
     title: "About Oleander",
     description:
       "Oleander Physio Clinic began in Bakau, The Gambia in 2023 and opened in Masaka, Kigali, Rwanda in 2026. Two countries today. Across Africa tomorrow.",
     path: "/about/",
-    image: clinicImages.hallwayTwo,
-    imageAlt: "Oleander Physio Clinic care environment",
+    image: clinicImages.rwandaReception,
+    imageAlt: "Oleander Physio Clinic reception desk",
   },
   clinics: {
     title: "Our Clinics in Kigali, Rwanda and Bakau, The Gambia",
     description:
       "Addresses, phone numbers, opening hours and maps for Oleander physiotherapy clinics in Masaka, Kigali, Rwanda and Bakau, The Gambia.",
     path: "/our-clinics/",
-    image: clinicImages.hallwayTwo,
-    imageAlt: "Oleander Physio Clinic care environment",
+    image: clinicImages.gambiaBuilding,
+    imageAlt: "Oleander Physio Clinic at the Cornerstone Center, Bakau",
   },
   book: {
     title: "Book a Physiotherapy Appointment",
     description:
       "Book physiotherapy in Kigali, Rwanda or Bakau, The Gambia. Call or WhatsApp your nearest Oleander clinic.",
     path: "/book/",
-    image: promoImages.appointment,
-    imageAlt: "Oleander Physio Clinic appointment poster",
+    image: clinicImages.rwandaEntrance,
+    imageAlt: "Entrance of Oleander Physio Clinic in Masaka, Kigali",
+  },
+  videos: {
+    title: "Physiotherapy Videos: Health Tips and Exercises",
+    description:
+      "Health tips, exercises and patient stories from Oleander physiotherapists in Rwanda and The Gambia, in English and Kinyarwanda.",
+    path: "/videos/",
+    image: clinicImages.treatmentSession,
+    imageAlt: "Oleander physiotherapist treating a patient",
   },
   conditions: {
     title: "Common Problems We Treat",
     description:
       "Plain-language guides to low back pain, sciatica, knee injuries, sports injuries, stroke recovery and neck pain, and how physiotherapy helps.",
     path: "/conditions/",
-    image: clinicImages.hallwayOne,
-    imageAlt: "Treatment area at Oleander Physio Clinic",
+    image: clinicImages.treatmentSession,
+    imageAlt: "Oleander physiotherapist treating a patient",
   },
 } satisfies Record<string, PageSeo>;
 
@@ -95,6 +103,7 @@ export const sitemapPages = [
   { path: pageSeo.clinics.path, priority: 0.9, changeFrequency: "monthly" },
   { path: pageSeo.about.path, priority: 0.75, changeFrequency: "yearly" },
   { path: pageSeo.conditions.path, priority: 0.7, changeFrequency: "yearly" },
+  { path: pageSeo.videos.path, priority: 0.7, changeFrequency: "monthly" },
   ...conditions.map((condition) => ({
     path: `/conditions/${condition.slug}/`,
     priority: 0.7,
