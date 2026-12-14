@@ -4,15 +4,19 @@ import { siteConfig } from "./site";
 
 export const homePage = {
   eyebrow: siteConfig.tagline,
-  title: "Modern rehabilitation,",
+  title: "Rehabilitation for all,",
   titleLight: "across Africa.",
+  mission:
+    "We make evidence-based rehabilitation accessible, so people regain function and return to the life they know.",
+  missionLight:
+    "Our goal is to become Africa's largest rehabilitation provider, reaching the places where care is needed most.",
   intro: siteConfig.clinicsLine,
   heroImage: clinicImages.rwandaCourtyard,
   heroImageAlt: imageAltText.rwandaCourtyard,
   aboutLead:
     "Accessible, evidence-based rehabilitation that restores function, not just eases pain.",
   servicesIntro:
-    "The same specialist care at every Oleander clinic, from sports injuries to stroke recovery.",
+    "The same specialist care at each of our clinics, from sports injuries to stroke recovery.",
   pathwaysIntro:
     "Care is grouped around what your body needs next. Every pathway starts with an assessment and a plan.",
 } as const;
@@ -21,7 +25,7 @@ export const servicesPage = {
   title: "Our clinic",
   titleLight: "services",
   intro:
-    "The same specialist care at every Oleander clinic. Start with what has changed in your body, then find the pathway closest to the support you need.",
+    "The same specialist care at each of our clinics. Start with what has changed in your body, then find the pathway closest to the support you need.",
   heroImage: clinicImages.rwandaRehabRoom,
   heroImageAlt: imageAltText.rwandaRehabRoom,
   groups: serviceGroups,
@@ -41,7 +45,7 @@ export const servicesPage = {
 
 export const aboutPage = {
   title: "About",
-  titleLight: "Oleander",
+  titleLight: "Oleander Physio Clinic",
   intro:
     "A growing rehabilitation provider with clinics in The Gambia and Rwanda, and a goal to reach the places across Africa where care is needed most.",
   heroImage: clinicImages.rwandaReception,
@@ -59,9 +63,55 @@ export const clinicsPage = {
 
 export const videosPage = {
   title: "Learn with",
-  titleLight: "Oleander",
+  titleLight: "Oleander Physio Clinic",
   intro:
     "Health tips, exercises and stories from our physiotherapists and patients.",
   heroImage: clinicImages.treatmentSession,
   heroImageAlt: imageAltText.treatmentSession,
+} as const;
+
+export const foundationPage = {
+  title: "Oleander",
+  titleLight: "Foundation",
+  intro:
+    "Our community arm. We bring rehabilitation to children and adults living with physical and neurological conditions who face barriers to care.",
+  heroImage: "/images/community/school-talk-3.webp",
+  heroImageAlt: "Oleander Physio Clinic physiotherapist speaking to pupils at a school in Rwanda",
+  focus: [
+    {
+      title: "Access to care",
+      body: "Rehabilitation for people who cannot afford it or live far from a clinic.",
+    },
+    {
+      title: "Children",
+      body: "Early physiotherapy, mobility aids and support for families.",
+    },
+    {
+      title: "Community education",
+      body: "Health talks, workshops and caregiver training in schools, workplaces and neighbourhoods.",
+    },
+  ],
+  ways: [
+    {
+      id: "donate",
+      title: "Donate",
+      body: "Fund therapy sessions, mobility aids and outreach for patients who cannot pay. Contact us and we will share how to give and how your gift is used.",
+      cta: "Give to the Foundation",
+      subject: "Donation to the Oleander Foundation",
+    },
+    {
+      id: "partner",
+      title: "Partner with us",
+      body: "Hospitals, NGOs, schools, employers and sports organisations: work with us on referrals, outreach programmes and community projects.",
+      cta: "Become a partner",
+      subject: "Partnership with the Oleander Foundation",
+    },
+    {
+      id: "help",
+      title: "Help the clinic",
+      body: "We welcome physiotherapists, students on placement, volunteers for outreach days, and people who can help with equipment, transport, design or IT.",
+      cta: "Offer your help",
+      subject: "I would like to help Oleander Physio Clinic",
+    },
+  ],
 } as const;

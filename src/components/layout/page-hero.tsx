@@ -27,7 +27,7 @@ export function PageHero({
   return (
     <section className={cn("relative isolate overflow-hidden bg-clinic-mist", className)}>
       <DecoBars />
-      <Container className="grid items-center gap-6 py-14 md:grid-cols-[1.2fr_0.8fr] md:py-20">
+      <Container className="grid items-center gap-6 py-14 md:grid-cols-[1.05fr_0.95fr] md:py-16">
         <div className="max-w-2xl">
           {eyebrow ? (
             <p className="editorial-eyebrow animate-rise">{eyebrow}</p>
@@ -52,7 +52,7 @@ export function PageHero({
             src={image}
             alt={imageAlt}
             priority
-            className="mx-auto w-full max-w-[17rem] md:max-w-sm"
+            className="mx-auto w-full max-w-[22rem] md:max-w-[30rem]"
           />
         ) : null}
       </Container>

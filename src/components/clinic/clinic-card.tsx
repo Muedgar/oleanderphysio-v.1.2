@@ -3,17 +3,16 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import {
   Clock,
-  HeartHandshake,
   Mail,
   MapPin,
   Phone,
   ShieldCheck,
   Star,
-  Users,
 } from "lucide-react";
 
 import { brandAssets, type Clinic } from "../../../content";
 import { Button } from "@/components/ui/button";
+import { InsuranceLogos } from "./insurance-logos";
 
 // Built from one template so a new clinic only needs a new entry in content/clinics.ts.
 export function ClinicCard({ clinic }: { clinic: Clinic }) {
@@ -23,7 +22,7 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
       className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-clinic-mint bg-white shadow-sm"
       aria-labelledby={`${clinic.id}-title`}
     >
-      <div className="relative aspect-[16/9] bg-muted">
+      <div className="relative aspect-[4/3] bg-muted">
         {clinic.photo ? (
           <Image
             src={clinic.photo}
@@ -85,16 +84,7 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
           {clinic.insuranceAccepted.length ? (
             <Detail icon={ShieldCheck} label="Insurance accepted">
               {clinic.insuranceAccepted.join(", ")}
-            </Detail>
-          ) : null}
-          {clinic.partners.length ? (
-            <Detail icon={Users} label="We work with">
-              {clinic.partners.join(", ")}
-            </Detail>
-          ) : null}
-          {clinic.communityWork.length ? (
-            <Detail icon={HeartHandshake} label="In the community">
-              {clinic.communityWork.join(". ")}.
+              <InsuranceLogos clinic={clinic} className="mt-3" />
             </Detail>
           ) : null}
         </dl>
@@ -177,7 +167,10 @@ export function ClinicCompact({ clinic }: { clinic: Clinic }) {
         {clinic.hours.map((h) => `${h.days.replace("Monday to Friday", "Mon–Fri").replace("Saturday", "Sat")} ${h.time}`).join(" · ")}
       </p>
       {clinic.insuranceAccepted.length ? (
-        <p>Insurance: {clinic.insuranceAccepted.join(", ")}</p>
+        <>
+          <p>Insurance accepted: {clinic.insuranceAccepted.join(", ")}</p>
+          <InsuranceLogos clinic={clinic} className="mt-2 [&_li]:h-12 [&_li]:w-16" />
+        </>
       ) : null}
       <a
         href={clinic.mapsUrl}

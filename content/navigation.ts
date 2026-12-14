@@ -1,19 +1,23 @@
 export const mainNavigation = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services/" },
+  { label: "Sports & events", href: "/sports-events/" },
+  { label: "Occupational health", href: "/occupational-health/" },
   { label: "About", href: "/about/" },
   { label: "Our clinics", href: "/our-clinics/" },
+  { label: "Foundation", href: "/foundation/" },
   { label: "Book", href: "/book/" },
 ] as const;
 
 export const footerNavigation = [
   {
-    title: "Oleander",
+    title: "Oleander Physio Clinic",
     links: [
       { label: "Services", href: "/services/" },
       { label: "About", href: "/about/" },
       { label: "Our clinics", href: "/our-clinics/" },
       { label: "Videos", href: "/videos/" },
+      { label: "Oleander Foundation", href: "/foundation/" },
       { label: "Book an appointment", href: "/book/" },
     ],
   },
@@ -23,7 +27,8 @@ export const footerNavigation = [
       { label: "Sports Physiotherapy", href: "/services/#sports-physiotherapy" },
       { label: "Neurological Physiotherapy", href: "/services/#neurological-physiotherapy" },
       { label: "Paediatric Physiotherapy", href: "/services/#paediatric-physiotherapy" },
-      { label: "For employers", href: "/services/#for-employers" },
+      { label: "Sports and event physiotherapy", href: "/sports-events/" },
+      { label: "Occupational health and ergonomics", href: "/occupational-health/" },
     ],
   },
   {

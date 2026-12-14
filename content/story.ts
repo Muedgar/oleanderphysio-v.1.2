@@ -11,8 +11,22 @@ export const ourStory = {
     { year: "Next", label: "Across Africa", detail: "More countries to come" },
   ],
   founderLine:
-    "Oleander was founded by PT SIBO Erick, a physiotherapist with a vision for accessible rehabilitation across Africa.",
+    "Oleander Physio Clinic was founded by PT SIBO Erick, a physiotherapist with a vision for accessible rehabilitation across Africa.",
 } as const;
+
+// DRAFT founder note for PT SIBO Erick to approve or rewrite.
+export const founderNote = {
+  heading: "A note from",
+  headingLight: "our founder",
+  paragraphs: [
+    "I started Oleander Physio Clinic to change how physiotherapy reaches people in Africa. Too many people live with pain, injury or disability simply because good rehabilitation is too far away or too expensive.",
+    "We began in Bakau, The Gambia, and opened in Masaka, Kigali. Our goal is rehabilitation for all: care that restores function and helps people return to the life they know. This is Africans coming together to solve an African problem, one clinic and one country at a time.",
+    "Thank you for trusting us with your recovery.",
+  ],
+  name: "PT SIBO Erick",
+  role: "Founder and managing director",
+  photo: "/images/team/sibo-erick.webp",
+};
 
 export const values = [
   {
@@ -81,20 +95,19 @@ export type PatientStory = {
 export const patientStories: PatientStory[] = [
   {
     title: "Back to normal after spinal surgery",
-    body: "A patient with sciatica had a lumbar discectomy. After surgery, he couldn't find a place for rehabilitation, and his pain began to return. At Oleander, he followed a structured physiotherapy programme. His pain settled, and today he is back to his normal life.",
+    body: "A patient with sciatica had a lumbar discectomy. After surgery, he couldn't find a place for rehabilitation, and his pain began to return. At Oleander Physio Clinic, he followed a structured physiotherapy programme. His pain settled, and today he is back to his normal life.",
     videoId: "story-spinal-surgery",
     consentOnFile: true,
   },
   {
     title: "Pain-free after knee surgery",
-    body: "After a partial meniscectomy and two months of rehabilitation in Dubai, a patient completed three more months of full rehabilitation at Oleander. He is now back to normal activity, with no pain.",
+    body: "After a partial meniscectomy and two months of rehabilitation in Dubai, a patient completed three more months of full rehabilitation at Oleander Physio Clinic. He is now back to normal activity, with no pain.",
     videoUrl: "https://vt.tiktok.com/ZSsT4KUnE/",
     consentOnFile: true,
   },
   {
     title: "Filling a gap in The Gambia",
-    body: "As one of the first physiotherapy clinics in The Gambia, Oleander has treated many people who had nowhere else to turn, from adults with long-standing low back pain to children whose conditions were first identified at our clinic. Paediatric physiotherapy is still a scarce service, and we are working to make it available to every family who needs it.",
-    videoId: "story-paediatric",
+    body: "As one of the first physiotherapy clinics in The Gambia, Oleander Physio Clinic has treated many people who had nowhere else to turn, from adults with long-standing low back pain to children whose conditions were first identified at our clinic. Paediatric physiotherapy is still a scarce service, and we are working to make it available to every family who needs it.",
     consentOnFile: true,
   },
 ];
@@ -119,7 +132,7 @@ export const communityActivities: CommunityActivity[] = [
     description:
       "Our team visits schools to talk with pupils and teachers about healthy movement and growing bodies.",
     image: "/images/community/school-talk-3.webp",
-    imageAlt: "Oleander physiotherapist speaking to pupils at a school assembly in Rwanda",
+    imageAlt: "Oleander Physio Clinic physiotherapist speaking to pupils at a school assembly in Rwanda",
   },
   {
     title: "Community health talks",
@@ -147,7 +160,7 @@ export const communityActivities: CommunityActivity[] = [
 ];
 
 export const accessibleCareLine =
-  "Oleander keeps care accessible to the people who need it most. Contact your nearest clinic to discuss your care.";
+  "Oleander Physio Clinic keeps care accessible to the people who need it most. Contact your nearest clinic to discuss your care.";
 
 // DRAFT answers: the clinic will confirm the final wording.
 export const commonQuestions = [
@@ -192,7 +205,36 @@ export const firstVisitSteps = [
   },
 ] as const;
 
-export type TeamMember = { name: string; role: string; photo?: string };
+export type TeamMember = {
+  name: string;
+  role: string;
+  photo: string;
+  clinics: ("gambia" | "rwanda")[];
+};
 
-// Not shown for now. Add people here later and the About page shows a team section.
-export const teamMembers: TeamMember[] = [];
+export const teamMembers: TeamMember[] = [
+  {
+    name: "Muhammad Abubakar",
+    role: "Lead physiotherapist",
+    photo: "/images/team/muhammad-abubakar.webp",
+    clinics: ["gambia"],
+  },
+  {
+    name: "Binta Jaiteh",
+    role: "Physiotherapy assistant",
+    photo: "/images/team/binta-jaiteh.webp",
+    clinics: ["gambia"],
+  },
+  {
+    name: "Fateema Bah",
+    role: "Physiotherapy assistant",
+    photo: "/images/team/fateema-bah.webp",
+    clinics: ["gambia"],
+  },
+  {
+    name: "PT SIBO Erick",
+    role: "Founder and managing director",
+    photo: "/images/team/sibo-erick.webp",
+    clinics: ["rwanda", "gambia"],
+  },
+];

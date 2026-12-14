@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { CalendarDays, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 import {
@@ -13,8 +13,6 @@ import {
   siteConfig,
 } from "../../../content";
 import { Button } from "@/components/ui/button";
-import { useClinic } from "@/components/clinic/clinic-context";
-import { TopBar } from "@/components/clinic/country-switch";
 import { cn } from "@/lib/utils";
 
 function isActivePath(pathname: string, href: string) {
@@ -29,12 +27,10 @@ function isActivePath(pathname: string, href: string) {
 export default function NavBar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const { clinic } = useClinic();
 
   return (
     <header className="sticky top-0 z-50">
-      <TopBar />
-      <div className="border-b border-border bg-background/95 backdrop-blur">
+      <div className="border-b border-border/70 bg-white/80 backdrop-blur-xl">
         <nav
           className="container flex min-h-[4.5rem] items-center justify-between gap-4 py-2"
           aria-label="Main"
@@ -55,8 +51,10 @@ export default function NavBar() {
             />
           </Link>
 
-          <div className="hidden items-center gap-1 lg:flex">
-            {mainNavigation.map((item) => {
+          <div className="hidden items-center gap-0.5 xl:flex">
+            {mainNavigation
+              .filter((item) => item.href !== "/" && item.href !== "/book/")
+              .map((item) => {
               const active = isActivePath(pathname, item.href);
 
               return (
@@ -65,7 +63,7 @@ export default function NavBar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "focus-ring rounded-md px-3 py-2 text-[15px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                    "focus-ring whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                     active && "bg-secondary text-primary",
                   )}
                 >
@@ -77,14 +75,14 @@ export default function NavBar() {
 
           <div className="flex items-center gap-2">
             <Button asChild className="hidden sm:inline-flex">
-              <a href={clinic.receptionHref}>
-                <Phone aria-hidden="true" />
-                Call {clinic.shortLabel}
-              </a>
+              <Link href="/book/">
+                <CalendarDays aria-hidden="true" />
+                Book an appointment
+              </Link>
             </Button>
             <button
               type="button"
-              className="focus-ring inline-flex size-11 items-center justify-center rounded-md border border-border bg-background text-foreground lg:hidden"
+              className="focus-ring inline-flex size-11 items-center justify-center rounded-md border border-border bg-background text-foreground xl:hidden"
               aria-label={isOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
@@ -100,7 +98,7 @@ export default function NavBar() {
         </nav>
 
         {isOpen ? (
-          <div id="mobile-menu" className="border-t border-border bg-background lg:hidden">
+          <div id="mobile-menu" className="border-t border-border bg-background xl:hidden">
             <div className="container grid gap-1 py-4">
               {mainNavigation.map((item) => {
                 const active = isActivePath(pathname, item.href);
@@ -122,10 +120,10 @@ export default function NavBar() {
               })}
               <div className="mt-2 border-t border-border pt-3">
                 <Button asChild className="w-full">
-                  <a href={clinic.receptionHref}>
-                    <Phone aria-hidden="true" />
-                    Call {clinic.shortLabel}: {clinic.receptionPhone}
-                  </a>
+                  <Link href="/book/" onClick={() => setIsOpen(false)}>
+                    <CalendarDays aria-hidden="true" />
+                    Book an appointment
+                  </Link>
                 </Button>
               </div>
             </div>

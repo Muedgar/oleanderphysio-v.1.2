@@ -1,7 +1,15 @@
+import fs from "node:fs";
+import path from "node:path";
+
 import data from "./videos.json";
 
-// Videos are listed in content/videos.json so the clinic can add new ones
-// without touching code. See docs/ADDING-VIDEOS.md.
+// Server-only: reads the public/videos folders at build time.
+//
+// Two ways to add a video (see docs/ADDING-VIDEOS.md):
+// 1. Upload an .mp4 into public/videos/<category>/ — it appears automatically,
+//    titled from its file name ("shoulder-pain.mp4" -> "Shoulder pain").
+// 2. Add an entry to content/videos.json for full control (description,
+//    languages, YouTube links).
 
 export type VideoCategory = "tips" | "exercises" | "inside" | "stories" | "community";
 
@@ -39,7 +47,7 @@ export const videoCategories: { id: VideoCategory; title: string; light: string;
   {
     id: "inside",
     title: "Inside",
-    light: "Oleander",
+    light: "Oleander Physio Clinic",
     intro: "See where your recovery happens.",
   },
   {
@@ -56,9 +64,51 @@ export const videoCategories: { id: VideoCategory; title: string; light: string;
   },
 ];
 
-export const clinicVideos = (data.videos as ClinicVideo[]).filter(
-  (video) => video.sources?.length,
-);
+const listed = (data.videos as ClinicVideo[]).filter((video) => video.sources?.length);
+const listedSrc = new Set(listed.flatMap((video) => video.sources.map((source) => source.src)));
+
+function titleFromFile(file: string) {
+  const words = file
+    .replace(/\.[^.]+$/, "")
+    .replace(/[-_]+/g, " ")
+    .replace(/\bwide\b/i, "")
+    .trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+function uploadedVideos(): ClinicVideo[] {
+  const root = path.join(process.cwd(), "public", "videos");
+  const found: ClinicVideo[] = [];
+  for (const category of videoCategories.map((item) => item.id)) {
+    const dir = path.join(root, category);
+    if (!fs.existsSync(dir)) continue;
+    const files = fs
+      .readdirSync(dir)
+      .filter((file) => /\.(mp4|webm|mov)$/i.test(file))
+      .sort();
+    for (const file of files) {
+      const src = `/videos/${category}/${file}`;
+      if (listedSrc.has(src)) continue;
+      const base = file.replace(/\.[^.]+$/, "");
+      const posterFile = path.join(process.cwd(), "public", "images", "videos", `${base}.jpg`);
+      found.push({
+        id: `${category}-${base}`,
+        category,
+        title: titleFromFile(file),
+        shape: /wide/i.test(file) ? "landscape" : "portrait",
+        sources: [
+          {
+            src,
+            poster: fs.existsSync(posterFile) ? `/images/videos/${base}.jpg` : undefined,
+          },
+        ],
+      });
+    }
+  }
+  return found;
+}
+
+export const clinicVideos: ClinicVideo[] = [...listed, ...uploadedVideos()];
 
 export function getVideo(id: string) {
   return clinicVideos.find((video) => video.id === id);
@@ -66,11 +116,4 @@ export function getVideo(id: string) {
 
 export function videosIn(category: VideoCategory) {
   return clinicVideos.filter((video) => video.category === category);
-}
-
-export function youTubeId(src: string) {
-  const match = src.match(
-    /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/,
-  );
-  return match?.[1];
 }

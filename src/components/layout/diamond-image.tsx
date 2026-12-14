@@ -15,7 +15,7 @@ export function DiamondImage({
   priority?: boolean;
 }) {
   return (
-    <div className={cn("p-[15%]", className)} data-reveal="image">
+    <div className={cn("p-[11%]", className)} data-reveal="image">
       <div className="diamond-frame">
         <div className="diamond-inner">
           <Image

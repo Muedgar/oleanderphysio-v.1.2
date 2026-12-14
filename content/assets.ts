@@ -30,5 +30,5 @@ export const imageAltText = {
   rwandaReception: "Oleander Physio Clinic reception desk with the clinic logo",
   rwandaRehabRoom: "Rehabilitation room with parallel bars and training stairs",
   rwandaPaediatricRoom: "Paediatric room at Oleander Physio Clinic",
-  treatmentSession: "Oleander physiotherapist treating a patient",
+  treatmentSession: "Oleander Physio Clinic physiotherapist treating a patient",
 } as const;

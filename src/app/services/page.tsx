@@ -1,6 +1,7 @@
-import { CheckCircle2, ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, ChevronDown } from "lucide-react";
 
-import { clinics, servicesPage, type Service } from "../../../content";
+import { servicesPage, type Service } from "../../../content";
 import { createPageMetadata } from "@/lib/seo";
 import { BookBlock } from "@/components/clinic/book-block";
 import { Container } from "@/components/layout/container";
@@ -9,7 +10,6 @@ import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { ServiceIcon } from "@/components/services/service-icon";
 import { OpenHashDetails } from "@/components/services/open-hash-details";
-import { Button } from "@/components/ui/button";
 
 export const metadata = createPageMetadata("services");
 
@@ -47,10 +47,10 @@ export default function Services() {
               </a>
             ))}
             <a
-              href="#for-employers"
+              href="#for-organisations"
               className="focus-ring rounded-full border border-clinic-mint bg-clinic-ice px-4 py-2 text-sm font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
             >
-              For employers
+              For teams and employers
             </a>
           </nav>
 
@@ -96,7 +96,7 @@ export default function Services() {
                           <span className="flex-1">
                             <span className="block text-lg font-bold">{service.title}</span>
                             <span className="mt-1 block text-[15px] leading-6 text-muted-foreground">
-                              {service.summary}
+                              {service.oneLine}
                             </span>
                           </span>
                           <ChevronDown
@@ -105,6 +105,7 @@ export default function Services() {
                           />
                         </summary>
                         <div className="space-y-4 border-t border-border px-5 pb-5 pt-4">
+                          <p className="font-medium leading-7 text-foreground">{service.summary}</p>
                           {service.description.map((paragraph) => (
                             <p key={paragraph} className="leading-7 text-muted-foreground">
                               {paragraph}
@@ -133,10 +134,10 @@ export default function Services() {
                           ) : null}
                           {service.slug === "occupational-health-ergonomics" ? (
                             <a
-                              href="#for-employers"
+                              href="/occupational-health/"
                               className="inline-flex text-sm font-semibold text-primary hover:underline"
                             >
-                              Workplace health packages for employers
+                              Occupational health packages and prices for employers
                             </a>
                           ) : null}
                         </div>
@@ -150,39 +151,37 @@ export default function Services() {
         </Container>
       </Section>
 
-      <Section tone="muted" id="for-employers" className="scroll-mt-36">
+      <Section tone="muted" id="for-organisations" className="scroll-mt-36">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
-            <div>
-              <SectionHeading
-                eyebrow="Occupational health and ergonomics"
-                title={servicesPage.employers.title}
-                titleLight={servicesPage.employers.titleLight}
-                description={servicesPage.employers.body}
-              />
-              <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-                {clinics.map((clinic) => (
-                  <Button key={clinic.id} asChild variant="outline">
-                    <a
-                      href={`mailto:${clinic.email}?subject=${encodeURIComponent("Workplace health for our staff")}`}
-                    >
-                      Ask the {clinic.shortLabel} team
-                    </a>
-                  </Button>
-                ))}
-              </div>
-            </div>
-            <ul className="grid gap-3">
-              {servicesPage.employers.points.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-start gap-3 rounded-lg border border-border bg-background p-4 font-semibold"
-                >
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                  {point}
-                </li>
-              ))}
-            </ul>
+          <SectionHeading eyebrow="For teams and employers" title="Care that comes" titleLight="to you." />
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {[
+              {
+                href: "/sports-events/",
+                title: "Sports and event physiotherapy",
+                body: "Clubs, teams, universities, arenas and tournaments, booked event by event. Free injury-prevention session.",
+              },
+              {
+                href: "/occupational-health/",
+                title: "Occupational health and ergonomics",
+                body: "Workplace assessments, staff training and corporate wellness. Pilot from RWF 150,000.",
+              },
+            ].map((item, index) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                data-reveal
+                data-reveal-delay={String(index * 0.1)}
+                className="focus-ring card-lift group rounded-2xl bg-clinic-ink p-7 text-white ring-offset-clinic-mist"
+              >
+                <p className="text-2xl font-extrabold">{item.title}</p>
+                <p className="mt-2 text-white/75">{item.body}</p>
+                <span className="mt-5 inline-flex items-center gap-1 font-semibold text-clinic-aqua">
+                  Learn more
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
           </div>
         </Container>
       </Section>

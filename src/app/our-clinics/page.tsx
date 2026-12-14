@@ -1,4 +1,8 @@
-import { clinics, clinicsPage, getVideo } from "../../../content";
+import {
+  clinics,
+  clinicsPage,
+} from "../../../content";
+import { getVideo } from "../../../content/videos";
 import { createPageMetadata } from "@/lib/seo";
 import { BookBlock } from "@/components/clinic/book-block";
 import { ClinicCard } from "@/components/clinic/clinic-card";
@@ -7,6 +11,7 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { VideoCard } from "@/components/video/video-card";
+import { TeamGrid } from "@/components/story/team-grid";
 
 export const metadata = createPageMetadata("clinics");
 
@@ -31,6 +36,12 @@ export default function OurClinics() {
               </div>
             ))}
           </div>
+          <div className="mt-16">
+            <SectionHeading eyebrow="Our team" title="Who you will" titleLight="meet." />
+            <div className="mt-8">
+              <TeamGrid />
+            </div>
+          </div>
           {tour ? (
             <div className="mt-14 grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
               <SectionHeading
@@ -39,8 +50,8 @@ export default function OurClinics() {
                 titleLight="Kigali clinic"
                 description={tour.description}
               />
-              <div data-reveal="image">
-                <VideoCard video={tour} shape="landscape" showText={false} />
+              <div className="mx-auto w-full max-w-xs" data-reveal="image">
+                <VideoCard video={tour} showText={false} />
               </div>
             </div>
           ) : null}
