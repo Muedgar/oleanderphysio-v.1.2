@@ -2,29 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens follow the Oleander workplace health brochure:
+   deep ink #0a3340, brand teal #057e91, aqua tints, Inter type. */
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 180 45% 11%;
+    --foreground: 195 73% 15%; /* #0a3340 */
     --card: 0 0% 100%;
-    --card-foreground: 180 45% 11%;
-    --primary: 174 61% 44%;
+    --card-foreground: 195 73% 15%;
+    --primary: 188 93% 29%; /* #057e91 */
     --primary-foreground: 0 0% 100%;
-    --secondary: 176 47% 93%;
-    --secondary-foreground: 180 45% 11%;
-    --muted: 180 14% 96%;
-    --muted-foreground: 178 14% 38%;
-    --accent: 49 91% 61%;
-    --accent-foreground: 180 45% 11%;
+    --secondary: 186 55% 87%; /* #cfedf0 */
+    --secondary-foreground: 195 73% 15%;
+    --muted: 186 50% 97%; /* #f3fafb */
+    --muted-foreground: 196 17% 36%;
+    --accent: 186 48% 66%; /* #7cccd4 */
+    --accent-foreground: 195 73% 15%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
-    --border: 180 18% 88%;
-    --input: 180 18% 88%;
-    --ring: 174 61% 44%;
-    --radius: 0.5rem;
-    --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --font-display: Optima, "Avenir Next", "Segoe UI", "Helvetica Neue", Arial,
+    --border: 186 33% 88%;
+    --input: 186 33% 88%;
+    --ring: 188 93% 29%;
+    --radius: 0.75rem;
+    --font-sans: "Inter Variable", "Inter", "Segoe UI", "Helvetica Neue", Arial,
       sans-serif;
+    --font-display: "Inter Variable", "Inter", "Segoe UI", Arial, sans-serif;
   }
 
   * {
@@ -38,13 +40,14 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
-    font-feature-settings: "kern";
+    font-size: 16px;
   }
 
   h1,
   h2,
   h3 {
     text-wrap: balance;
+    letter-spacing: -0.02em;
   }
 
   p {
@@ -68,40 +71,47 @@
   }
 
   .editorial-section {
-    @apply border-t border-border/70 py-20 md:py-28 lg:py-36;
+    @apply py-20 md:py-28;
   }
 
   .editorial-section-large {
-    @apply border-t border-border/70 py-24 md:py-36 lg:py-40;
+    @apply py-24 md:py-32;
   }
 
+  /* Small spaced capitals, as in the brochure ("WHO WE ARE"). */
   .editorial-eyebrow {
-    @apply inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-normal text-primary md:text-sm;
+    @apply inline-block text-xs font-bold uppercase text-primary md:text-[13px];
+    letter-spacing: 0.22em;
   }
 
-  .editorial-eyebrow::after {
-    content: "";
-    @apply block h-px w-10 bg-primary/45;
+  /* Short teal bar under titles. */
+  .title-bar {
+    @apply mt-5 block h-1 w-14 rounded-full bg-primary;
   }
 
   .editorial-title {
-    @apply font-display text-4xl font-semibold leading-[1.03] tracking-normal text-foreground md:text-6xl;
+    @apply text-4xl font-extrabold leading-[1.05] text-foreground md:text-5xl;
   }
 
   .editorial-title-large {
-    @apply font-display text-4xl font-semibold leading-[1.02] tracking-normal text-foreground md:text-6xl lg:text-7xl;
+    @apply text-4xl font-extrabold leading-[1.04] text-foreground md:text-6xl;
   }
 
   .editorial-hero-title {
-    @apply font-display text-5xl font-semibold leading-[1.01] tracking-normal text-white sm:text-6xl md:text-7xl md:leading-[0.98] lg:text-8xl;
+    @apply text-[2.6rem] font-extrabold leading-[1.02] text-white sm:text-6xl md:text-7xl;
   }
 
   .editorial-title-inverse {
-    @apply font-display text-4xl font-semibold leading-[1.03] tracking-normal text-white md:text-6xl;
+    @apply text-4xl font-extrabold leading-[1.05] text-white md:text-5xl;
+  }
+
+  /* Second, lighter half of a two-tone brochure title. */
+  .title-light {
+    @apply block font-normal;
   }
 
   .editorial-copy {
-    @apply text-base leading-8 text-muted-foreground md:text-lg md:leading-9;
+    @apply text-base leading-8 text-muted-foreground md:text-lg;
   }
 
   .editorial-copy-large {
@@ -109,26 +119,147 @@
   }
 
   .editorial-image-frame {
-    @apply relative overflow-hidden rounded-lg bg-muted shadow-soft;
+    @apply relative overflow-hidden rounded-2xl bg-muted shadow-soft;
   }
 
   .editorial-image {
-    @apply object-cover saturate-[0.92] contrast-[0.96];
+    @apply object-cover;
   }
 
-  .editorial-grid-lines {
-    @apply overflow-hidden rounded-lg border border-border bg-border;
+  /* Rounded diamond photo frame from the brochure. */
+  .diamond-frame {
+    @apply relative aspect-square overflow-hidden shadow-soft;
+    border-radius: 22%;
+    transform: rotate(45deg);
   }
 
-  [data-reveal] {
-    will-change: transform, opacity;
+  .diamond-frame > .diamond-inner {
+    @apply absolute;
+    inset: -21%;
+    transform: rotate(-45deg);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    [data-reveal] {
-      opacity: 1 !important;
-      transform: none !important;
-      will-change: auto;
-    }
+  /* Diagonal rounded bars used as decoration in the brochure. */
+  .deco-bar {
+    @apply pointer-events-none absolute rounded-full;
+    transform: rotate(-35deg);
+  }
+
+  .card-lift {
+    @apply transition duration-300 ease-out;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgb(10 51 64 / 0.12);
+  }
+}
+
+/* ---------- Animations ---------- */
+
+/* Elements marked data-reveal fade and rise into view. They are only hidden
+   once JavaScript has started, so the content is never lost without it. */
+.anim-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.anim-ready [data-reveal="image"] {
+  transform: scale(0.94);
+}
+
+.anim-ready [data-reveal="left"] {
+  transform: translateX(-32px);
+}
+
+.anim-ready [data-reveal="right"] {
+  transform: translateX(32px);
+}
+
+.anim-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes float-bar {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(31 157 85 / 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgb(31 157 85 / 0);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-slow-zoom {
+  animation: slow-zoom 9s ease-out both;
+}
+
+.animate-float {
+  animation: float-bar 7s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s ease-out infinite;
+}
+
+.animate-rise {
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--rise-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .anim-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .animate-slow-zoom,
+  .animate-float,
+  .animate-pulse-ring,
+  .animate-rise {
+    animation: none !important;
+  }
+
+  .card-lift:hover {
+    transform: none;
   }
 }

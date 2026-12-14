@@ -6,14 +6,14 @@ import {
   clinicImages,
   conditions,
   getCondition,
-  getEducationVideo,
+  getVideo,
 } from "../../../../content";
 import { buildMetadata } from "@/lib/seo";
 import { BookBlock } from "@/components/clinic/book-block";
 import { Container } from "@/components/layout/container";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
-import { EducationVideoCard } from "@/components/story/education-video";
+import { VideoCard } from "@/components/video/video-card";
 
 type Params = { params: { slug: string } };
 
@@ -30,15 +30,15 @@ export function generateMetadata({ params }: Params) {
     title: condition.searchTitle,
     description: `${condition.summary} Physiotherapy in Kigali, Rwanda and Bakau, The Gambia.`,
     path: `/conditions/${condition.slug}/`,
-    image: clinicImages.hallwayOne,
-    imageAlt: "Treatment area at Oleander Physio Clinic",
+    image: clinicImages.treatmentSession,
+    imageAlt: "Oleander physiotherapist treating a patient",
   });
 }
 
 export default function ConditionPage({ params }: Params) {
   const condition = getCondition(params.slug);
   if (!condition) notFound();
-  const video = condition.videoId ? getEducationVideo(condition.videoId) : undefined;
+  const video = condition.videoId ? getVideo(condition.videoId) : undefined;
 
   return (
     <>
@@ -50,7 +50,7 @@ export default function ConditionPage({ params }: Params) {
       <Section className="py-12 md:py-16">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[1.3fr_0.7fr]">
-            <article className="max-w-2xl">
+            <article className="max-w-2xl" data-reveal>
               <h2 className="text-2xl font-bold">What it is</h2>
               {condition.whatItIs.map((paragraph) => (
                 <p key={paragraph} className="mt-4 text-[17px] leading-8 text-muted-foreground">
@@ -99,7 +99,7 @@ export default function ConditionPage({ params }: Params) {
 
             {video ? (
               <aside>
-                <EducationVideoCard video={video} />
+                <div className="mx-auto max-w-xs" data-reveal="image"><VideoCard video={video} /></div>
               </aside>
             ) : null}
           </div>

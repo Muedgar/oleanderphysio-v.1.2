@@ -100,6 +100,7 @@ export const conditions: Condition[] = [
       { label: "Sports Physiotherapy", href: "/services/#sports-physiotherapy" },
       { label: "Orthopaedic Physiotherapy", href: "/services/#orthopaedic-physiotherapy" },
     ],
+    videoId: "knee-pain",
   },
   {
     slug: "sports-injuries",
@@ -128,6 +129,7 @@ export const conditions: Condition[] = [
       { label: "Sports Physiotherapy", href: "/services/#sports-physiotherapy" },
       { label: "Exercise Therapy and Fitness Conditioning", href: "/services/#exercise-therapy-fitness-conditioning" },
     ],
+    videoId: "agility-drills",
   },
   {
     slug: "stroke-recovery",

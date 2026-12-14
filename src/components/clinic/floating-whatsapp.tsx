@@ -21,7 +21,7 @@ export function FloatingWhatsApp() {
           ? `WhatsApp the ${clinic.shortLabel} clinic`
           : `Call the ${clinic.shortLabel} clinic`
       }
-      className="focus-ring fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full text-white shadow-soft md:hidden"
+      className={`focus-ring fixed bottom-4 right-4 z-50 flex size-14 items-center justify-center rounded-full text-white shadow-soft md:hidden ${whatsapp ? "animate-pulse-ring" : ""}`}
       style={{ backgroundColor: whatsapp ? "#1f9d55" : "hsl(var(--primary))" }}
     >
       {whatsapp ? (

@@ -1,15 +1,14 @@
 import Image from "next/image";
-import { ExternalLink, HeartPulse, Mail, ShieldCheck, Users } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ExternalLink, HeartPulse, Mail, ShieldCheck, Users } from "lucide-react";
 
 import {
   aboutPage,
-  clinicVideo,
   clinics,
   communityActivities,
-  educationVideos,
+  getVideo,
   ourStory,
   publishedPatientStories,
-  siteConfig,
   teamMembers,
   testimonials,
   values,
@@ -21,8 +20,9 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { AfricaMap } from "@/components/story/africa-map";
-import { EducationVideoCard } from "@/components/story/education-video";
-import { TestimonialCard } from "@/components/story/testimonial-card";
+import { QuotesBlock } from "@/components/story/quotes-block";
+import { StatTiles } from "@/components/story/stat-tiles";
+import { VideoCard } from "@/components/video/video-card";
 import { Button } from "@/components/ui/button";
 
 export const metadata = createPageMetadata("about");
@@ -30,11 +30,14 @@ export const metadata = createPageMetadata("about");
 const valueIcons = [ShieldCheck, Users, HeartPulse] as const;
 
 export default function About() {
+  const tour = getVideo("clinic-tour-rwanda");
+
   return (
     <>
       <PageHero
-        eyebrow={siteConfig.tagline}
+        eyebrow="Who we are"
         title={aboutPage.title}
+        titleLight={aboutPage.titleLight}
         description={aboutPage.intro}
         image={aboutPage.heroImage}
         imageAlt={aboutPage.heroImageAlt}
@@ -43,41 +46,75 @@ export default function About() {
       {/* Our story and vision */}
       <Section>
         <Container>
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
-              <p className="editorial-eyebrow">Our story and vision</p>
-              <h2 className="editorial-title mt-5">{ourStory.closer}</h2>
-              <p className="editorial-copy mt-6">{ourStory.body}</p>
+              <SectionHeading
+                eyebrow="Our story and vision"
+                title="Two countries today."
+                titleLight="Across Africa tomorrow."
+              />
+              <p className="editorial-copy mt-6" data-reveal>
+                {ourStory.body}
+              </p>
               <ol className="mt-8 grid gap-3 sm:grid-cols-3">
-                {ourStory.timeline.map((step) => (
-                  <li key={step.year} className="rounded-lg border border-border p-4">
-                    <span className="block font-display text-2xl font-semibold text-primary">
-                      {step.year}
-                    </span>
+                {ourStory.timeline.map((step, index) => (
+                  <li
+                    key={step.year}
+                    data-reveal
+                    data-reveal-delay={String(index * 0.1)}
+                    className="rounded-2xl border border-clinic-mint bg-clinic-ice p-4"
+                  >
+                    <span className="block text-2xl font-extrabold text-primary">{step.year}</span>
                     <span className="mt-1 block font-bold">{step.label}</span>
                     <span className="block text-sm text-muted-foreground">{step.detail}</span>
                   </li>
                 ))}
               </ol>
             </div>
-            <AfricaMap className="mx-auto w-full max-w-md" />
+            <div data-reveal="image">
+              <AfricaMap className="mx-auto w-full max-w-md" />
+            </div>
           </div>
         </Container>
       </Section>
 
+      {/* Inside Oleander */}
+      {tour ? (
+        <Section tone="muted">
+          <Container>
+            <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+              <div>
+                <SectionHeading
+                  eyebrow="Inside Oleander"
+                  title="See where"
+                  titleLight="your recovery happens."
+                  description="Our clinics are built for rehabilitation: treatment rooms, a rehabilitation room with parallel bars and training stairs, and a dedicated paediatric room."
+                />
+                <StatTiles className="mt-8" />
+              </div>
+              <div data-reveal="image">
+                <VideoCard video={tour} shape="landscape" />
+              </div>
+            </div>
+          </Container>
+        </Section>
+      ) : null}
+
       {/* Values */}
-      <Section tone="muted">
+      <Section>
         <Container>
-          <SectionHeading
-            eyebrow="Our values"
-            title="Move better, recover stronger, live healthier."
-          />
+          <SectionHeading eyebrow="Our values" title="Move better, recover stronger," titleLight="live healthier." />
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {values.map((value, index) => {
               const Icon = valueIcons[index] ?? ShieldCheck;
               return (
-                <div key={value.title} className="rounded-lg border border-border bg-background p-6">
-                  <span className="flex size-11 items-center justify-center rounded-md bg-secondary text-primary">
+                <div
+                  key={value.title}
+                  data-reveal
+                  data-reveal-delay={String(index * 0.08)}
+                  className="card-lift rounded-2xl border border-clinic-mint bg-white p-6"
+                >
+                  <span className="flex size-11 items-center justify-center rounded-xl bg-primary text-white">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <h3 className="mt-4 text-lg font-bold">{value.title}</h3>
@@ -90,50 +127,56 @@ export default function About() {
       </Section>
 
       {/* In the community */}
-      <Section id="community" className="scroll-mt-28">
+      <Section id="community" tone="muted" className="scroll-mt-28">
         <Container>
           <SectionHeading
             eyebrow="In the community"
-            title="Care that reaches beyond the clinic."
+            title="Care that reaches"
+            titleLight="beyond the clinic."
             description="Workshops, health talks and outreach in The Gambia and Rwanda."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {communityActivities.map((activity) => (
-              <article
-                key={activity.title}
-                className="overflow-hidden rounded-lg border border-border bg-card"
-              >
-                <div className="relative aspect-[4/3] bg-secondary">
-                  {activity.image ? (
-                    <Image
-                      src={activity.image}
-                      alt={activity.imageAlt ?? ""}
-                      fill
-                      className="editorial-image"
-                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                    />
+            {communityActivities.map((activity, index) => {
+              const video = activity.videoId ? getVideo(activity.videoId) : undefined;
+              return (
+                <article
+                  key={activity.title}
+                  data-reveal
+                  data-reveal-delay={String(index * 0.08)}
+                  className="card-lift flex flex-col overflow-hidden rounded-2xl border border-clinic-mint bg-white"
+                >
+                  {video ? (
+                    <VideoCard video={video} shape="landscape" showText={false} className="rounded-none border-0" />
                   ) : (
-                    <div className="flex h-full items-center justify-center">
-                      <Users className="size-10 text-primary/60" aria-hidden="true" />
+                    <div className="relative aspect-video bg-clinic-mint">
+                      {activity.image ? (
+                        <Image
+                          src={activity.image}
+                          alt={activity.imageAlt ?? ""}
+                          fill
+                          className="object-cover"
+                          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                        />
+                      ) : null}
                     </div>
                   )}
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-bold uppercase text-primary">{activity.place}</p>
-                  <h3 className="mt-1.5 text-lg font-bold leading-snug">{activity.title}</h3>
-                  <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
-                    {activity.description}
-                  </p>
-                </div>
-              </article>
-            ))}
+                  <div className="p-5">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
+                      {activity.place}
+                    </p>
+                    <h3 className="mt-1.5 text-lg font-bold leading-snug">{activity.title}</h3>
+                    <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
+                      {activity.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-          <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+          <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap" data-reveal>
             {clinics.map((clinic) => (
               <Button key={clinic.id} asChild variant="outline">
-                <a
-                  href={`mailto:${clinic.email}?subject=${encodeURIComponent("Partnership with Oleander")}`}
-                >
+                <a href={`mailto:${clinic.email}?subject=${encodeURIComponent("Partnership with Oleander")}`}>
                   <Mail aria-hidden="true" />
                   Partner with us in {clinic.shortLabel}
                 </a>
@@ -143,85 +186,64 @@ export default function About() {
         </Container>
       </Section>
 
-      {/* Testimonials */}
-      <Section tone="muted">
-        <Container>
-          <SectionHeading eyebrow="What partners say" title="Trusted by teams and institutions." />
-          <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            {testimonials.map((testimonial) => (
-              <TestimonialCard key={testimonial.quote} testimonial={testimonial} />
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Patient stories: only stories with written consent are shown */}
+      {/* Patient stories */}
       {publishedPatientStories.length ? (
         <Section>
           <Container>
-            <SectionHeading eyebrow="Patient stories" title="Back to the life they know." />
-            <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {publishedPatientStories.map((story) => (
-                <article key={story.title} className="rounded-lg border border-border bg-card p-6">
-                  <p className="text-xs font-bold uppercase text-primary">The Gambia</p>
-                  <h3 className="mt-2 text-xl font-bold leading-snug">{story.title}</h3>
-                  <p className="mt-3 leading-7 text-muted-foreground">{story.body}</p>
-                  {story.videoUrl ? (
-                    <a
-                      href={story.videoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 font-semibold text-primary hover:underline"
-                    >
-                      Watch the video on TikTok
-                      <ExternalLink className="size-4" aria-hidden="true" />
-                    </a>
-                  ) : null}
-                </article>
-              ))}
+            <SectionHeading eyebrow="Patient stories" title="Back to the life" titleLight="they know." />
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {publishedPatientStories.map((story, index) => {
+                const video = story.videoId ? getVideo(story.videoId) : undefined;
+                return (
+                  <article
+                    key={story.title}
+                    data-reveal
+                    data-reveal-delay={String(index * 0.08)}
+                    className="flex flex-col overflow-hidden rounded-2xl border border-clinic-mint bg-white"
+                  >
+                    {video ? (
+                      <VideoCard video={video} showText={false} className="rounded-none border-0" />
+                    ) : null}
+                    <div className="flex flex-1 flex-col p-6">
+                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">The Gambia</p>
+                      <h3 className="mt-2 text-xl font-bold leading-snug">{story.title}</h3>
+                      <p className="mt-3 flex-1 leading-7 text-muted-foreground">{story.body}</p>
+                      {story.videoUrl ? (
+                        <a
+                          href={story.videoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-flex items-center gap-1.5 font-semibold text-primary hover:underline"
+                        >
+                          Watch the video on TikTok
+                          <ExternalLink className="size-4" aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
+            <Button asChild variant="outline" className="mt-8" data-reveal>
+              <Link href="/videos/">
+                More videos
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
           </Container>
         </Section>
       ) : null}
 
-      {/* Videos */}
-      <Section tone="muted">
-        <Container>
-          <SectionHeading
-            eyebrow="Learn with Oleander"
-            title="Short videos from our physiotherapists."
-            description="Watch in English or Kinyarwanda."
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:max-w-3xl">
-            {clinicVideo.src ? (
-              <figure className="overflow-hidden rounded-lg border border-border bg-card p-4 sm:col-span-2">
-                <video
-                  className="w-full rounded-md"
-                  controls
-                  playsInline
-                  preload="none"
-                  poster={clinicVideo.poster}
-                >
-                  <source src={clinicVideo.src} type="video/mp4" />
-                </video>
-                <figcaption className="mt-3 font-bold">Inside Oleander</figcaption>
-              </figure>
-            ) : null}
-            {educationVideos.map((video) => (
-              <EducationVideoCard key={video.id} video={video} />
-            ))}
-          </div>
-        </Container>
-      </Section>
+      <QuotesBlock testimonials={testimonials} />
 
       {/* Team: hidden until members are added in content/story.ts */}
       {teamMembers.length ? (
         <Section>
           <Container>
-            <SectionHeading eyebrow="Our team" title="The people behind your recovery." />
+            <SectionHeading eyebrow="Our team" title="The people behind" titleLight="your recovery." />
             <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {teamMembers.map((member) => (
-                <li key={member.name} className="rounded-lg border border-border p-5">
+                <li key={member.name} className="rounded-2xl border border-border p-5">
                   <p className="font-bold">{member.name}</p>
                   <p className="text-sm text-muted-foreground">{member.role}</p>
                 </li>
@@ -234,7 +256,7 @@ export default function About() {
       {/* Founder line */}
       <Section className="py-12 md:py-14">
         <Container>
-          <p className="mx-auto max-w-2xl text-center text-sm leading-7 text-muted-foreground">
+          <p className="mx-auto max-w-2xl text-center text-sm leading-7 text-muted-foreground" data-reveal>
             {ourStory.founderLine}
           </p>
         </Container>

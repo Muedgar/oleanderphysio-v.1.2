@@ -1,40 +1,58 @@
-import * as React from "react";
-
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
   eyebrow?: string;
   title: string;
+  /** Lighter second half of the title, as in the brochure ("About" + "Oleander"). */
+  titleLight?: string;
   description?: string;
   align?: "left" | "center";
+  inverse?: boolean;
+  as?: "h1" | "h2";
+  id?: string;
   className?: string;
 };
 
 export function SectionHeading({
   eyebrow,
   title,
+  titleLight,
   description,
   align = "left",
+  inverse = false,
+  as: Heading = "h2",
+  id,
   className,
 }: SectionHeadingProps) {
   return (
     <div
-      className={cn(
-        "max-w-3xl",
-        align === "center" && "mx-auto text-center",
-        className,
-      )}
+      className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}
+      data-reveal
     >
       {eyebrow ? (
-        <p className="editorial-eyebrow mb-4">
-          {eyebrow}
-        </p>
+        <p className={cn("editorial-eyebrow", inverse && "text-clinic-aqua")}>{eyebrow}</p>
       ) : null}
-      <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-normal text-foreground md:text-5xl">
+      <Heading
+        id={id}
+        className={cn(
+          "mt-3 text-[2rem] font-extrabold leading-[1.08] md:text-5xl",
+          inverse ? "text-white" : "text-foreground",
+        )}
+      >
         {title}
-      </h2>
+        {titleLight ? <span className="title-light">{titleLight}</span> : null}
+      </Heading>
+      <span
+        className={cn("title-bar", align === "center" && "mx-auto", inverse && "bg-clinic-aqua")}
+        aria-hidden="true"
+      />
       {description ? (
-        <p className="mt-5 text-base leading-8 text-muted-foreground md:text-lg md:leading-9">
+        <p
+          className={cn(
+            "mt-5 text-base leading-8 md:text-lg",
+            inverse ? "text-white/80" : "text-muted-foreground",
+          )}
+        >
           {description}
         </p>
       ) : null}

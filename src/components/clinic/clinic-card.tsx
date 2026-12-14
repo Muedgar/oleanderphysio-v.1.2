@@ -20,7 +20,7 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
   return (
     <article
       id={clinic.id}
-      className="flex scroll-mt-28 flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm"
+      className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-clinic-mint bg-white shadow-sm"
       aria-labelledby={`${clinic.id}-title`}
     >
       <div className="relative aspect-[16/9] bg-muted">
@@ -49,7 +49,7 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
       </div>
 
       <div className="flex flex-1 flex-col p-5 md:p-7">
-        <h2 id={`${clinic.id}-title`} className="font-display text-3xl font-semibold">
+        <h2 id={`${clinic.id}-title`} className="text-3xl font-extrabold">
           {clinic.shortLabel}
         </h2>
         <p className="font-semibold text-primary">{clinic.city}</p>
@@ -99,7 +99,7 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
           ) : null}
         </dl>
 
-        <div className="mt-6 overflow-hidden rounded-md border border-border">
+        <div className="mt-6 overflow-hidden rounded-xl border border-border">
           <iframe
             title={`Map of ${clinic.name}`}
             src={clinic.mapEmbedUrl}

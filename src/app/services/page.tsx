@@ -1,17 +1,12 @@
-import { Briefcase, CheckCircle2, ChevronDown } from "lucide-react";
+import { CheckCircle2, ChevronDown } from "lucide-react";
 
-import {
-  clinicImages,
-  clinics,
-  imageAltText,
-  servicesPage,
-  type Service,
-} from "../../../content";
+import { clinics, servicesPage, type Service } from "../../../content";
 import { createPageMetadata } from "@/lib/seo";
 import { BookBlock } from "@/components/clinic/book-block";
 import { Container } from "@/components/layout/container";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
+import { SectionHeading } from "@/components/layout/section-heading";
 import { ServiceIcon } from "@/components/services/service-icon";
 import { OpenHashDetails } from "@/components/services/open-hash-details";
 import { Button } from "@/components/ui/button";
@@ -33,9 +28,10 @@ export default function Services() {
       <PageHero
         eyebrow="One standard of care at every clinic"
         title={servicesPage.title}
+        titleLight={servicesPage.titleLight}
         description={servicesPage.intro}
-        image={clinicImages.hallwayOne}
-        imageAlt={imageAltText.hallwayOne}
+        image={servicesPage.heroImage}
+        imageAlt={servicesPage.heroImageAlt}
       />
 
       <Section className="py-12 md:py-16">
@@ -45,14 +41,14 @@ export default function Services() {
               <a
                 key={group.id}
                 href={`#${group.id}`}
-                className="focus-ring rounded-full border border-border px-4 py-2 text-sm font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
+                className="focus-ring rounded-full border border-clinic-mint bg-clinic-ice px-4 py-2 text-sm font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
               >
                 {group.title}
               </a>
             ))}
             <a
               href="#for-employers"
-              className="focus-ring rounded-full border border-border px-4 py-2 text-sm font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
+              className="focus-ring rounded-full border border-clinic-mint bg-clinic-ice px-4 py-2 text-sm font-semibold transition-colors hover:bg-primary hover:text-primary-foreground"
             >
               For employers
             </a>
@@ -71,7 +67,7 @@ export default function Services() {
                   className="scroll-mt-36"
                   aria-labelledby={`${group.id}-title`}
                 >
-                  <div className="max-w-3xl">
+                  <div className="max-w-3xl" data-reveal>
                     <p className="editorial-eyebrow">{group.eyebrow}</p>
                     <h2
                       id={`${group.id}-title`}
@@ -85,14 +81,16 @@ export default function Services() {
                   </div>
 
                   <div className="mt-6 grid gap-3 md:grid-cols-2">
-                    {groupServices.map((service) => (
+                    {groupServices.map((service, index) => (
                       <details
+                        data-reveal
+                        data-reveal-delay={String((index % 2) * 0.08)}
                         key={service.slug}
                         id={service.slug}
-                        className="group scroll-mt-36 rounded-lg border border-border bg-card open:shadow-sm"
+                        className="group scroll-mt-36 rounded-2xl border border-clinic-mint bg-white transition-shadow open:shadow-soft"
                       >
                         <summary className="focus-ring flex cursor-pointer list-none items-start gap-4 rounded-lg p-5 [&::-webkit-details-marker]:hidden">
-                          <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-secondary text-primary">
+                          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
                             <ServiceIcon slug={service.slug} className="size-5" />
                           </span>
                           <span className="flex-1">
@@ -156,11 +154,12 @@ export default function Services() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
             <div>
-              <span className="flex size-12 items-center justify-center rounded-md bg-background text-primary">
-                <Briefcase className="size-6" aria-hidden="true" />
-              </span>
-              <h2 className="editorial-title mt-5">{servicesPage.employers.title}</h2>
-              <p className="editorial-copy mt-5">{servicesPage.employers.body}</p>
+              <SectionHeading
+                eyebrow="Occupational health and ergonomics"
+                title={servicesPage.employers.title}
+                titleLight={servicesPage.employers.titleLight}
+                description={servicesPage.employers.body}
+              />
               <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                 {clinics.map((clinic) => (
                   <Button key={clinic.id} asChild variant="outline">

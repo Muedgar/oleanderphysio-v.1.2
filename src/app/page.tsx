@@ -2,35 +2,40 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Star } from "lucide-react";
 
 import {
+  clinicImages,
   clinics,
-  educationVideos,
-  featuredTestimonial,
   homePage,
+  imageAltText,
   ourStory,
   serviceGroups,
   services,
+  testimonials,
+  videosIn,
 } from "../../content";
 import { BookBlock } from "@/components/clinic/book-block";
 import { ImmersiveHero } from "@/components/layout/immersive-hero";
 import { Container } from "@/components/layout/container";
+import { DiamondImage } from "@/components/layout/diamond-image";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
-import { RevealLayer } from "@/components/motion/reveal-layer";
 import { ServiceIcon } from "@/components/services/service-icon";
-import { EducationVideoCard } from "@/components/story/education-video";
-import { TestimonialCard } from "@/components/story/testimonial-card";
+import { StatTiles } from "@/components/story/stat-tiles";
+import { QuotesBlock } from "@/components/story/quotes-block";
+import { VideoCard } from "@/components/video/video-card";
 import { Button } from "@/components/ui/button";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata("home");
 
 export default function Home() {
+  const tips = videosIn("tips").slice(0, 3);
+
   return (
     <>
-      <RevealLayer />
       <ImmersiveHero
         eyebrow={homePage.eyebrow}
         title={homePage.title}
+        titleLight={homePage.titleLight}
         description={homePage.intro}
         image={homePage.heroImage}
         imageAlt={homePage.heroImageAlt}
@@ -46,97 +51,61 @@ export default function Home() {
         }}
       />
 
-      {/* Our story (short) */}
+      {/* Who we are */}
       <Section>
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
-              <p className="editorial-eyebrow" data-reveal="fade">
-                Our story
+              <SectionHeading
+                eyebrow="Who we are"
+                title={ourStory.closer.split(".")[0] + "."}
+                titleLight="Across Africa tomorrow."
+              />
+              <p className="mt-6 text-lg leading-8 text-foreground" data-reveal>
+                {homePage.aboutLead}
               </p>
-              <h2 className="editorial-title mt-5" data-reveal="lift">
-                {ourStory.closer}
-              </h2>
-              <p className="editorial-copy mt-6 max-w-2xl" data-reveal="fade">
+              <p className="editorial-copy mt-4" data-reveal>
                 {ourStory.body}
               </p>
-              <Button asChild variant="outline" className="mt-8">
+              <StatTiles className="mt-8" />
+              <Button asChild variant="outline" className="mt-8" data-reveal>
                 <Link href="/about/">
                   About Oleander
                   <ArrowRight aria-hidden="true" />
                 </Link>
               </Button>
             </div>
-            <ol className="grid gap-px overflow-hidden rounded-lg border border-border bg-border">
-              {ourStory.timeline.map((step) => (
-                <li key={step.year} className="flex items-baseline gap-5 bg-background p-5 md:p-6">
-                  <span className="w-16 shrink-0 font-display text-3xl font-semibold text-primary">
-                    {step.year}
-                  </span>
-                  <span>
-                    <span className="block text-lg font-bold">{step.label}</span>
-                    <span className="block text-muted-foreground">{step.detail}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
+            <DiamondImage
+              src={clinicImages.treatmentSession}
+              alt={imageAltText.treatmentSession}
+              className="mx-auto w-full max-w-sm"
+            />
           </div>
         </Container>
       </Section>
 
-      {/* Pathways: the same four as the Services page */}
+      {/* Services */}
       <Section tone="muted">
         <Container>
           <SectionHeading
-            eyebrow="Care pathways"
-            title="Four ways back into confident movement."
-            description={homePage.pathwaysIntro}
-          />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {serviceGroups.map((group) => (
-              <Link
-                key={group.id}
-                href={`/services/#${group.id}`}
-                className="focus-ring group rounded-lg border border-border bg-background p-6 transition-shadow hover:shadow-clinic-card"
-              >
-                <p className="text-sm font-bold text-primary">{group.eyebrow}</p>
-                <h3 className="mt-4 text-xl font-bold leading-snug">{group.title}</h3>
-                <p className="mt-3 text-[15px] leading-6 text-muted-foreground">
-                  {group.description}
-                </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                  See services
-                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Services grid */}
-      <Section>
-        <Container>
-          <SectionHeading
-            eyebrow="Services"
-            title="Specialist physiotherapy and rehabilitation."
+            eyebrow="Our clinic"
+            title="Specialist"
+            titleLight="services"
             description={homePage.servicesIntro}
           />
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((service) => (
-              <li key={service.slug}>
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((service, index) => (
+              <li key={service.slug} data-reveal data-reveal-delay={String((index % 4) * 0.06)}>
                 <Link
                   href={`/services/#${service.slug}`}
-                  className="focus-ring flex h-full gap-4 rounded-lg border border-border p-5 transition-colors hover:bg-muted"
+                  className="focus-ring card-lift flex h-full flex-col rounded-2xl border border-clinic-mint bg-white p-5"
                 >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-secondary text-primary">
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-white">
                     <ServiceIcon slug={service.slug} className="size-5" />
                   </span>
-                  <span>
-                    <span className="block font-bold">{service.title}</span>
-                    <span className="mt-1 block text-[15px] leading-6 text-muted-foreground">
-                      {service.summary}
-                    </span>
+                  <span className="mt-4 font-bold leading-snug">{service.title}</span>
+                  <span className="mt-1 text-sm leading-6 text-muted-foreground">
+                    {service.summary}
                   </span>
                 </Link>
               </li>
@@ -145,44 +114,90 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* Learn with Oleander */}
-      <Section tone="muted">
+      {/* Pathways, styled like the brochure's package cards */}
+      <section className="relative isolate overflow-hidden bg-clinic-ink py-20 text-white md:py-28">
         <Container>
           <SectionHeading
-            eyebrow="Learn with Oleander"
-            title="Short videos from our physiotherapists."
-            description="Watch in English or Kinyarwanda."
+            inverse
+            eyebrow="Care pathways"
+            title="Four ways back"
+            titleLight="into confident movement."
+            description={homePage.pathwaysIntro}
           />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:max-w-3xl">
-            {educationVideos.map((video) => (
-              <EducationVideoCard key={video.id} video={video} />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {serviceGroups.map((group, index) => (
+              <Link
+                key={group.id}
+                href={`/services/#${group.id}`}
+                data-reveal
+                data-reveal-delay={String(index * 0.08)}
+                className="focus-ring card-lift group flex flex-col rounded-2xl border border-white/10 bg-white/[0.06] p-6 ring-offset-clinic-ink hover:bg-white/10"
+              >
+                <span className="w-fit rounded-md bg-clinic-aqua px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-clinic-ink">
+                  {group.eyebrow}
+                </span>
+                <h3 className="mt-4 text-xl font-bold leading-snug">{group.title}</h3>
+                <p className="mt-3 flex-1 text-[15px] leading-6 text-white/75">
+                  {group.description}
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-clinic-aqua">
+                  See services
+                  <ArrowRight
+                    className="size-4 transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Learn with Oleander */}
+      <Section>
+        <Container>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              eyebrow="Learn with Oleander"
+              title="Health tips"
+              titleLight="from our physiotherapists."
+              description="Short videos, some in English and Kinyarwanda."
+            />
+            <Button asChild variant="outline" data-reveal>
+              <Link href="/videos/">
+                All videos
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+          <div className="mt-10 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-3">
+            {tips.map((video, index) => (
+              <div key={video.id} data-reveal data-reveal-delay={String(index * 0.08)}>
+                <VideoCard video={video} />
+              </div>
             ))}
           </div>
         </Container>
       </Section>
 
-      {/* Proof */}
-      <Section>
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:items-center">
-            <TestimonialCard testimonial={featuredTestimonial} />
-            <div>
-              <p className="editorial-eyebrow">Reviews</p>
-              <h2 className="mt-4 text-2xl font-bold">See what patients say on Google</h2>
-              <div className="mt-5 grid gap-2.5">
-                {clinics.map((clinic) => (
-                  <Button key={clinic.id} asChild variant="outline" className="justify-start">
-                    <a href={clinic.reviewUrl} target="_blank" rel="noopener noreferrer">
-                      <Star aria-hidden="true" className="text-accent" />
-                      {clinic.shortLabel} clinic on Google
-                    </a>
-                  </Button>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
+      {/* What clients said */}
+      <QuotesBlock testimonials={testimonials}>
+        <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap" data-reveal>
+          {clinics.map((clinic) => (
+            <Button
+              key={clinic.id}
+              asChild
+              variant="secondary"
+              className="bg-white/10 text-white border border-white/20 hover:bg-white hover:text-clinic-ink"
+            >
+              <a href={clinic.reviewUrl} target="_blank" rel="noopener noreferrer">
+                <Star aria-hidden="true" />
+                Reviews of our {clinic.shortLabel} clinic on Google
+              </a>
+            </Button>
+          ))}
+        </div>
+      </QuotesBlock>
 
       <BookBlock />
     </>

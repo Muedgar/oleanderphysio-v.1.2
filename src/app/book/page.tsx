@@ -31,10 +31,15 @@ export default function Book() {
 
       <Section tone="muted">
         <Container>
-          <SectionHeading eyebrow="Your first visit" title="What to expect." />
+          <SectionHeading eyebrow="Your first visit" title="What to" titleLight="expect." />
           <ol className="mt-10 grid gap-4 md:grid-cols-3">
             {firstVisitSteps.map((step, index) => (
-              <li key={step.title} className="rounded-lg border border-border bg-background p-6">
+              <li
+                key={step.title}
+                data-reveal
+                data-reveal-delay={String(index * 0.1)}
+                className="rounded-2xl border border-clinic-mint bg-white p-6"
+              >
                 <span className="flex size-10 items-center justify-center rounded-full bg-primary font-bold text-white">
                   {index + 1}
                 </span>
@@ -48,10 +53,10 @@ export default function Book() {
 
       <Section>
         <Container>
-          <SectionHeading eyebrow="Common questions" title="Before you book." />
+          <SectionHeading eyebrow="Common questions" title="Before" titleLight="you book." />
           <div className="mt-8 grid max-w-3xl gap-3">
             {commonQuestions.map((item) => (
-              <details key={item.question} className="group rounded-lg border border-border">
+              <details key={item.question} data-reveal className="group rounded-2xl border border-clinic-mint bg-white">
                 <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg p-5 text-lg font-bold [&::-webkit-details-marker]:hidden">
                   {item.question}
                   <ChevronDown
