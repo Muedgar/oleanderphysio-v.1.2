@@ -118,6 +118,19 @@
       "shape": "portrait"
     },
     {
+      "id": "community-umuganda",
+      "category": "community",
+      "shape": "portrait",
+      "title": "Umuganda health talk",
+      "description": "Working side by side with our neighbours and teaching our community about physiotherapy.",
+      "sources": [
+        {
+          "src": "/videos/community-umuganda.mp4",
+          "poster": "/images/videos/community-umuganda.jpg"
+        }
+      ]
+    },
+    {
       "id": "community-outreach",
       "category": "community",
       "title": "Community outreach",
@@ -133,7 +146,7 @@
     {
       "id": "community-children",
       "category": "community",
-      "title": "Health checks with children",
+      "title": "Health education with children, The Gambia",
       "description": "Children learning about health and the body with our team.",
       "sources": [
         {

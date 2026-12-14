@@ -63,7 +63,7 @@ export default function Foundation() {
               </div>
             </div>
             <figure data-reveal="image">
-              <div className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-soft">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-soft">
                 <Image
                   src="/images/clinic/paediatric-session.webp"
                   alt="Oleander Physio Clinic physiotherapist working with a young child"

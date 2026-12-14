@@ -11,10 +11,10 @@ export const ourStory = {
     { year: "Next", label: "Across Africa", detail: "More countries to come" },
   ],
   founderLine:
-    "Oleander Physio Clinic was founded by PT SIBO Erick, a physiotherapist with a vision for accessible rehabilitation across Africa.",
+    "Oleander Physio Clinic was founded by Dr (PT) Sibo Erick, a physiotherapist with a vision for accessible rehabilitation across Africa.",
 } as const;
 
-// Founder note, in PT SIBO Erick's own words.
+// Founder note, in the founder's own words.
 export const founderNote = {
   heading: "A note from",
   headingLight: "our founder",
@@ -23,7 +23,7 @@ export const founderNote = {
     "We believe Africans can come together to solve African healthcare challenges, restoring movement, independence and quality of life, one person and one country at a time.",
     "Thank you for being part of our journey.",
   ],
-  name: "PT SIBO Erick",
+  name: "Dr (PT) Sibo Erick",
   role: "Founder and Managing Director",
   photo: "/images/team/sibo-erick.webp",
 };
@@ -128,17 +128,17 @@ export type CommunityActivity = {
 export const communityActivities: CommunityActivity[] = [
   {
     title: "Health education with children",
-    place: "Rwanda",
+    place: "The Gambia",
     description:
       "Our team helps children learn about their bodies, healthy movement and growing up strong.",
     videoId: "community-children",
   },
   {
-    title: "Community health talks",
-    place: "Rwanda",
+    title: "Umuganda health talk",
+    place: "Masaka, Kigali",
     description:
-      "Talks in the community on pain, movement and when to see a physiotherapist.",
-    videoId: "community-outreach",
+      "Working side by side with our neighbours during Umuganda and teaching our community about physiotherapy.",
+    videoId: "community-umuganda",
   },
   {
     title: "Free consultations for neighbours",
@@ -213,15 +213,15 @@ export type TeamMember = {
 
 export const teamMembers: TeamMember[] = [
   {
-    name: "Muhammad Abubakar",
+    name: "Dr (PT) Muhammad Annur Abubakar",
     role: "Lead physiotherapist",
     photo: "/images/team/muhammad-abubakar.webp",
     clinics: ["gambia"],
   },
   {
-    name: "Binta Jaiteh",
+    name: "Bintah Jaiteh",
     role: "Physiotherapy assistant",
-    photo: "/images/team/binta-jaiteh.webp",
+    photo: "/images/team/bintah-jaiteh.webp",
     clinics: ["gambia"],
   },
   {
@@ -231,7 +231,7 @@ export const teamMembers: TeamMember[] = [
     clinics: ["gambia"],
   },
   {
-    name: "PT SIBO Erick",
+    name: "Dr (PT) Sibo Erick",
     role: "Founder and managing director",
     photo: "/images/team/sibo-erick.webp",
     clinics: ["rwanda", "gambia"],
