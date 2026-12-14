@@ -48,8 +48,8 @@ export const aboutPage = {
   titleLight: "Oleander Physio Clinic",
   intro:
     "A growing rehabilitation provider with clinics in The Gambia and Rwanda, and a goal to reach the places across Africa where care is needed most.",
-  heroImage: clinicImages.rwandaReception,
-  heroImageAlt: imageAltText.rwandaReception,
+  heroImage: "/images/clinic/rwanda-clinic-exterior.webp",
+  heroImageAlt: "Oleander Physio Clinic building and entrance in Masaka, Kigali",
 } as const;
 
 export const clinicsPage = {
