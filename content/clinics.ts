@@ -25,6 +25,8 @@ export type Clinic = {
   openingHoursSpec: string[];
   /** Leave empty to hide the line. */
   insuranceAccepted: string[];
+  /** Logos shown with the insurers, in the same order. */
+  insuranceLogos?: { name: string; src: string }[];
   /** Described by type, never by name. Leave empty to hide the line. */
   partners: string[];
   communityWork: string[];
@@ -63,6 +65,10 @@ export const clinics: Clinic[] = [
     ],
     openingHoursSpec: ["Mo-Fr 09:00-17:00", "Sa 09:30-14:00"],
     insuranceAccepted: ["Central Bank of The Gambia", "GamSwitch"],
+    insuranceLogos: [
+      { name: "Central Bank of The Gambia", src: "/images/insurers/central-bank-of-the-gambia.webp" },
+      { name: "GamSwitch", src: "/images/insurers/gamswitch.png" },
+    ],
     partners: [
       "National institutions",
       "Football academies",

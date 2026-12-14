@@ -5,6 +5,7 @@ import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import { ArrowRight, Clock, MapPin, Phone } from "lucide-react";
 
 import type { Clinic } from "../../../content";
+import { InsuranceLogos } from "./insurance-logos";
 
 // Large photo card for a clinic, with one-tap call and WhatsApp.
 export function ClinicFeature({ clinic }: { clinic: Clinic }) {
@@ -31,6 +32,12 @@ export function ClinicFeature({ clinic }: { clinic: Clinic }) {
           <Clock className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
           {clinic.hours.map((h) => `${h.days.replace("Monday to Friday", "Mon–Fri").replace("Saturday", "Sat")} ${h.time}`).join(" · ")}
         </p>
+        {clinic.insuranceLogos?.length ? (
+          <div className="mt-4 flex items-center gap-3">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/70">Insurance</span>
+            <InsuranceLogos clinic={clinic} className="[&_li]:h-11 [&_li]:w-14 [&_li]:p-1.5" />
+          </div>
+        ) : null}
         <div className="mt-6 flex flex-wrap gap-2">
           <a
             href={clinic.receptionHref}

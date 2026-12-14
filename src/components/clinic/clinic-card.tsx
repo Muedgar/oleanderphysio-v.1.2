@@ -12,6 +12,7 @@ import {
 
 import { brandAssets, type Clinic } from "../../../content";
 import { Button } from "@/components/ui/button";
+import { InsuranceLogos } from "./insurance-logos";
 
 // Built from one template so a new clinic only needs a new entry in content/clinics.ts.
 export function ClinicCard({ clinic }: { clinic: Clinic }) {
@@ -83,6 +84,7 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
           {clinic.insuranceAccepted.length ? (
             <Detail icon={ShieldCheck} label="Insurance accepted">
               {clinic.insuranceAccepted.join(", ")}
+              <InsuranceLogos clinic={clinic} className="mt-3" />
             </Detail>
           ) : null}
         </dl>
@@ -165,7 +167,10 @@ export function ClinicCompact({ clinic }: { clinic: Clinic }) {
         {clinic.hours.map((h) => `${h.days.replace("Monday to Friday", "Mon–Fri").replace("Saturday", "Sat")} ${h.time}`).join(" · ")}
       </p>
       {clinic.insuranceAccepted.length ? (
-        <p>Insurance: {clinic.insuranceAccepted.join(", ")}</p>
+        <>
+          <p>Insurance accepted: {clinic.insuranceAccepted.join(", ")}</p>
+          <InsuranceLogos clinic={clinic} className="mt-2 [&_li]:h-12 [&_li]:w-16" />
+        </>
       ) : null}
       <a
         href={clinic.mapsUrl}

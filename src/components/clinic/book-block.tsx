@@ -6,6 +6,7 @@ import { clinics, type Clinic } from "../../../content";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/layout/container";
 import { DecoBars } from "@/components/layout/deco-bars";
+import { QuickEnquiry } from "./quick-enquiry";
 
 type BookBlockProps = {
   title?: string;
@@ -17,7 +18,7 @@ type BookBlockProps = {
 // The "Book an appointment" block: at the bottom of every page and on /book/.
 export function BookBlock({
   title = "Book an appointment",
-  description = "Call or WhatsApp the clinic nearest to you. The team will find you a time.",
+  description = "Call, WhatsApp or send a quick message to the clinic nearest to you.",
   headingLevel = "h2",
   className,
 }: BookBlockProps) {
@@ -42,12 +43,23 @@ export function BookBlock({
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {clinics.map((clinic, index) => (
-            <div key={clinic.id} data-reveal data-reveal-delay={String(index * 0.1)}>
-              <BookClinic clinic={clinic} />
-            </div>
-          ))}
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_1fr]">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
+            {clinics.map((clinic, index) => (
+              <div key={clinic.id} data-reveal data-reveal-delay={String(index * 0.1)}>
+                <BookClinic clinic={clinic} />
+              </div>
+            ))}
+          </div>
+          <div
+            id="enquiry"
+            className="scroll-mt-28 rounded-2xl border border-white/10 bg-white/[0.04] p-5 md:p-7"
+            data-reveal
+          >
+            <h3 className="text-xl font-bold">Send us a quick message</h3>
+            <p className="mt-1 text-sm text-white/70">Choose your clinic and send it by email or WhatsApp. We reply fast.</p>
+            <QuickEnquiry inverse className="mt-5" />
+          </div>
         </div>
       </Container>
     </section>

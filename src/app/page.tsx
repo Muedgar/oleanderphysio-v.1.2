@@ -11,6 +11,7 @@ import {
 } from "../../content";
 import { videosIn } from "../../content/videos";
 import { ClinicFeature } from "@/components/clinic/clinic-feature";
+import { QuickEnquiry } from "@/components/clinic/quick-enquiry";
 import { ImmersiveHero } from "@/components/layout/immersive-hero";
 import { Container } from "@/components/layout/container";
 import { DiamondImage } from "@/components/layout/diamond-image";
@@ -212,6 +213,23 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      {/* Quick enquiry */}
+      <Section id="enquiry" tone="muted" className="scroll-mt-20">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
+            <SectionHeading
+              eyebrow="Questions?"
+              title="Send us"
+              titleLight="a quick message."
+              description="Ask about an appointment, insurance, events, workplace health or the Foundation. Choose your clinic and send it by email or WhatsApp."
+            />
+            <div className="rounded-3xl bg-white p-5 shadow-soft md:p-8" data-reveal>
+              <QuickEnquiry />
+            </div>
+          </div>
+        </Container>
+      </Section>
 
       {/* 5. Foundation */}
       <Section>
