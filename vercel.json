@@ -1,8 +1,6 @@
 {
   "redirects": [
     { "source": "/contact", "destination": "/our-clinics/", "permanent": true },
-    { "source": "/contact/", "destination": "/our-clinics/", "permanent": true },
-    { "source": "/foundation", "destination": "/about/#community", "permanent": true },
-    { "source": "/foundation/", "destination": "/about/#community", "permanent": true }
+    { "source": "/contact/", "destination": "/our-clinics/", "permanent": true }
   ]
 }

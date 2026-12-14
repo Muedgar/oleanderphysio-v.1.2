@@ -18,6 +18,8 @@ export type Service = {
   slug: string;
   title: string;
   shortTitle: string;
+  /** One short brochure-style line. */
+  oneLine: string;
   category: ServiceCategory;
   summary: string;
   description: string[];
@@ -38,6 +40,7 @@ export const services: Service[] = [
     slug: "sports-physiotherapy",
     title: "Sports Physiotherapy",
     shortTitle: "Sports",
+    oneLine: "Back to play safely.",
     category: "sports",
     summary:
       "Assessment and treatment for injuries related to sport, exercise, training, and active lifestyles.",
@@ -50,6 +53,7 @@ export const services: Service[] = [
     slug: "neurological-physiotherapy",
     title: "Neurological Physiotherapy",
     shortTitle: "Neurological",
+    oneLine: "Movement after stroke and nerve conditions.",
     category: "neurological",
     summary:
       "Physiotherapy for people living with neurological conditions affecting movement, coordination, balance, and function.",
@@ -68,6 +72,7 @@ export const services: Service[] = [
     slug: "orthopaedic-physiotherapy",
     title: "Orthopaedic Physiotherapy",
     shortTitle: "Orthopaedic",
+    oneLine: "Joints, muscles, fractures and surgery recovery.",
     category: "musculoskeletal",
     summary:
       "Musculoskeletal care for joints, muscles, bones, ligaments, tendons, and post-operative recovery.",
@@ -88,6 +93,7 @@ export const services: Service[] = [
     slug: "womens-health-physiotherapy",
     title: "Women's Health Physiotherapy",
     shortTitle: "Women's Health",
+    oneLine: "Pregnancy, postnatal and pelvic health.",
     category: "womens-health",
     summary:
       "Specialist care for women's health needs, including antenatal, postnatal, pelvic health, and recovery support.",
@@ -109,6 +115,7 @@ export const services: Service[] = [
     slug: "paediatric-physiotherapy",
     title: "Paediatric Physiotherapy",
     shortTitle: "Paediatric",
+    oneLine: "Helping children move and develop.",
     category: "paediatric",
     summary:
       "Physiotherapy for babies and children with congenital conditions, developmental needs, or acquired injuries.",
@@ -122,6 +129,7 @@ export const services: Service[] = [
     slug: "cardiorespiratory-physiotherapy",
     title: "Cardiorespiratory Physiotherapy",
     shortTitle: "Cardiorespiratory",
+    oneLine: "Helping people breathe more easily.",
     category: "cardiorespiratory",
     summary:
       "Physiotherapy for prevention, rehabilitation, and support for conditions affecting the heart and lungs.",
@@ -145,6 +153,7 @@ export const services: Service[] = [
     slug: "geriatric-physiotherapy",
     title: "Geriatric Physiotherapy",
     shortTitle: "Geriatric",
+    oneLine: "Balance, mobility and falls prevention.",
     category: "geriatric",
     summary:
       "Physiotherapy for older adults focused on mobility, strength, coordination, balance, and daily function.",
@@ -157,6 +166,7 @@ export const services: Service[] = [
     slug: "occupational-health-ergonomics",
     title: "Occupational Health and Ergonomics",
     shortTitle: "Occupational Health",
+    oneLine: "Safer work and fewer injuries.",
     category: "occupational-health",
     summary:
       "Workplace-focused care that promotes health, wellbeing, and injury prevention.",
@@ -169,6 +179,7 @@ export const services: Service[] = [
     slug: "telerehabilitation",
     title: "Telerehabilitation",
     shortTitle: "Telerehabilitation",
+    oneLine: "Guidance and follow-up from home.",
     category: "telerehabilitation",
     summary:
       "Remote physiotherapy guidance for clients who need flexible support beyond the clinic.",
@@ -181,6 +192,7 @@ export const services: Service[] = [
     slug: "community-physiotherapy",
     title: "Community Physiotherapy",
     shortTitle: "Community",
+    oneLine: "Care that fits daily life and family.",
     category: "community",
     summary:
       "Physiotherapy support designed around people, families, and practical day-to-day recovery needs.",
@@ -193,6 +205,7 @@ export const services: Service[] = [
     slug: "exercise-therapy-fitness-conditioning",
     title: "Exercise Therapy and Fitness Conditioning",
     shortTitle: "Exercise Therapy",
+    oneLine: "Strength, fitness and confidence.",
     category: "exercise-therapy",
     summary:
       "Exercise-based therapy to improve strength, conditioning, mobility, balance, and physical confidence.",
@@ -205,6 +218,7 @@ export const services: Service[] = [
     slug: "health-promotion-wellness",
     title: "Health Promotion and Wellness",
     shortTitle: "Wellness",
+    oneLine: "Prevention and healthy habits.",
     category: "wellness",
     summary:
       "Education and prevention-focused care to support healthier movement and long-term wellbeing.",
@@ -217,6 +231,7 @@ export const services: Service[] = [
     slug: "assistive-devices-aids",
     title: "Provision of Assistive Devices and Aids",
     shortTitle: "Assistive Devices",
+    oneLine: "The right aids for safe, independent movement.",
     category: "assistive-devices",
     summary:
       "Guidance on supportive devices and aids that improve safety, mobility, independence, and comfort.",

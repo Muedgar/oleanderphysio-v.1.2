@@ -6,8 +6,8 @@ import {
   clinicImages,
   conditions,
   getCondition,
-  getVideo,
 } from "../../../../content";
+import { getVideo } from "../../../../content/videos";
 import { buildMetadata } from "@/lib/seo";
 import { BookBlock } from "@/components/clinic/book-block";
 import { Container } from "@/components/layout/container";
@@ -31,7 +31,7 @@ export function generateMetadata({ params }: Params) {
     description: `${condition.summary} Physiotherapy in Kigali, Rwanda and Bakau, The Gambia.`,
     path: `/conditions/${condition.slug}/`,
     image: clinicImages.treatmentSession,
-    imageAlt: "Oleander physiotherapist treating a patient",
+    imageAlt: "Oleander Physio Clinic physiotherapist treating a patient",
   });
 }
 
@@ -68,7 +68,7 @@ export default function ConditionPage({ params }: Params) {
                 ))}
               </ul>
 
-              <h2 className="mt-10 text-2xl font-bold">How Oleander helps</h2>
+              <h2 className="mt-10 text-2xl font-bold">How Oleander Physio Clinic helps</h2>
               <ul className="mt-4 grid gap-2">
                 {condition.howWeHelp.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-[17px] leading-7">

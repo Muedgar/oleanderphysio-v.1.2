@@ -96,7 +96,7 @@ export default function Services() {
                           <span className="flex-1">
                             <span className="block text-lg font-bold">{service.title}</span>
                             <span className="mt-1 block text-[15px] leading-6 text-muted-foreground">
-                              {service.summary}
+                              {service.oneLine}
                             </span>
                           </span>
                           <ChevronDown
@@ -105,6 +105,7 @@ export default function Services() {
                           />
                         </summary>
                         <div className="space-y-4 border-t border-border px-5 pb-5 pt-4">
+                          <p className="font-medium leading-7 text-foreground">{service.summary}</p>
                           {service.description.map((paragraph) => (
                             <p key={paragraph} className="leading-7 text-muted-foreground">
                               {paragraph}

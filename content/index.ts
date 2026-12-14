@@ -7,4 +7,4 @@ export * from "./seo";
 export * from "./services";
 export * from "./site";
 export * from "./story";
-export * from "./videos";
+export type { ClinicVideo, VideoCategory, VideoSource } from "./videos";

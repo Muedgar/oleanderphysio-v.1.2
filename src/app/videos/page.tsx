@@ -1,4 +1,7 @@
-import { videoCategories, videosIn, videosPage } from "../../../content";
+import {
+  videosPage,
+} from "../../../content";
+import { videoCategories, videosIn } from "../../../content/videos";
 import { createPageMetadata } from "@/lib/seo";
 import { BookBlock } from "@/components/clinic/book-block";
 import { Container } from "@/components/layout/container";

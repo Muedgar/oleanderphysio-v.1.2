@@ -3,7 +3,8 @@
 import { Play } from "lucide-react";
 import { useState } from "react";
 
-import { youTubeId, type ClinicVideo } from "../../../content";
+import type { ClinicVideo } from "../../../content";
+import { youTubeId } from "@/lib/youtube";
 import { cn } from "@/lib/utils";
 
 type VideoCardProps = {
@@ -78,6 +79,17 @@ export function VideoCard({
                 alt=""
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            ) : !ytId ? (
+              // No cover picture uploaded: show the video's first frame.
+              <video
+                src={`${source.src}#t=0.5`}
+                preload="metadata"
+                muted
+                playsInline
+                aria-hidden="true"
+                tabIndex={-1}
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
               />
             ) : null}
             <span className="absolute inset-0 bg-gradient-to-t from-clinic-ink/70 via-transparent to-transparent" />

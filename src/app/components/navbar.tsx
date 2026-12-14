@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { CalendarDays, Menu, X } from "lucide-react";
 import { useState } from "react";
 
 import {
@@ -13,8 +13,6 @@ import {
   siteConfig,
 } from "../../../content";
 import { Button } from "@/components/ui/button";
-import { useClinic } from "@/components/clinic/clinic-context";
-import { TopBar } from "@/components/clinic/country-switch";
 import { cn } from "@/lib/utils";
 
 function isActivePath(pathname: string, href: string) {
@@ -29,12 +27,10 @@ function isActivePath(pathname: string, href: string) {
 export default function NavBar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const { clinic } = useClinic();
 
   return (
     <header className="sticky top-0 z-50">
-      <TopBar />
-      <div className="border-b border-border bg-background/95 backdrop-blur">
+      <div className="border-b border-border/70 bg-white/80 backdrop-blur-xl">
         <nav
           className="container flex min-h-[4.5rem] items-center justify-between gap-4 py-2"
           aria-label="Main"
@@ -77,10 +73,10 @@ export default function NavBar() {
 
           <div className="flex items-center gap-2">
             <Button asChild className="hidden sm:inline-flex">
-              <a href={clinic.receptionHref}>
-                <Phone aria-hidden="true" />
-                Call {clinic.shortLabel}
-              </a>
+              <Link href="/book/">
+                <CalendarDays aria-hidden="true" />
+                Book an appointment
+              </Link>
             </Button>
             <button
               type="button"
@@ -122,10 +118,10 @@ export default function NavBar() {
               })}
               <div className="mt-2 border-t border-border pt-3">
                 <Button asChild className="w-full">
-                  <a href={clinic.receptionHref}>
-                    <Phone aria-hidden="true" />
-                    Call {clinic.shortLabel}: {clinic.receptionPhone}
-                  </a>
+                  <Link href="/book/" onClick={() => setIsOpen(false)}>
+                    <CalendarDays aria-hidden="true" />
+                    Book an appointment
+                  </Link>
                 </Button>
               </div>
             </div>

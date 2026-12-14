@@ -51,11 +51,11 @@ export const clinics: Clinic[] = [
     ],
     addressLocality: "Bakau",
     addressCountryCode: "GM",
-    receptionPhone: "+220 753 8791",
-    receptionHref: "tel:+2207538791",
-    managementPhone: "+220 700 3598",
-    managementHref: "tel:+2207003598",
-    whatsappHref: "https://wa.me/2207538791",
+    receptionPhone: "+220 87 753 8791",
+    receptionHref: "tel:+220877538791",
+    managementPhone: "+220 87 700 3598",
+    managementHref: "tel:+220877003598",
+    whatsappHref: "https://wa.me/220877538791?text=Hello%20Oleander%20Physio%20Clinic%2C%20I%27d%20like%20to%20book%20an%20appointment.",
     email: "oleanderphysioclinic@gmail.com",
     hours: [
       { days: "Monday to Friday", time: "9:00 to 17:00" },
@@ -97,8 +97,7 @@ export const clinics: Clinic[] = [
     receptionHref: "tel:+250799419554",
     managementPhone: "+250 785 303 654",
     managementHref: "tel:+250785303654",
-    // Add when the clinic confirms its WhatsApp number, e.g. "https://wa.me/250799419554"
-    whatsappHref: undefined,
+    whatsappHref: "https://wa.me/250799419554?text=Hello%20Oleander%20Physio%20Clinic%2C%20I%27d%20like%20to%20book%20an%20appointment.",
     email: "oleanderphysiorw@gmail.com",
     hours: [
       { days: "Monday to Friday", time: "8:00 to 18:30" },
@@ -143,7 +142,7 @@ export const socialLinks = [
   {
     id: "facebook",
     label: "Facebook",
-    href: "",
+    href: "https://www.facebook.com/p/Oleander-Physio-Clinic-61550732383137",
   },
   {
     id: "tiktok",

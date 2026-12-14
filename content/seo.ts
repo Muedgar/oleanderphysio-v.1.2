@@ -37,13 +37,13 @@ export const pageSeo = {
   services: {
     title: "Physiotherapy Services",
     description:
-      "Sports, orthopaedic, neurological, paediatric, women's health, cardiorespiratory, geriatric and workplace physiotherapy at Oleander clinics in Kigali, Rwanda and Bakau, The Gambia.",
+      "Sports, orthopaedic, neurological, paediatric, women's health, cardiorespiratory, geriatric and workplace physiotherapy at Oleander Physio Clinic's clinics in Kigali, Rwanda and Bakau, The Gambia.",
     path: "/services/",
     image: clinicImages.rwandaRehabRoom,
     imageAlt: "Rehabilitation room at Oleander Physio Clinic",
   },
   about: {
-    title: "About Oleander",
+    title: "About Oleander Physio Clinic",
     description:
       "Oleander Physio Clinic began in Bakau, The Gambia in 2023 and opened in Masaka, Kigali, Rwanda in 2026. Two countries today. Across Africa tomorrow.",
     path: "/about/",
@@ -53,7 +53,7 @@ export const pageSeo = {
   clinics: {
     title: "Our Clinics in Kigali, Rwanda and Bakau, The Gambia",
     description:
-      "Addresses, phone numbers, opening hours and maps for Oleander physiotherapy clinics in Masaka, Kigali, Rwanda and Bakau, The Gambia.",
+      "Addresses, phone numbers, opening hours and maps for Oleander Physio Clinic physiotherapy clinics in Masaka, Kigali, Rwanda and Bakau, The Gambia.",
     path: "/our-clinics/",
     image: clinicImages.gambiaBuilding,
     imageAlt: "Oleander Physio Clinic at the Cornerstone Center, Bakau",
@@ -61,7 +61,7 @@ export const pageSeo = {
   book: {
     title: "Book a Physiotherapy Appointment",
     description:
-      "Book physiotherapy in Kigali, Rwanda or Bakau, The Gambia. Call or WhatsApp your nearest Oleander clinic.",
+      "Book physiotherapy in Kigali, Rwanda or Bakau, The Gambia. Call or WhatsApp your nearest Oleander Physio Clinic location.",
     path: "/book/",
     image: clinicImages.rwandaEntrance,
     imageAlt: "Entrance of Oleander Physio Clinic in Masaka, Kigali",
@@ -69,10 +69,18 @@ export const pageSeo = {
   videos: {
     title: "Physiotherapy Videos: Health Tips and Exercises",
     description:
-      "Health tips, exercises and patient stories from Oleander physiotherapists in Rwanda and The Gambia, in English and Kinyarwanda.",
+      "Health tips, exercises and patient stories from Oleander Physio Clinic physiotherapists in Rwanda and The Gambia, in English and Kinyarwanda.",
     path: "/videos/",
     image: clinicImages.treatmentSession,
-    imageAlt: "Oleander physiotherapist treating a patient",
+    imageAlt: "Oleander Physio Clinic physiotherapist treating a patient",
+  },
+  foundation: {
+    title: "Oleander Foundation: Donate, Partner or Help",
+    description:
+      "The Oleander Foundation brings rehabilitation to children and adults who face barriers to care in Rwanda and The Gambia. Donate, partner with us or offer your help.",
+    path: "/foundation/",
+    image: clinicImages.rwandaPaediatricRoom,
+    imageAlt: "Paediatric room at Oleander Physio Clinic",
   },
   conditions: {
     title: "Common Problems We Treat",
@@ -80,7 +88,7 @@ export const pageSeo = {
       "Plain-language guides to low back pain, sciatica, knee injuries, sports injuries, stroke recovery and neck pain, and how physiotherapy helps.",
     path: "/conditions/",
     image: clinicImages.treatmentSession,
-    imageAlt: "Oleander physiotherapist treating a patient",
+    imageAlt: "Oleander Physio Clinic physiotherapist treating a patient",
   },
 } satisfies Record<string, PageSeo>;
 
@@ -104,6 +112,7 @@ export const sitemapPages = [
   { path: pageSeo.about.path, priority: 0.75, changeFrequency: "yearly" },
   { path: pageSeo.conditions.path, priority: 0.7, changeFrequency: "yearly" },
   { path: pageSeo.videos.path, priority: 0.7, changeFrequency: "monthly" },
+  { path: pageSeo.foundation.path, priority: 0.7, changeFrequency: "yearly" },
   ...conditions.map((condition) => ({
     path: `/conditions/${condition.slug}/`,
     priority: 0.7,

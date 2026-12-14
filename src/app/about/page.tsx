@@ -1,18 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, HeartPulse, Mail, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, ExternalLink, HeartPulse, ShieldCheck, Users } from "lucide-react";
 
 import {
   aboutPage,
-  clinics,
-  communityActivities,
-  getVideo,
   ourStory,
   publishedPatientStories,
   teamMembers,
   testimonials,
   values,
 } from "../../../content";
+import { getVideo } from "../../../content/videos";
 import { createPageMetadata } from "@/lib/seo";
 import { BookBlock } from "@/components/clinic/book-block";
 import { Container } from "@/components/layout/container";
@@ -21,7 +18,6 @@ import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { AfricaMap } from "@/components/story/africa-map";
 import { QuotesBlock } from "@/components/story/quotes-block";
-import { StatTiles } from "@/components/story/stat-tiles";
 import { VideoCard } from "@/components/video/video-card";
 import { Button } from "@/components/ui/button";
 
@@ -82,18 +78,17 @@ export default function About() {
       {tour ? (
         <Section tone="muted">
           <Container>
-            <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
               <div>
                 <SectionHeading
-                  eyebrow="Inside Oleander"
+                  eyebrow="Inside Oleander Physio Clinic"
                   title="See where"
                   titleLight="your recovery happens."
-                  description="Our clinics are built for rehabilitation: treatment rooms, a rehabilitation room with parallel bars and training stairs, and a dedicated paediatric room."
+                  description="Built for rehabilitation: treatment rooms, a rehab room with parallel bars and training stairs, and a dedicated paediatric room."
                 />
-                <StatTiles className="mt-8" />
               </div>
-              <div data-reveal="image">
-                <VideoCard video={tour} shape="landscape" />
+              <div className="mx-auto w-full max-w-xs" data-reveal="image">
+                <VideoCard video={tour} showText={false} />
               </div>
             </div>
           </Container>
@@ -122,66 +117,6 @@ export default function About() {
                 </div>
               );
             })}
-          </div>
-        </Container>
-      </Section>
-
-      {/* In the community */}
-      <Section id="community" tone="muted" className="scroll-mt-28">
-        <Container>
-          <SectionHeading
-            eyebrow="In the community"
-            title="Care that reaches"
-            titleLight="beyond the clinic."
-            description="Workshops, health talks and outreach in The Gambia and Rwanda."
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {communityActivities.map((activity, index) => {
-              const video = activity.videoId ? getVideo(activity.videoId) : undefined;
-              return (
-                <article
-                  key={activity.title}
-                  data-reveal
-                  data-reveal-delay={String(index * 0.08)}
-                  className="card-lift flex flex-col overflow-hidden rounded-2xl border border-clinic-mint bg-white"
-                >
-                  {video ? (
-                    <VideoCard video={video} shape="landscape" showText={false} className="rounded-none border-0" />
-                  ) : (
-                    <div className="relative aspect-video bg-clinic-mint">
-                      {activity.image ? (
-                        <Image
-                          src={activity.image}
-                          alt={activity.imageAlt ?? ""}
-                          fill
-                          className="object-cover"
-                          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                        />
-                      ) : null}
-                    </div>
-                  )}
-                  <div className="p-5">
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
-                      {activity.place}
-                    </p>
-                    <h3 className="mt-1.5 text-lg font-bold leading-snug">{activity.title}</h3>
-                    <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
-                      {activity.description}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-          <div className="mt-8 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap" data-reveal>
-            {clinics.map((clinic) => (
-              <Button key={clinic.id} asChild variant="outline">
-                <a href={`mailto:${clinic.email}?subject=${encodeURIComponent("Partnership with Oleander")}`}>
-                  <Mail aria-hidden="true" />
-                  Partner with us in {clinic.shortLabel}
-                </a>
-              </Button>
-            ))}
           </div>
         </Container>
       </Section>

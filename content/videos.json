@@ -67,9 +67,9 @@
     },
     {
       "id": "balance-training",
-      "category": "exercises",
-      "title": "Balance training",
-      "description": "Balance work on unstable surfaces, part of getting back to sport.",
+      "category": "stories",
+      "title": "Back to sport",
+      "description": "A patient working on balance and control during rehabilitation.",
       "sources": [
         {
           "src": "/videos/exercise-balance.mp4",
@@ -102,7 +102,7 @@
           "poster": "/images/videos/clinic-tour-rwanda.jpg"
         }
       ],
-      "shape": "landscape"
+      "shape": "portrait"
     },
     {
       "id": "story-spinal-surgery",
@@ -116,19 +116,6 @@
         }
       ],
       "shape": "portrait"
-    },
-    {
-      "id": "story-paediatric",
-      "category": "stories",
-      "title": "Helping children move",
-      "description": "Paediatric physiotherapy at Oleander.",
-      "sources": [
-        {
-          "src": "/videos/story-paediatric.mp4",
-          "poster": "/images/videos/story-paediatric.jpg"
-        }
-      ],
-      "shape": "landscape"
     },
     {
       "id": "community-outreach",

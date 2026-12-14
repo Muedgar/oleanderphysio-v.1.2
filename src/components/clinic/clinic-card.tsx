@@ -3,13 +3,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import {
   Clock,
-  HeartHandshake,
   Mail,
   MapPin,
   Phone,
   ShieldCheck,
   Star,
-  Users,
 } from "lucide-react";
 
 import { brandAssets, type Clinic } from "../../../content";
@@ -85,16 +83,6 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
           {clinic.insuranceAccepted.length ? (
             <Detail icon={ShieldCheck} label="Insurance accepted">
               {clinic.insuranceAccepted.join(", ")}
-            </Detail>
-          ) : null}
-          {clinic.partners.length ? (
-            <Detail icon={Users} label="We work with">
-              {clinic.partners.join(", ")}
-            </Detail>
-          ) : null}
-          {clinic.communityWork.length ? (
-            <Detail icon={HeartHandshake} label="In the community">
-              {clinic.communityWork.join(". ")}.
             </Detail>
           ) : null}
         </dl>

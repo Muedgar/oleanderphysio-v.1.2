@@ -14,7 +14,6 @@ import {
   websiteJsonLd,
 } from "../../content";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ClinicProvider } from "@/components/clinic/clinic-context";
 import { FloatingWhatsApp } from "@/components/clinic/floating-whatsapp";
 import { RevealLayer } from "@/components/motion/reveal-layer";
 
@@ -60,7 +59,6 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <JsonLd data={[organizationJsonLd, ...clinicsJsonLd, websiteJsonLd]} />
-        <ClinicProvider>
           <RevealLayer />
           <a
             href="#main"
@@ -72,7 +70,6 @@ export default function RootLayout({
           <main id="main">{children}</main>
           <Footer />
           <FloatingWhatsApp />
-        </ClinicProvider>
       </body>
     </html>
   );

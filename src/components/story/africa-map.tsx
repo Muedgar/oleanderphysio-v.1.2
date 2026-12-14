@@ -13,7 +13,7 @@ export function AfricaMap({ className }: { className?: string }) {
         className="h-auto w-full"
       >
         <title id="africa-map-title">
-          Map of Africa highlighting The Gambia and Rwanda, where Oleander has
+          Map of Africa highlighting The Gambia and Rwanda, where Oleander Physio Clinic has
           clinics
         </title>
         <path d={rest} fill="hsl(var(--secondary))" stroke="#fff" strokeWidth={0.6} />

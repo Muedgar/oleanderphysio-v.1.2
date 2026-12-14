@@ -1,4 +1,8 @@
-import { clinics, clinicsPage, getVideo } from "../../../content";
+import {
+  clinics,
+  clinicsPage,
+} from "../../../content";
+import { getVideo } from "../../../content/videos";
 import { createPageMetadata } from "@/lib/seo";
 import { BookBlock } from "@/components/clinic/book-block";
 import { ClinicCard } from "@/components/clinic/clinic-card";
@@ -39,8 +43,8 @@ export default function OurClinics() {
                 titleLight="Kigali clinic"
                 description={tour.description}
               />
-              <div data-reveal="image">
-                <VideoCard video={tour} shape="landscape" showText={false} />
+              <div className="mx-auto w-full max-w-xs" data-reveal="image">
+                <VideoCard video={tour} showText={false} />
               </div>
             </div>
           ) : null}

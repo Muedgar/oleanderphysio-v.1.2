@@ -25,7 +25,7 @@ type CareModesProps = {
 export function CareModes({
   eyebrow = "Care modes",
   title = "Three ways back into confident movement.",
-  description = "Oleander groups care around what your body needs next: less pain, more strength, and movement that feels steady again.",
+  description = "Oleander Physio Clinic groups care around what your body needs next: less pain, more strength, and movement that feels steady again.",
   modes,
   action,
   className,
