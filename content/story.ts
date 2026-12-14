@@ -127,12 +127,11 @@ export type CommunityActivity = {
 
 export const communityActivities: CommunityActivity[] = [
   {
-    title: "Health talks in schools",
+    title: "Health education with children",
     place: "Rwanda",
     description:
-      "Our team visits schools to talk with pupils and teachers about healthy movement and growing bodies.",
-    image: "/images/community/school-talk-3.webp",
-    imageAlt: "Oleander Physio Clinic physiotherapist speaking to pupils at a school assembly in Rwanda",
+      "Our team helps children learn about their bodies, healthy movement and growing up strong.",
+    videoId: "community-children",
   },
   {
     title: "Community health talks",
