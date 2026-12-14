@@ -47,7 +47,7 @@ export default function NavBar() {
               width={258}
               height={90}
               priority
-              className="h-12 w-auto md:h-14"
+              className="h-11 w-auto md:h-12"
             />
           </Link>
 
@@ -63,7 +63,7 @@ export default function NavBar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "focus-ring whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                    "focus-ring whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                     active && "bg-secondary text-primary",
                     item.href === "/foundation/" && "ml-1 border border-primary/40 text-primary hover:bg-primary hover:text-white",
                   )}
@@ -78,7 +78,8 @@ export default function NavBar() {
             <Button asChild className="hidden sm:inline-flex">
               <Link href="/book/">
                 <CalendarDays aria-hidden="true" />
-                Book an appointment
+                <span className="xl:hidden">Book an appointment</span>
+                <span className="hidden xl:inline">Book now</span>
               </Link>
             </Button>
             <button

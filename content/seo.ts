@@ -83,7 +83,7 @@ export const pageSeo = {
     imageAlt: "Rehabilitation room at Oleander Physio Clinic",
   },
   occupationalHealth: {
-    title: "Occupational Health and Ergonomics for Employers",
+    title: "Occupational Health & Safety and Ergonomics for Employers",
     description:
       "Occupational health and ergonomics for employers in The Gambia and Rwanda: a pilot and five packages, with ergonomic assessments, staff training and corporate wellness by licensed health professionals.",
     path: "/occupational-health/",

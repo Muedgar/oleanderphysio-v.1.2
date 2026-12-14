@@ -57,8 +57,8 @@ export const clinicsPage = {
   titleLight: "clinics",
   intro:
     "Two clinics, one standard of care. Call, WhatsApp or visit the clinic nearest to you.",
-  heroImage: clinicImages.rwandaEntrance,
-  heroImageAlt: imageAltText.rwandaEntrance,
+  heroImage: "/images/clinic/rwanda-entrance-poster.webp",
+  heroImageAlt: "Entrance of Oleander Physio Clinic in Masaka, Kigali",
 } as const;
 
 export const videosPage = {

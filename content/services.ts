@@ -38,7 +38,7 @@ export type ServiceGroup = {
 export const services: Service[] = [
   {
     slug: "sports-physiotherapy",
-    title: "Sports Physiotherapy",
+    title: "Sports Rehabilitation",
     shortTitle: "Sports",
     oneLine: "Back to play safely.",
     category: "sports",
@@ -50,28 +50,9 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "neurological-physiotherapy",
-    title: "Neurological Physiotherapy",
-    shortTitle: "Neurological",
-    oneLine: "Movement after stroke and nerve conditions.",
-    category: "neurological",
-    summary:
-      "Physiotherapy for people living with neurological conditions affecting movement, coordination, balance, and function.",
-    description: [
-      "Neurological physiotherapy supports individuals with conditions affecting the brain, spinal cord, and nerves.",
-      "Treatment is designed to improve functional ability, confidence, mobility, and quality of life after neurological change or injury.",
-    ],
-    examples: [
-      "Stroke",
-      "Multiple sclerosis",
-      "Spinal cord injury",
-      "Parkinson's disease",
-    ],
-  },
-  {
     slug: "orthopaedic-physiotherapy",
-    title: "Orthopaedic Physiotherapy",
-    shortTitle: "Orthopaedic",
+    title: "Musculoskeletal Rehabilitation",
+    shortTitle: "Musculoskeletal",
     oneLine: "Joints, muscles, fractures and surgery recovery.",
     category: "musculoskeletal",
     summary:
@@ -90,10 +71,56 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: "neurological-physiotherapy",
+    title: "Neurological Rehabilitation",
+    shortTitle: "Neurological",
+    oneLine: "Movement after stroke and nerve conditions.",
+    category: "neurological",
+    summary:
+      "Physiotherapy for people living with neurological conditions affecting movement, coordination, balance, and function.",
+    description: [
+      "Neurological physiotherapy supports individuals with conditions affecting the brain, spinal cord, and nerves.",
+      "Treatment is designed to improve functional ability, confidence, mobility, and quality of life after neurological change or injury.",
+    ],
+    examples: [
+      "Stroke",
+      "Multiple sclerosis",
+      "Spinal cord injury",
+      "Parkinson's disease",
+    ],
+  },
+  {
+    slug: "paediatric-physiotherapy",
+    title: "Paediatric Rehabilitation",
+    shortTitle: "Paediatric",
+    oneLine: "Helping children move and develop.",
+    category: "paediatric",
+    summary:
+      "Physiotherapy for babies and children with congenital conditions, developmental needs, or acquired injuries.",
+    description: [
+      "Paediatric physiotherapy, also known as children's physiotherapy, helps manage congenital diseases and acquired injuries in babies and children.",
+      "Care may focus on orthopaedic, neurological, developmental, and movement-related needs.",
+    ],
+    examples: ["Orthopaedics", "Congenital malformations", "Neurology"],
+  },
+  {
+    slug: "geriatric-physiotherapy",
+    title: "Geriatric Rehabilitation",
+    shortTitle: "Geriatric",
+    oneLine: "Balance, mobility and falls prevention.",
+    category: "geriatric",
+    summary:
+      "Physiotherapy for older adults focused on mobility, strength, coordination, balance, and daily function.",
+    description: [
+      "Geriatric physiotherapy addresses physical issues concerning elderly people.",
+      "Care considers age-related changes including reduced activity, loss of muscle strength, decreased coordination, and lower tolerance for physical effort.",
+    ],
+  },
+  {
     slug: "womens-health-physiotherapy",
-    title: "Women's Health Physiotherapy",
-    shortTitle: "Women's Health",
-    oneLine: "Pregnancy, postnatal and pelvic health.",
+    title: "Pelvic Floor Physiotherapy",
+    shortTitle: "Pelvic Floor",
+    oneLine: "Bladder, bowel, pelvic and pregnancy-related health.",
     category: "womens-health",
     summary:
       "Specialist care for women's health needs, including antenatal, postnatal, pelvic health, and recovery support.",
@@ -112,22 +139,8 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "paediatric-physiotherapy",
-    title: "Paediatric Physiotherapy",
-    shortTitle: "Paediatric",
-    oneLine: "Helping children move and develop.",
-    category: "paediatric",
-    summary:
-      "Physiotherapy for babies and children with congenital conditions, developmental needs, or acquired injuries.",
-    description: [
-      "Paediatric physiotherapy, also known as children's physiotherapy, helps manage congenital diseases and acquired injuries in babies and children.",
-      "Care may focus on orthopaedic, neurological, developmental, and movement-related needs.",
-    ],
-    examples: ["Orthopaedics", "Congenital malformations", "Neurology"],
-  },
-  {
     slug: "cardiorespiratory-physiotherapy",
-    title: "Cardiorespiratory Physiotherapy",
+    title: "Cardiorespiratory Rehabilitation",
     shortTitle: "Cardiorespiratory",
     oneLine: "Helping people breathe more easily.",
     category: "cardiorespiratory",
@@ -150,22 +163,9 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "geriatric-physiotherapy",
-    title: "Geriatric Physiotherapy",
-    shortTitle: "Geriatric",
-    oneLine: "Balance, mobility and falls prevention.",
-    category: "geriatric",
-    summary:
-      "Physiotherapy for older adults focused on mobility, strength, coordination, balance, and daily function.",
-    description: [
-      "Geriatric physiotherapy addresses physical issues concerning elderly people.",
-      "Care considers age-related changes including reduced activity, loss of muscle strength, decreased coordination, and lower tolerance for physical effort.",
-    ],
-  },
-  {
     slug: "occupational-health-ergonomics",
-    title: "Occupational Health and Ergonomics",
-    shortTitle: "Occupational Health",
+    title: "Workplace Ergonomics",
+    shortTitle: "Workplace Ergonomics",
     oneLine: "Safer work and fewer injuries.",
     category: "occupational-health",
     summary:
@@ -173,6 +173,19 @@ export const services: Service[] = [
     description: [
       "Occupational health and ergonomics focuses on proactively promoting health and wellbeing in the work environment.",
       "Ergonomic care aims to reduce workplace injury risk and help workers avoid illness, injury, absence, and secondary health consequences.",
+    ],
+  },
+  {
+    slug: "exercise-therapy-fitness-conditioning",
+    title: "Wellness & Fitness Conditioning",
+    shortTitle: "Wellness & Fitness",
+    oneLine: "Strength, fitness and confidence.",
+    category: "exercise-therapy",
+    summary:
+      "Exercise-based therapy to improve strength, conditioning, mobility, balance, and physical confidence.",
+    description: [
+      "Exercise therapy uses guided movement and progressive activity to support recovery, prevent injury, and improve physical capacity.",
+      "Programmes can be adapted for rehabilitation, general conditioning, and safe return to active routines.",
     ],
   },
   {
@@ -202,19 +215,6 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "exercise-therapy-fitness-conditioning",
-    title: "Exercise Therapy and Fitness Conditioning",
-    shortTitle: "Exercise Therapy",
-    oneLine: "Strength, fitness and confidence.",
-    category: "exercise-therapy",
-    summary:
-      "Exercise-based therapy to improve strength, conditioning, mobility, balance, and physical confidence.",
-    description: [
-      "Exercise therapy uses guided movement and progressive activity to support recovery, prevent injury, and improve physical capacity.",
-      "Programmes can be adapted for rehabilitation, general conditioning, and safe return to active routines.",
-    ],
-  },
-  {
     slug: "health-promotion-wellness",
     title: "Health Promotion and Wellness",
     shortTitle: "Wellness",
@@ -239,7 +239,7 @@ export const services: Service[] = [
       "Assistive devices and aids can help clients move more safely, conserve energy, and maintain independence during recovery or long-term care.",
       "The clinic can advise on suitable supports based on a client's condition, goals, and daily environment.",
     ],
-  },
+  }
 ];
 
 export const serviceGroups: ServiceGroup[] = [
@@ -295,3 +295,7 @@ export const serviceGroups: ServiceGroup[] = [
 ];
 
 export const featuredServices = services.slice(0, 8);
+
+/** The nine clinical services on the clinic's services poster. */
+export const clinicalServices = services.slice(0, 9);
+export const additionalServices = services.slice(9);

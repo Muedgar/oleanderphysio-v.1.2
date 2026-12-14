@@ -8,7 +8,7 @@ import {
   foundationPage,
   founderNote,
   homePage,
-  services,
+  clinicalServices,
 } from "../../content";
 import { videosIn } from "../../content/videos";
 import { ClinicFeature } from "@/components/clinic/clinic-feature";
@@ -27,22 +27,10 @@ import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata("home");
 
-// The eight core services shown on the home page; the rest are on /services/.
-const coreSlugs = [
-  "sports-physiotherapy",
-  "orthopaedic-physiotherapy",
-  "neurological-physiotherapy",
-  "paediatric-physiotherapy",
-  "womens-health-physiotherapy",
-  "geriatric-physiotherapy",
-  "cardiorespiratory-physiotherapy",
-  "occupational-health-ergonomics",
-];
+
 
 export default function Home() {
-  const core = coreSlugs
-    .map((slug) => services.find((service) => service.slug === slug))
-    .filter((service): service is (typeof services)[number] => Boolean(service));
+  const core = clinicalServices;
   const videos = [...videosIn("stories"), ...videosIn("tips")].slice(0, 3);
 
   return (
@@ -164,7 +152,7 @@ export default function Home() {
       <Section tone="muted">
         <Container>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading eyebrow="What we treat" title="Specialist care," titleLight="one standard everywhere." />
+            <SectionHeading eyebrow="Our clinical services" title="How we" titleLight="can help." description="The same specialist care at both clinics, in The Gambia and Rwanda." />
             <Button asChild variant="outline" data-reveal>
               <Link href="/services/">
                 All services
@@ -172,9 +160,9 @@ export default function Home() {
               </Link>
             </Button>
           </div>
-          <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {core.map((service, index) => (
-              <li key={service.slug} data-reveal data-reveal-delay={String((index % 4) * 0.06)}>
+              <li key={service.slug} data-reveal="pop" data-reveal-delay={String((index % 3) * 0.07)}>
                 <Link
                   href={`/services/#${service.slug}`}
                   className="focus-ring card-lift flex h-full flex-col rounded-2xl border border-clinic-mint bg-white p-5"
@@ -182,7 +170,7 @@ export default function Home() {
                   <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-white">
                     <ServiceIcon slug={service.slug} className="size-5" />
                   </span>
-                  <span className="mt-4 font-bold leading-snug">{service.shortTitle}</span>
+                  <span className="mt-4 font-bold leading-snug">{service.title}</span>
                   <span className="mt-1 text-sm leading-6 text-muted-foreground">{service.oneLine}</span>
                 </Link>
               </li>
@@ -223,7 +211,7 @@ export default function Home() {
               },
               {
                 href: "/occupational-health/",
-                title: "Occupational health and ergonomics",
+                title: "Occupational health & safety and ergonomics",
                 body: "Fewer injuries, fewer sick days, safer work. Start with a pilot, then choose from five clear packages.",
               },
             ].map((item, index) => (
