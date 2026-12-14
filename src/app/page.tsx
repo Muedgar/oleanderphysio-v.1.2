@@ -139,6 +139,42 @@ export default function Home() {
         </Container>
       </Section>
 
+      {/* For teams and employers */}
+      <Section tone="muted">
+        <Container>
+          <SectionHeading eyebrow="For teams and employers" title="Care that comes" titleLight="to you." />
+          <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {[
+              {
+                href: "/sports-events/",
+                title: "Sports and event physiotherapy",
+                body: "For clubs, teams, universities, arenas and tournaments. Booked event by event, with a free injury-prevention session to start.",
+              },
+              {
+                href: "/occupational-health/",
+                title: "Occupational health and ergonomics",
+                body: "Fewer injuries, fewer sick days, safer work. Pilot from RWF 150,000 and five clear packages.",
+              },
+            ].map((item, index) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                data-reveal
+                data-reveal-delay={String(index * 0.1)}
+                className="focus-ring card-lift group rounded-2xl border border-clinic-mint bg-white p-7"
+              >
+                <p className="text-2xl font-extrabold">{item.title}</p>
+                <p className="mt-2 text-muted-foreground">{item.body}</p>
+                <span className="mt-5 inline-flex items-center gap-1 font-semibold text-primary">
+                  Learn more
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
       {/* 4. Stories and videos */}
       <section className="bg-clinic-ink py-20 text-white md:py-28">
         <Container>

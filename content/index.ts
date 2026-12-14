@@ -8,3 +8,4 @@ export * from "./services";
 export * from "./site";
 export * from "./story";
 export type { ClinicVideo, VideoCategory, VideoSource } from "./videos";
+export * from "./organisations";

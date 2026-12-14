@@ -74,6 +74,22 @@ export const pageSeo = {
     image: clinicImages.treatmentSession,
     imageAlt: "Oleander Physio Clinic physiotherapist treating a patient",
   },
+  sportsEvents: {
+    title: "Sports and Event Physiotherapy in Kigali",
+    description:
+      "Event-by-event physiotherapy for clubs, teams, universities, arenas and tournaments in Rwanda: before, during and after every event. Free injury-prevention session for clubs.",
+    path: "/sports-events/",
+    image: clinicImages.rwandaRehabRoom,
+    imageAlt: "Rehabilitation room at Oleander Physio Clinic",
+  },
+  occupationalHealth: {
+    title: "Occupational Health and Ergonomics for Employers",
+    description:
+      "Workplace health packages for employers in Rwanda: pilot from RWF 150,000, ergonomic assessments, staff training and corporate wellness by licensed health professionals.",
+    path: "/occupational-health/",
+    image: "/images/clinic/workplace-staff-training.webp",
+    imageAlt: "Oleander Physio Clinic staff training session",
+  },
   foundation: {
     title: "Oleander Foundation: Donate, Partner or Help",
     description:
@@ -113,6 +129,8 @@ export const sitemapPages = [
   { path: pageSeo.conditions.path, priority: 0.7, changeFrequency: "yearly" },
   { path: pageSeo.videos.path, priority: 0.7, changeFrequency: "monthly" },
   { path: pageSeo.foundation.path, priority: 0.7, changeFrequency: "yearly" },
+  { path: pageSeo.sportsEvents.path, priority: 0.85, changeFrequency: "yearly" },
+  { path: pageSeo.occupationalHealth.path, priority: 0.85, changeFrequency: "yearly" },
   ...conditions.map((condition) => ({
     path: `/conditions/${condition.slug}/`,
     priority: 0.7,

@@ -51,8 +51,10 @@ export default function NavBar() {
             />
           </Link>
 
-          <div className="hidden items-center gap-1 lg:flex">
-            {mainNavigation.map((item) => {
+          <div className="hidden items-center gap-0.5 xl:flex">
+            {mainNavigation
+              .filter((item) => item.href !== "/" && item.href !== "/book/")
+              .map((item) => {
               const active = isActivePath(pathname, item.href);
 
               return (
@@ -61,7 +63,7 @@ export default function NavBar() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "focus-ring rounded-md px-3 py-2 text-[15px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                    "focus-ring whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                     active && "bg-secondary text-primary",
                   )}
                 >
@@ -80,7 +82,7 @@ export default function NavBar() {
             </Button>
             <button
               type="button"
-              className="focus-ring inline-flex size-11 items-center justify-center rounded-md border border-border bg-background text-foreground lg:hidden"
+              className="focus-ring inline-flex size-11 items-center justify-center rounded-md border border-border bg-background text-foreground xl:hidden"
               aria-label={isOpen ? "Close navigation" : "Open navigation"}
               aria-expanded={isOpen}
               aria-controls="mobile-menu"
@@ -96,7 +98,7 @@ export default function NavBar() {
         </nav>
 
         {isOpen ? (
-          <div id="mobile-menu" className="border-t border-border bg-background lg:hidden">
+          <div id="mobile-menu" className="border-t border-border bg-background xl:hidden">
             <div className="container grid gap-1 py-4">
               {mainNavigation.map((item) => {
                 const active = isActivePath(pathname, item.href);
