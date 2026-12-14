@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CheckCircle2, Gift, Mail, Phone, ShieldAlert } from "lucide-react";
 
 import { getClinic, sportsEvents } from "../../../content";
@@ -51,6 +52,28 @@ export default function SportsEvents() {
           </p>
         </Container>
       </Section>
+
+      {/* Gallery */}
+      <section className="pb-4">
+        <Container>
+          <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
+            {sportsEvents.gallery.map((photo, index) => (
+              <figure key={photo.src} data-reveal="image" data-reveal-delay={String(index * 0.1)}>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-soft md:aspect-auto md:h-[26rem]">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    className="object-cover"
+                    sizes="(min-width: 768px) 60vw, 100vw"
+                  />
+                </div>
+                <figcaption className="mt-2 text-sm italic text-muted-foreground">{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       {/* Before, during, after */}
       <section className="bg-clinic-ink py-20 text-white md:py-28">

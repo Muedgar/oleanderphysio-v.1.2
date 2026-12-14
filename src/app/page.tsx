@@ -84,7 +84,7 @@ export default function Home() {
             <DiamondImage
               src={clinicImages.treatmentSession}
               alt={imageAltText.treatmentSession}
-              className="mx-auto hidden w-full max-w-xs lg:block"
+              className="mx-auto hidden w-full max-w-md lg:block"
             />
           </div>
         </Container>

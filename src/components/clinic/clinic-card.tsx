@@ -22,7 +22,7 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
       className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-clinic-mint bg-white shadow-sm"
       aria-labelledby={`${clinic.id}-title`}
     >
-      <div className="relative aspect-[16/9] bg-muted">
+      <div className="relative aspect-[4/3] bg-muted">
         {clinic.photo ? (
           <Image
             src={clinic.photo}

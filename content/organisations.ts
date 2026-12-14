@@ -7,8 +7,20 @@ export const sportsEvents = {
   titleLight: "event physiotherapy",
   intro:
     "Physiotherapy for clubs, teams, schools, universities, arenas and tournaments, booked event by event. No permanent contract needed.",
-  heroImage: "/images/clinic/rwanda-exercise-room.webp",
-  heroImageAlt: "Exercise room with wall bars at Oleander Physio Clinic in Masaka, Kigali",
+  heroImage: "/images/clinic/sports-knee-rehab.webp",
+  heroImageAlt: "Physiotherapist guiding a footballer through single-leg balance rehabilitation",
+  gallery: [
+    {
+      src: "/images/clinic/sports-basketball-match.webp",
+      alt: "Basketball players competing in an indoor arena",
+      caption: "Match-day cover",
+    },
+    {
+      src: "/images/clinic/sports-band-training.webp",
+      alt: "Physiotherapist coaching a basketball player through resistance band training",
+      caption: "Return-to-play training",
+    },
+  ],
   whoFor: [
     { title: "Clubs and academies", body: "Injury care, rehab and prevention for your players." },
     { title: "Schools and universities", body: "Support for student athletes and sports teams." },
