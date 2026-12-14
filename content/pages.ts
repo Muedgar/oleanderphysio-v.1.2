@@ -9,7 +9,7 @@ export const homePage = {
   mission:
     "We make evidence-based rehabilitation accessible, so people regain function and return to the life they know.",
   missionLight:
-    "Our goal is to become Africa's largest rehabilitation provider, reaching the places where care is needed most.",
+    "Oleander Physio Clinic is a growing rehabilitation provider with one goal: to become a trusted rehabilitation service provider in Africa, reaching the places where care is needed most.",
   intro: siteConfig.clinicsLine,
   heroImage: clinicImages.rwandaCourtyard,
   heroImageAlt: imageAltText.rwandaCourtyard,

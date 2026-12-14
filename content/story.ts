@@ -3,7 +3,7 @@
 
 export const ourStory = {
   // Wording approved by the clinic.
-  body: "Oleander Physio Clinic is a growing rehabilitation provider with one goal: to become the largest rehabilitation service provider in Africa, reaching the places where care is needed most. We began in Bakau, The Gambia in 2023 and opened in Masaka, Kigali, Rwanda in 2026.",
+  body: "Oleander Physio Clinic is a growing rehabilitation provider with one goal: to become a trusted rehabilitation service provider in Africa, reaching the places where care is needed most. We began in Bakau, The Gambia in 2023 and opened in Masaka, Kigali, Rwanda in 2026.",
   closer: "Two countries today. Across Africa tomorrow.",
   timeline: [
     { year: "2023", label: "The Gambia", detail: "Clinic opens in Bakau" },
