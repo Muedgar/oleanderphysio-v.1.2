@@ -75,8 +75,8 @@ export const foundationPage = {
   titleLight: "with us",
   intro:
     "Invest, donate, partner or volunteer. Through Oleander Physio Clinic and the Oleander Foundation, our community arm, you help bring rehabilitation to people who face barriers to care in The Gambia, Rwanda and beyond.",
-  heroImage: "/images/community/school-talk-3.webp",
-  heroImageAlt: "Oleander Physio Clinic physiotherapist speaking to pupils at a school in Rwanda",
+  heroImage: "/images/clinic/workplace-wheelchair-training.webp",
+  heroImageAlt: "Oleander Physio Clinic team practising wheelchair assistance",
   focus: [
     {
       title: "Access to care",
