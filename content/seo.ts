@@ -75,9 +75,9 @@ export const pageSeo = {
     imageAlt: "Oleander Physio Clinic physiotherapist treating a patient",
   },
   sportsEvents: {
-    title: "Sports and Event Physiotherapy in Kigali",
+    title: "Sports and Event Physiotherapy in The Gambia and Rwanda",
     description:
-      "Event-by-event physiotherapy for clubs, teams, universities, arenas and tournaments in Rwanda: before, during and after every event. Free injury-prevention session for clubs.",
+      "Event-by-event physiotherapy for clubs, teams, universities, arenas and tournaments in The Gambia and Rwanda: before, during and after every event. Free injury-prevention session for clubs.",
     path: "/sports-events/",
     image: clinicImages.rwandaRehabRoom,
     imageAlt: "Rehabilitation room at Oleander Physio Clinic",
@@ -85,13 +85,13 @@ export const pageSeo = {
   occupationalHealth: {
     title: "Occupational Health and Ergonomics for Employers",
     description:
-      "Workplace health packages for employers in Rwanda: pilot from RWF 150,000, ergonomic assessments, staff training and corporate wellness by licensed health professionals.",
+      "Occupational health and ergonomics for employers in The Gambia and Rwanda: a pilot and five packages, with ergonomic assessments, staff training and corporate wellness by licensed health professionals.",
     path: "/occupational-health/",
     image: "/images/clinic/workplace-staff-training.webp",
     imageAlt: "Oleander Physio Clinic staff training session",
   },
   foundation: {
-    title: "Oleander Foundation: Donate, Partner or Help",
+    title: "Partner With Us: Invest, Donate, Partner or Volunteer",
     description:
       "The Oleander Foundation brings rehabilitation to children and adults who face barriers to care in Rwanda and The Gambia. Donate, partner with us or offer your help.",
     path: "/foundation/",

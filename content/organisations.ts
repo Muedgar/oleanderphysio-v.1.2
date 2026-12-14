@@ -114,8 +114,8 @@ export const occupationalHealth = {
     { title: "Report and follow-up", body: "Recheck the task and prioritise practical changes." },
   ],
   pilot: {
-    price: "RWF 150,000",
-    note: "excl. VAT, plus travel for sites outside Kigali",
+    price: "Price on request",
+    note: "Quoted for your site and team",
     facts: ["1 site, one task", "Up to 25 staff", "About 1 hour on site"],
     body: "A 20-minute task assessment, a 45-minute training session, an action report and a follow-up call. The pilot fee counts towards any package booked within 30 days.",
   },
@@ -139,14 +139,14 @@ export const occupationalHealth = {
     "Training in Kinyarwanda and English",
   ],
   packagesNote:
-    "Starting rates in RWF for one site and up to 25 staff. All prices exclude VAT; travel is charged for sites outside Kigali.",
+    "Every package is available in The Gambia and Rwanda. Prices on request: we quote for your site, team size and location.",
   packages: [
     {
       number: 1,
       tag: "Start here",
       title: "Workplace Health Awareness and Basic Ergonomic Assessment",
-      price: "240,000",
-      unit: "RWF / programme",
+      price: "Price on request",
+      unit: "Quote for your site and team",
       items: [
         "Task assessment",
         "Two 45-minute training sessions",
@@ -160,8 +160,8 @@ export const occupationalHealth = {
       number: 2,
       tag: "Fix a known problem",
       title: "Workplace Safety and Injury Prevention",
-      price: "350,000",
-      unit: "RWF / project",
+      price: "Price on request",
+      unit: "Quote for your site and team",
       items: [
         "Targeted assessment of up to two tasks",
         "Two 45-minute hands-on sessions",
@@ -175,8 +175,8 @@ export const occupationalHealth = {
       number: 3,
       tag: "Ongoing on-site care",
       title: "Corporate Wellness and Physiotherapy",
-      price: "625,000",
-      unit: "RWF / month",
+      price: "Price on request",
+      unit: "Quote for your site and team",
       items: [
         "Two on-site visits a month, up to 3 hours each",
         "Staff consultations on site",
@@ -190,8 +190,8 @@ export const occupationalHealth = {
       number: 4,
       tag: "High-risk sites",
       title: "Industrial and High-Risk Workplace Programme",
-      price: "600,000",
-      unit: "RWF / project",
+      price: "Price on request",
+      unit: "Quote for your site and team",
       items: [
         "Up to two job-task assessments",
         "Two 45-minute practical sessions",
@@ -206,8 +206,8 @@ export const occupationalHealth = {
       number: 5,
       tag: "Full-year programme",
       title: "Corporate Health Partnership",
-      price: "6,000,000",
-      unit: "RWF / year",
+      price: "Price on request",
+      unit: "Quote for your site and team",
       items: [
         "Needs assessment and annual plan",
         "One half-day site visit every month",
@@ -220,11 +220,10 @@ export const occupationalHealth = {
     },
   ] satisfies WorkplacePackage[],
   goodToKnow: [
-    "More than 25 staff? For Packages 1, 2 and 4, add 20% for every 10 extra people. Packages 3 and 5, or over 100 staff: we'll quote.",
+    "Packages are designed for one site and up to 25 staff. Larger teams and more sites: we'll tailor the quote.",
     "Injured staff referred from any package get priority appointments at our clinic.",
-    "Optional screening: individual staff screening from RWF 15,000 per person.",
+    "Optional individual staff screening.",
     "Payment: 50% to book, balance after the report.",
     "Pilot credit: the pilot fee counts towards any package booked within 30 days.",
-    "Prices are for Rwanda. For The Gambia, contact the Bakau clinic for a quote.",
   ],
 } as const;

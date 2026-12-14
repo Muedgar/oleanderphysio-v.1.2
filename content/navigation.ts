@@ -5,7 +5,7 @@ export const mainNavigation = [
   { label: "Occupational health", href: "/occupational-health/" },
   { label: "About", href: "/about/" },
   { label: "Our clinics", href: "/our-clinics/" },
-  { label: "Foundation", href: "/foundation/" },
+  { label: "Partner with us", href: "/foundation/" },
   { label: "Book", href: "/book/" },
 ] as const;
 
@@ -17,7 +17,7 @@ export const footerNavigation = [
       { label: "About", href: "/about/" },
       { label: "Our clinics", href: "/our-clinics/" },
       { label: "Videos", href: "/videos/" },
-      { label: "Oleander Foundation", href: "/foundation/" },
+      { label: "Partner with us", href: "/foundation/" },
       { label: "Book an appointment", href: "/book/" },
     ],
   },

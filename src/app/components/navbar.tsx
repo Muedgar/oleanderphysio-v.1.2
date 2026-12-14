@@ -65,6 +65,7 @@ export default function NavBar() {
                   className={cn(
                     "focus-ring whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                     active && "bg-secondary text-primary",
+                    item.href === "/foundation/" && "ml-1 border border-primary/40 text-primary hover:bg-primary hover:text-white",
                   )}
                 >
                   {item.label}

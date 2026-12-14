@@ -43,7 +43,7 @@ export function ImmersiveHero({
       <div className="absolute inset-0 -z-20 bg-[linear-gradient(100deg,rgba(10,51,64,0.95),rgba(10,51,64,0.8)_45%,rgba(5,126,145,0.35))]" />
       <DecoBars tone="dark" className="-z-10" />
 
-      <Container className="grid min-h-[78svh] items-end pb-14 pt-24 md:min-h-[82svh] md:pb-20">
+      <Container className="grid min-h-[78svh] items-end pb-28 pt-24 md:min-h-[82svh] md:pb-40">
         <div className="max-w-3xl">
           {eyebrow ? (
             <p className="editorial-eyebrow animate-rise text-clinic-aqua">{eyebrow}</p>

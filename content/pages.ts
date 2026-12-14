@@ -71,10 +71,10 @@ export const videosPage = {
 } as const;
 
 export const foundationPage = {
-  title: "Oleander",
-  titleLight: "Foundation",
+  title: "Partner",
+  titleLight: "with us",
   intro:
-    "Our community arm. We bring rehabilitation to children and adults living with physical and neurological conditions who face barriers to care.",
+    "Invest, donate, partner or volunteer. Through Oleander Physio Clinic and the Oleander Foundation, our community arm, you help bring rehabilitation to people who face barriers to care in The Gambia, Rwanda and beyond.",
   heroImage: "/images/community/school-talk-3.webp",
   heroImageAlt: "Oleander Physio Clinic physiotherapist speaking to pupils at a school in Rwanda",
   focus: [
@@ -93,7 +93,16 @@ export const foundationPage = {
   ],
   ways: [
     {
+      id: "invest",
+      short: "Help open new clinics across Africa.",
+      title: "Invest",
+      body: "We are growing country by country. Investors and development partners can help open new clinics, train physiotherapists and bring rehabilitation to more of Africa.",
+      cta: "Talk to us about investing",
+      subject: "Investing in Oleander Physio Clinic",
+    },
+    {
       id: "donate",
+      short: "Fund care for patients who cannot pay.",
       title: "Donate",
       body: "Fund therapy sessions, mobility aids and outreach for patients who cannot pay. Contact us and we will share how to give and how your gift is used.",
       cta: "Give to the Foundation",
@@ -101,6 +110,7 @@ export const foundationPage = {
     },
     {
       id: "partner",
+      short: "Work with us on referrals and outreach.",
       title: "Partner with us",
       body: "Hospitals, NGOs, schools, employers and sports organisations: work with us on referrals, outreach programmes and community projects.",
       cta: "Become a partner",
@@ -108,6 +118,7 @@ export const foundationPage = {
     },
     {
       id: "help",
+      short: "Physios, students and volunteers welcome.",
       title: "Help the clinic",
       body: "We welcome physiotherapists, students on placement, volunteers for outreach days, and people who can help with equipment, transport, design or IT.",
       cta: "Offer your help",
