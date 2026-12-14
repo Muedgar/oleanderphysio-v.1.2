@@ -1,49 +1,23 @@
 import { brandAssets } from "./assets";
-import { contactInfo, fullAddress } from "./contact";
+import { clinics } from "./clinics";
 
 export const siteConfig = {
   name: "Oleander Physio Clinic",
   legalName: "Oleander Physio Clinic",
-  alternateNames: [
-    "Oleander Physio",
-    "Oleander Physio Clinic Gambia",
-    "Oleander Physio Clinic Rwanda",
-  ],
+  alternateNames: ["Oleander Physio", "OPC"],
   tagline: "Your Path To Recovery",
   description:
-    "Oleander Physio Clinic is a Pan-African rehabilitation center advancing modern physiotherapy and movement care across Africa.",
-  locale: "en_GM",
+    "Physiotherapy and rehabilitation in Bakau, The Gambia and Masaka, Kigali, Rwanda. Sports, musculoskeletal, neurological and workplace care.",
+  locale: "en",
   siteUrl: "https://www.oleanderphysio.com",
   logo: brandAssets.logo,
   favicon: brandAssets.favicon,
   appleTouchIcon: brandAssets.appleTouchIcon,
-  contact: contactInfo,
-  address: fullAddress,
-  foundingLocation: "Bakau, The Gambia",
-  insuranceAccepted: ["Central Bank of The Gambia", "GamSwitch"],
-  locations: [
-    {
-      name: "Oleander Physio Clinic Gambia",
-      country: "The Gambia",
-      status: "Serving patients in Bakau",
-      address: fullAddress,
-      insuranceAccepted: ["Central Bank of The Gambia", "GamSwitch"],
-    },
-    {
-      name: "Oleander Physio Clinic Rwanda",
-      country: "Rwanda",
-      status: "Rehabilitation and physiotherapy services expanding soon",
-      address: "Rwanda location details coming soon",
-      insuranceAccepted: [],
-    },
-  ],
+  clinicsLine: "Clinics in Bakau, The Gambia and Masaka, Kigali, Rwanda.",
+  clinics,
   primaryCallToAction: {
-    label: "Start assessment",
-    href: "tel:+2207538791",
-  },
-  secondaryCallToAction: {
-    label: "Tell us what hurts",
-    href: "mailto:oleanderphysioclinic@gmail.com",
+    label: "Book an appointment",
+    href: "/book/",
   },
 } as const;
 

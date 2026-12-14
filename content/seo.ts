@@ -1,5 +1,6 @@
-import { promoImages } from "./assets";
-import { fullAddress } from "./contact";
+import { clinicImages, promoImages } from "./assets";
+import { activeSocialLinks, clinics } from "./clinics";
+import { conditions } from "./conditions";
 import { siteConfig } from "./site";
 
 export const defaultSeo = {
@@ -12,135 +13,148 @@ export const defaultSeo = {
     locale: siteConfig.locale,
     siteName: siteConfig.name,
     url: siteConfig.siteUrl,
-    image: `${siteConfig.siteUrl}${promoImages.servicesOverview}`,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: siteConfig.name,
-    description: siteConfig.description,
-    image: `${siteConfig.siteUrl}${promoImages.servicesOverview}`,
+    image: `${siteConfig.siteUrl}${clinicImages.hallwayOne}`,
   },
 } as const;
+
+export type PageSeo = {
+  title: string;
+  description: string;
+  path: string;
+  image: string;
+  imageAlt: string;
+};
 
 export const pageSeo = {
   home: {
-    title: "Oleander Physio Clinic | Pan-African Rehabilitation Care",
+    title: "Oleander Physio Clinic | Physiotherapy in The Gambia and Rwanda",
     description:
-      "Oleander Physio Clinic provides physiotherapy care for recovery, movement, and everyday wellbeing across its Gambia clinic and Rwanda expansion.",
+      "Physiotherapy and rehabilitation in Bakau, The Gambia and Masaka, Kigali, Rwanda. Sports, musculoskeletal, neurological and workplace care.",
     path: "/",
-  },
-  about: {
-    title: "About Oleander Physio Clinic",
-    description:
-      "Learn about Oleander Physio Clinic, a Pan-African rehabilitation center advancing modern physiotherapy and movement care across Africa.",
-    path: "/about/",
+    image: clinicImages.hallwayOne,
+    imageAlt: "Treatment area at Oleander Physio Clinic",
   },
   services: {
-    title: "Physiotherapy Services and Recovery Pathways",
+    title: "Physiotherapy Services",
     description:
-      "Explore sports, musculoskeletal, neurological, paediatric, geriatric, women's health, cardiorespiratory, workplace ergonomics, wellness, and fitness rehabilitation.",
+      "Sports, orthopaedic, neurological, paediatric, women's health, cardiorespiratory, geriatric and workplace physiotherapy at Oleander clinics in Kigali, Rwanda and Bakau, The Gambia.",
     path: "/services/",
+    image: promoImages.servicesOverview,
+    imageAlt: "Oleander Physio Clinic services overview",
   },
-  foundation: {
-    title: "Oleander Foundation",
+  about: {
+    title: "About Oleander",
     description:
-      "Oleander Foundation supports vulnerable communities across Africa through rehabilitation access, caregiver education, advocacy, and community-based care.",
-    path: "/foundation/",
+      "Oleander Physio Clinic began in Bakau, The Gambia in 2023 and opened in Masaka, Kigali, Rwanda in 2026. Two countries today. Across Africa tomorrow.",
+    path: "/about/",
+    image: clinicImages.hallwayTwo,
+    imageAlt: "Oleander Physio Clinic care environment",
   },
-  contact: {
-    title: "Contact Oleander Physio Clinic",
+  clinics: {
+    title: "Our Clinics in Kigali, Rwanda and Bakau, The Gambia",
     description:
-      "Contact Oleander Physio Clinic Gambia or ask about the Rwanda expansion, appointments, insurance, and physiotherapy assessment support.",
-    path: "/contact/",
+      "Addresses, phone numbers, opening hours and maps for Oleander physiotherapy clinics in Masaka, Kigali, Rwanda and Bakau, The Gambia.",
+    path: "/our-clinics/",
+    image: clinicImages.hallwayTwo,
+    imageAlt: "Oleander Physio Clinic care environment",
   },
-} as const;
+  book: {
+    title: "Book a Physiotherapy Appointment",
+    description:
+      "Book physiotherapy in Kigali, Rwanda or Bakau, The Gambia. Call or WhatsApp your nearest Oleander clinic.",
+    path: "/book/",
+    image: promoImages.appointment,
+    imageAlt: "Oleander Physio Clinic appointment poster",
+  },
+  conditions: {
+    title: "Common Problems We Treat",
+    description:
+      "Plain-language guides to low back pain, sciatica, knee injuries, sports injuries, stroke recovery and neck pain, and how physiotherapy helps.",
+    path: "/conditions/",
+    image: clinicImages.hallwayOne,
+    imageAlt: "Treatment area at Oleander Physio Clinic",
+  },
+} satisfies Record<string, PageSeo>;
+
+export const seoKeywords = [
+  "Oleander Physio Clinic",
+  "physiotherapy Kigali",
+  "physiotherapy Masaka",
+  "sports physiotherapy Rwanda",
+  "physiotherapy Rwanda",
+  "physiotherapy Bakau",
+  "physiotherapy The Gambia",
+  "sports physiotherapy Gambia",
+  "rehabilitation clinic Africa",
+];
 
 export const sitemapPages = [
-  {
-    path: pageSeo.home.path,
-    priority: 1,
-    changeFrequency: "monthly",
-  },
-  {
-    path: pageSeo.services.path,
-    priority: 0.9,
-    changeFrequency: "monthly",
-  },
-  {
-    path: pageSeo.contact.path,
-    priority: 0.85,
-    changeFrequency: "monthly",
-  },
-  {
-    path: pageSeo.about.path,
-    priority: 0.75,
-    changeFrequency: "yearly",
-  },
-  {
-    path: pageSeo.foundation.path,
-    priority: 0.65,
-    changeFrequency: "yearly",
-  },
+  { path: pageSeo.home.path, priority: 1, changeFrequency: "monthly" },
+  { path: pageSeo.book.path, priority: 0.95, changeFrequency: "monthly" },
+  { path: pageSeo.services.path, priority: 0.9, changeFrequency: "monthly" },
+  { path: pageSeo.clinics.path, priority: 0.9, changeFrequency: "monthly" },
+  { path: pageSeo.about.path, priority: 0.75, changeFrequency: "yearly" },
+  { path: pageSeo.conditions.path, priority: 0.7, changeFrequency: "yearly" },
+  ...conditions.map((condition) => ({
+    path: `/conditions/${condition.slug}/`,
+    priority: 0.7,
+    changeFrequency: "yearly" as const,
+  })),
 ] as const;
 
-export const localBusinessJsonLd = {
+const socialUrls = activeSocialLinks.map((link) => link.href);
+
+export const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": ["MedicalBusiness", "MedicalClinic"],
-  "@id": `${siteConfig.siteUrl}/#clinic`,
+  "@type": "MedicalOrganization",
+  "@id": `${siteConfig.siteUrl}/#organization`,
   name: siteConfig.name,
   alternateName: siteConfig.alternateNames,
-  legalName: siteConfig.legalName,
-  description: siteConfig.description,
   url: siteConfig.siteUrl,
   logo: `${siteConfig.siteUrl}${siteConfig.logo}`,
-  image: `${siteConfig.siteUrl}${promoImages.servicesOverview}`,
-  telephone: siteConfig.contact.appointmentPhone,
-  email: siteConfig.contact.email,
+  slogan: siteConfig.tagline,
+  description: siteConfig.description,
+  medicalSpecialty: "Physiotherapy",
+  areaServed: clinics.map((clinic) => clinic.country),
+  sameAs: socialUrls,
+  subOrganization: clinics.map((clinic) => ({
+    "@id": `${siteConfig.siteUrl}/our-clinics/#${clinic.id}`,
+  })),
+};
+
+export const clinicsJsonLd = clinics.map((clinic) => ({
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "@id": `${siteConfig.siteUrl}/our-clinics/#${clinic.id}`,
+  name: clinic.name,
+  url: `${siteConfig.siteUrl}/our-clinics/#${clinic.id}`,
+  image: `${siteConfig.siteUrl}${clinic.photo || siteConfig.logo}`,
+  logo: `${siteConfig.siteUrl}${siteConfig.logo}`,
+  telephone: clinic.receptionPhone,
+  email: clinic.email,
   address: {
     "@type": "PostalAddress",
-    streetAddress: [
-      siteConfig.contact.address.street,
-      siteConfig.contact.address.locality,
-      siteConfig.contact.address.building,
-    ].join(", "),
-    addressLocality: siteConfig.contact.address.area,
-    addressCountry: siteConfig.contact.address.country,
+    streetAddress: clinic.addressLines.slice(0, -1).join(", "),
+    addressLocality: clinic.addressLocality,
+    addressCountry: clinic.addressCountryCode,
   },
-  areaServed: ["The Gambia", "Rwanda", "Africa"],
+  hasMap: clinic.mapsUrl,
+  openingHours: clinic.openingHoursSpec,
   medicalSpecialty: "Physiotherapy",
-  slogan: siteConfig.tagline,
-  priceRange: "$$",
-  paymentAccepted: siteConfig.insuranceAccepted.join(", "),
-  knowsAbout: [
-    "Sports physiotherapy",
-    "Musculoskeletal rehabilitation",
-    "Neurological physiotherapy",
-    "Orthopedic physiotherapy",
-    "Women's health physiotherapy",
-    "Paediatric physiotherapy",
-    "Cardiorespiratory physiotherapy",
-    "Geriatric physiotherapy",
-    "Occupational health and ergonomics",
-    "Wellness and fitness conditioning",
-  ],
-  addressText: fullAddress,
-} as const;
+  parentOrganization: { "@id": `${siteConfig.siteUrl}/#organization` },
+  ...(clinic.insuranceAccepted.length
+    ? { paymentAccepted: clinic.insuranceAccepted.join(", ") }
+    : {}),
+  sameAs: socialUrls,
+}));
 
 export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${siteConfig.siteUrl}/#website`,
   name: siteConfig.name,
-  alternateName: siteConfig.alternateNames,
   url: siteConfig.siteUrl,
   description: siteConfig.description,
   inLanguage: "en",
-  publisher: {
-    "@type": "MedicalBusiness",
-    name: siteConfig.name,
-    logo: {
-      "@type": "ImageObject",
-      url: `${siteConfig.siteUrl}${siteConfig.logo}`,
-    },
-  },
-} as const;
+  publisher: { "@id": `${siteConfig.siteUrl}/#organization` },
+};

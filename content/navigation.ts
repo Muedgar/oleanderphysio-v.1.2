@@ -1,53 +1,37 @@
 export const mainNavigation = [
-  {
-    label: "Home",
-    href: "/",
-  },
-  {
-    label: "Clinic",
-    href: "/about/",
-  },
-  {
-    label: "Care",
-    href: "/services/",
-  },
-  {
-    label: "Community",
-    href: "/foundation/",
-  },
-  {
-    label: "Contact",
-    href: "/contact/",
-  },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services/" },
+  { label: "About", href: "/about/" },
+  { label: "Our clinics", href: "/our-clinics/" },
+  { label: "Book", href: "/book/" },
 ] as const;
 
 export const footerNavigation = [
   {
-    title: "Clinic",
+    title: "Oleander",
     links: [
-      { label: "Clinic", href: "/about/" },
-      { label: "Care", href: "/services/" },
-      { label: "Contact", href: "/contact/" },
+      { label: "Services", href: "/services/" },
+      { label: "About", href: "/about/" },
+      { label: "Our clinics", href: "/our-clinics/" },
+      { label: "Book an appointment", href: "/book/" },
     ],
   },
   {
-    title: "Care",
+    title: "Services",
     links: [
       { label: "Sports Physiotherapy", href: "/services/#sports-physiotherapy" },
-      {
-        label: "Neurological Physiotherapy",
-        href: "/services/#neurological-physiotherapy",
-      },
-      { label: "Women's Health", href: "/services/#womens-health-physiotherapy" },
-      { label: "Paediatric Physiotherapy", href: "/services/#pediatric-physiotherapy" },
+      { label: "Neurological Physiotherapy", href: "/services/#neurological-physiotherapy" },
+      { label: "Paediatric Physiotherapy", href: "/services/#paediatric-physiotherapy" },
+      { label: "For employers", href: "/services/#for-employers" },
     ],
   },
   {
-    title: "Contact",
+    title: "Common problems",
     links: [
-      { label: "Start assessment", href: "tel:+2207538791" },
-      { label: "Tell us what hurts", href: "mailto:oleanderphysioclinic@gmail.com" },
-      { label: "WhatsApp", href: "https://wa.me/2207538791" },
+      { label: "Low back pain", href: "/conditions/low-back-pain/" },
+      { label: "Sciatica", href: "/conditions/sciatica/" },
+      { label: "Knee injuries", href: "/conditions/knee-injuries/" },
+      { label: "Stroke recovery", href: "/conditions/stroke-recovery/" },
     ],
   },
 ] as const;
