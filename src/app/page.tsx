@@ -3,12 +3,11 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, HandHeart } from "lucide-react";
 
 import {
-  clinicImages,
   clinics,
   featuredTestimonial,
+  foundationPage,
   founderNote,
   homePage,
-  imageAltText,
   services,
 } from "../../content";
 import { videosIn } from "../../content/videos";
@@ -16,7 +15,8 @@ import { ClinicFeature } from "@/components/clinic/clinic-feature";
 import { QuickEnquiry } from "@/components/clinic/quick-enquiry";
 import { ImmersiveHero } from "@/components/layout/immersive-hero";
 import { Container } from "@/components/layout/container";
-import { DiamondImage } from "@/components/layout/diamond-image";
+import { DecoBars } from "@/components/layout/deco-bars";
+import { AfricaMap } from "@/components/story/africa-map";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { ServiceIcon } from "@/components/services/service-icon";
@@ -60,40 +60,76 @@ export default function Home() {
           icon: <CalendarDays aria-hidden="true" />,
         }}
         secondaryAction={{
-          label: "Find a clinic",
-          href: "#clinics",
+          label: "Partner with us",
+          href: "/foundation/",
           icon: <ArrowRight aria-hidden="true" />,
         }}
       />
 
-      {/* 1. Mission */}
-      <Section>
+      {/* 1. Mission card, with the map and counters */}
+      <section className="relative z-10 -mt-16 pb-16 md:-mt-24 md:pb-24">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
+          <div
+            className="relative isolate grid gap-10 overflow-hidden rounded-[2rem] bg-clinic-ink p-6 text-white shadow-soft md:grid-cols-[1.15fr_0.85fr] md:items-center md:p-12"
+            data-reveal="pop"
+          >
+            <DecoBars tone="dark" />
             <div>
-              <p className="editorial-eyebrow" data-reveal>
-                Our mission
+              <p className="editorial-eyebrow text-clinic-aqua">Our mission</p>
+              <p className="mt-4 text-4xl font-extrabold leading-[1.05] md:text-6xl">
+                Rehabilitation
+                <span className="block font-normal text-clinic-aqua">for All.</span>
               </p>
-              <p
-                className="mt-4 text-3xl font-extrabold leading-[1.15] text-foreground md:text-[2.6rem]"
-                data-reveal
-              >
-                {homePage.mission}{" "}
-                <span className="font-normal text-muted-foreground">{homePage.missionLight}</span>
-              </p>
-              <StatTiles className="mt-10 max-w-xl" />
+              <span className="title-bar bg-clinic-aqua" aria-hidden="true" />
+              <p className="mt-6 max-w-xl text-lg leading-8 text-white/85">{homePage.mission}</p>
+              <p className="mt-3 max-w-xl leading-7 text-white/65">{homePage.missionLight}</p>
+              <StatTiles inverse className="mt-8 max-w-lg" />
             </div>
-            <DiamondImage
-              src={clinicImages.treatmentSession}
-              alt={imageAltText.treatmentSession}
-              className="mx-auto hidden w-full max-w-md lg:block"
-            />
+            <div data-reveal="image" data-reveal-delay="0.15">
+              <AfricaMap inverse className="mx-auto w-full max-w-sm md:max-w-md" />
+            </div>
           </div>
+        </Container>
+      </section>
+
+      {/* Partner with us: up front for investors, donors, partners and helpers */}
+      <Section className="pt-0 md:pt-0">
+        <Container>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              eyebrow="Partner with us"
+              title="Help us bring rehabilitation"
+              titleLight="to more of Africa."
+            />
+            <Button asChild size="lg" data-reveal>
+              <Link href="/foundation/">
+                <HandHeart aria-hidden="true" />
+                Partner with us
+              </Link>
+            </Button>
+          </div>
+          <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {foundationPage.ways.map((way, index) => (
+              <li key={way.id} data-reveal="pop" data-reveal-delay={String(index * 0.08)}>
+                <Link
+                  href={`/foundation/#${way.id}`}
+                  className="focus-ring card-lift group flex h-full flex-col rounded-2xl border border-clinic-mint bg-clinic-ice p-5"
+                >
+                  <span className="text-lg font-extrabold text-foreground">{way.title}</span>
+                  <span className="mt-1 flex-1 text-sm leading-6 text-muted-foreground">{way.short}</span>
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
+                    Learn more
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Container>
       </Section>
 
       {/* Founder note */}
-      <Section className="pt-0 md:pt-0">
+      <Section tone="muted">
         <Container>
           <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-clinic-ink text-white md:grid-cols-[0.75fr_1.25fr]">
             <div className="relative aspect-[4/5] md:h-full md:min-h-[28rem]" data-reveal="image">
@@ -188,7 +224,7 @@ export default function Home() {
               {
                 href: "/occupational-health/",
                 title: "Occupational health and ergonomics",
-                body: "Fewer injuries, fewer sick days, safer work. Pilot from RWF 150,000 and five clear packages.",
+                body: "Fewer injuries, fewer sick days, safer work. Start with a pilot, then choose from five clear packages.",
               },
             ].map((item, index) => (
               <Link
@@ -265,32 +301,6 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* 5. Foundation */}
-      <Section>
-        <Container>
-          <div className="relative isolate overflow-hidden rounded-3xl bg-clinic-ice p-8 md:p-12" data-reveal>
-            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-              <div>
-                <p className="editorial-eyebrow">Oleander Foundation</p>
-                <h2 className="mt-3 text-3xl font-extrabold leading-tight md:text-4xl">
-                  Rehabilitation for all.
-                  <span className="title-light">Help us reach more people.</span>
-                </h2>
-                <p className="mt-4 max-w-2xl text-muted-foreground md:text-lg">
-                  Donors, partners and volunteers help us bring care to children and adults who
-                  could not reach it otherwise.
-                </p>
-              </div>
-              <Button asChild size="lg">
-                <Link href="/foundation/">
-                  <HandHeart aria-hidden="true" />
-                  Get involved
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </Section>
     </>
   );
 }

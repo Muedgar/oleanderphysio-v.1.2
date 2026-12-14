@@ -1,10 +1,9 @@
 import Image from "next/image";
-import { HandCoins, HandHeart, Handshake, Mail, Phone } from "lucide-react";
+import { HandCoins, HandHeart, Handshake, Mail, TrendingUp } from "lucide-react";
 
 import {
   communityActivities,
   foundationPage,
-  getClinic,
 } from "../../../content";
 import { getVideo } from "../../../content/videos";
 import { createPageMetadata } from "@/lib/seo";
@@ -14,18 +13,18 @@ import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { VideoCard } from "@/components/video/video-card";
 import { Button } from "@/components/ui/button";
+import { ContactBoth } from "@/components/clinic/contact-both";
 
 export const metadata = createPageMetadata("foundation");
 
 const wayIcons = {
+  invest: TrendingUp,
   donate: HandCoins,
   partner: Handshake,
   help: HandHeart,
 } as const;
 
 export default function Foundation() {
-  // Rwanda is Oleander's headquarters, so Foundation enquiries go there.
-  const hq = getClinic("rwanda");
 
   return (
     <>
@@ -94,7 +93,7 @@ export default function Foundation() {
             titleLight="more people."
             description="Every gift, partnership and pair of hands helps someone move again."
           />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {foundationPage.ways.map((way, index) => {
               const Icon = wayIcons[way.id];
               return (
@@ -114,7 +113,7 @@ export default function Foundation() {
                   </p>
                   <Button asChild className="mt-6 ring-offset-clinic-ink">
                     <a
-                      href={`mailto:${hq.email}?subject=${encodeURIComponent(way.subject)}`}
+                      href="#contact"
                     >
                       <Mail aria-hidden="true" />
                       {way.cta}
@@ -124,26 +123,12 @@ export default function Foundation() {
               );
             })}
           </div>
-          <p
-            className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-white/75"
-            data-reveal
-          >
-            <Phone className="size-4" aria-hidden="true" />
-            Prefer to talk? Call our management team on
-            <a
-              className="font-semibold text-white underline-offset-4 hover:underline"
-              href={hq.managementHref}
-            >
-              {hq.managementPhone}
-            </a>
-            or email
-            <a
-              className="font-semibold text-white underline-offset-4 hover:underline"
-              href={`mailto:${hq.email}`}
-            >
-              {hq.email}
-            </a>
-          </p>
+          <div id="contact" className="mt-12 scroll-mt-24">
+            <p className="text-lg font-bold" data-reveal>
+              Contact the Foundation in The Gambia or Rwanda
+            </p>
+            <ContactBoth inverse subject="Oleander Foundation" className="mt-5" />
+          </div>
         </Container>
       </section>
 

@@ -137,7 +137,7 @@ export default function Services() {
                               href="/occupational-health/"
                               className="inline-flex text-sm font-semibold text-primary hover:underline"
                             >
-                              Occupational health packages and prices for employers
+                              Occupational health packages for employers
                             </a>
                           ) : null}
                         </div>
@@ -164,7 +164,7 @@ export default function Services() {
               {
                 href: "/occupational-health/",
                 title: "Occupational health and ergonomics",
-                body: "Workplace assessments, staff training and corporate wellness. Pilot from RWF 150,000.",
+                body: "Workplace assessments, staff training and corporate wellness. Start with a pilot.",
               },
             ].map((item, index) => (
               <Link

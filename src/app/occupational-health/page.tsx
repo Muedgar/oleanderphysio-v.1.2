@@ -1,20 +1,18 @@
 import Image from "next/image";
-import { Check, Clock, Mail, Phone } from "lucide-react";
+import { Check, Clock } from "lucide-react";
 
-import { getClinic, occupationalHealth as oh } from "../../../content";
+import { occupationalHealth as oh } from "../../../content";
 import { createPageMetadata } from "@/lib/seo";
 import { Container } from "@/components/layout/container";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Button } from "@/components/ui/button";
+import { ContactBoth } from "@/components/clinic/contact-both";
 
 export const metadata = createPageMetadata("occupationalHealth");
 
 export default function OccupationalHealth() {
-  const hq = getClinic("rwanda");
-  const gambia = getClinic("gambia");
-  const mail = (subject: string) => `mailto:${hq.email}?subject=${encodeURIComponent(subject)}`;
 
   return (
     <>
@@ -56,7 +54,7 @@ export default function OccupationalHealth() {
               <span className="rounded-md bg-clinic-aqua px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-clinic-ink">
                 Pilot
               </span>
-              <p className="mt-3 text-4xl font-extrabold">{oh.pilot.price}</p>
+              <p className="mt-3 text-2xl font-extrabold md:text-3xl">{oh.pilot.price}</p>
               <p className="text-sm text-white/65">{oh.pilot.note}</p>
             </div>
             <div>
@@ -68,7 +66,7 @@ export default function OccupationalHealth() {
               <p className="mt-2 leading-7 text-white/80">{oh.pilot.body}</p>
             </div>
             <Button asChild size="lg" className="ring-offset-clinic-ink">
-              <a href={mail("Book a workplace pilot")}>Book a pilot</a>
+              <a href="#contact">Book a pilot</a>
             </Button>
           </div>
         </Container>
@@ -146,10 +144,12 @@ export default function OccupationalHealth() {
                     </span>
                     <h3 className="mt-3 text-xl font-bold leading-snug">{pkg.title}</h3>
                   </div>
-                  <p className="shrink-0 text-right">
-                    <span className="block text-2xl font-extrabold text-clinic-aqua md:text-3xl">{pkg.price}</span>
-                    <span className="text-xs text-white/65">{pkg.unit}</span>
-                  </p>
+                  <a
+                    href="#contact"
+                    className="shrink-0 rounded-full border border-clinic-aqua/40 px-3 py-1.5 text-xs font-bold text-clinic-aqua transition hover:bg-clinic-aqua hover:text-clinic-ink"
+                  >
+                    {pkg.price}
+                  </a>
                 </div>
                 <ul className={`mt-5 flex-1 grid gap-2 ${pkg.number === 5 ? "md:grid-cols-2" : ""}`}>
                   {pkg.items.map((item) => (
@@ -167,43 +167,29 @@ export default function OccupationalHealth() {
             ))}
           </div>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
-            <div data-reveal>
-              <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-primary">Good to know</h3>
-              <ul className="mt-4 space-y-2.5">
-                {oh.goodToKnow.map((line) => (
-                  <li key={line} className="flex gap-2.5 leading-7 text-muted-foreground">
-                    <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-2xl bg-clinic-ice p-6" data-reveal>
-              <p className="text-xl font-extrabold">Request a quote for your team</p>
-              <p className="mt-1 text-muted-foreground">Call or email us, we reply fast.</p>
-              <div className="mt-5 grid gap-2">
-                <Button asChild>
-                  <a href={mail("Workplace health quote")}>
-                    <Mail aria-hidden="true" />
-                    Email us for a quote
-                  </a>
-                </Button>
-                <Button asChild variant="outline">
-                  <a href={hq.managementHref}>
-                    <Phone aria-hidden="true" />
-                    Rwanda: {hq.managementPhone}
-                  </a>
-                </Button>
-                <Button asChild variant="outline">
-                  <a href={gambia.managementHref}>
-                    <Phone aria-hidden="true" />
-                    The Gambia: {gambia.managementPhone}
-                  </a>
-                </Button>
-              </div>
-            </div>
+          <div className="mt-10" data-reveal>
+            <h3 className="text-sm font-bold uppercase tracking-[0.2em] text-primary">Good to know</h3>
+            <ul className="mt-4 grid gap-x-8 gap-y-2.5 md:grid-cols-2">
+              {oh.goodToKnow.map((line) => (
+                <li key={line} className="flex gap-2.5 leading-7 text-muted-foreground">
+                  <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                  {line}
+                </li>
+              ))}
+            </ul>
           </div>
+        </Container>
+      </Section>
+
+      <Section id="contact" tone="muted" className="scroll-mt-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Request a quote"
+            title="Talk to the clinic"
+            titleLight="nearest your workplace."
+            description="Every package is available in The Gambia and Rwanda. Call, WhatsApp or email us, we reply fast."
+          />
+          <ContactBoth subject="Occupational health quote" className="mt-10" />
         </Container>
       </Section>
     </>

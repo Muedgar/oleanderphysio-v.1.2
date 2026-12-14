@@ -14,17 +14,17 @@ export const ourStory = {
     "Oleander Physio Clinic was founded by PT SIBO Erick, a physiotherapist with a vision for accessible rehabilitation across Africa.",
 } as const;
 
-// DRAFT founder note for PT SIBO Erick to approve or rewrite.
+// Founder note, in PT SIBO Erick's own words.
 export const founderNote = {
   heading: "A note from",
   headingLight: "our founder",
   paragraphs: [
-    "I started Oleander Physio Clinic to change how physiotherapy reaches people in Africa. Too many people live with pain, injury or disability simply because good rehabilitation is too far away or too expensive.",
-    "We began in Bakau, The Gambia, and opened in Masaka, Kigali. Our goal is rehabilitation for all: care that restores function and helps people return to the life they know. This is Africans coming together to solve an African problem, one clinic and one country at a time.",
-    "Thank you for trusting us with your recovery.",
+    "I founded Oleander Physio Clinic with a vision to make quality rehabilitation accessible to everyone across Africa. What began in Bakau, The Gambia, has grown to Masaka, Kigali, Rwanda, driven by one mission: Rehabilitation for All.",
+    "We believe Africans can come together to solve African healthcare challenges, restoring movement, independence and quality of life, one person and one country at a time.",
+    "Thank you for being part of our journey.",
   ],
   name: "PT SIBO Erick",
-  role: "Founder and managing director",
+  role: "Founder and Managing Director",
   photo: "/images/team/sibo-erick.webp",
 };
 

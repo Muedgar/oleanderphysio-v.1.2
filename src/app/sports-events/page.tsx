@@ -1,19 +1,18 @@
 import Image from "next/image";
-import { CheckCircle2, Gift, Mail, Phone, ShieldAlert } from "lucide-react";
+import { CheckCircle2, Gift, Mail, ShieldAlert } from "lucide-react";
 
-import { getClinic, sportsEvents } from "../../../content";
+import { sportsEvents } from "../../../content";
 import { createPageMetadata } from "@/lib/seo";
 import { Container } from "@/components/layout/container";
 import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Button } from "@/components/ui/button";
+import { ContactBoth } from "@/components/clinic/contact-both";
 
 export const metadata = createPageMetadata("sportsEvents");
 
 export default function SportsEvents() {
-  const hq = getClinic("rwanda");
-  const mail = (subject: string) => `mailto:${hq.email}?subject=${encodeURIComponent(subject)}`;
 
   return (
     <>
@@ -148,27 +147,19 @@ export default function SportsEvents() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  <Button asChild>
-                    <a href={mail("Event physiotherapy quote")}>
-                      <Mail aria-hidden="true" />
-                      Request a quote
-                    </a>
-                  </Button>
-                  <Button asChild variant="outline">
-                    <a href={hq.managementHref}>
-                      <Phone aria-hidden="true" />
-                      {hq.managementPhone}
-                    </a>
-                  </Button>
-                </div>
+                <Button asChild className="mt-6">
+                  <a href="#contact">
+                    <Mail aria-hidden="true" />
+                    Request a quote
+                  </a>
+                </Button>
               </div>
               <div className="rounded-2xl bg-primary p-6 text-white" data-reveal>
                 <Gift className="size-7" aria-hidden="true" />
                 <p className="mt-3 text-xl font-extrabold">{sportsEvents.freeSession.title}</p>
                 <p className="mt-2 leading-7 text-white/90">{sportsEvents.freeSession.body}</p>
                 <Button asChild variant="secondary" className="mt-5 bg-white text-primary ring-offset-primary hover:bg-clinic-mint">
-                  <a href={mail("Free injury-prevention session")}>Book the free session</a>
+                  <a href="#contact">Book the free session</a>
                 </Button>
               </div>
             </div>
@@ -176,6 +167,18 @@ export default function SportsEvents() {
           <p className="mt-12 max-w-3xl text-lg leading-8 text-foreground" data-reveal>
             {sportsEvents.experience}
           </p>
+        </Container>
+      </Section>
+
+      <Section id="contact" tone="muted" className="scroll-mt-20">
+        <Container>
+          <SectionHeading
+            eyebrow="Request a quote"
+            title="Plan your event"
+            titleLight="with the nearest clinic."
+            description="Event cover is available in The Gambia and Rwanda. Call, WhatsApp or email us."
+          />
+          <ContactBoth subject="Sports and event physiotherapy" className="mt-10" />
         </Container>
       </Section>
     </>
