@@ -1,5 +1,6 @@
 // Generated: pixel sizes of the site's images, used to frame each photo at its own shape.
 export const imageDims: Record<string, [number, number]> = {
+  "/images/clinic/gambia-cornerstone-front.webp": [1600, 1205],
   "/images/brand/oleander-logo-white.png": [774, 276],
   "/images/brand/oleander-logo.png": [774, 276],
   "/images/clinic/gambia-cornerstone.webp": [1600, 1205],

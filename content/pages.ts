@@ -48,8 +48,8 @@ export const aboutPage = {
   titleLight: "Oleander Physio Clinic",
   intro:
     "Our story, our values and the team behind your recovery, in The Gambia and Rwanda.",
-  heroImage: clinicImages.rwandaReception,
-  heroImageAlt: imageAltText.rwandaReception,
+  heroImage: "/images/clinic/gambia-cornerstone-front.webp",
+  heroImageAlt: "Oleander Physio Clinic at The Cornerstone Center in Bakau, The Gambia",
 } as const;
 
 export const clinicsPage = {
