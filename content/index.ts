@@ -9,3 +9,4 @@ export * from "./site";
 export * from "./story";
 export type { ClinicVideo, VideoCategory, VideoSource } from "./videos";
 export * from "./organisations";
+export * from "./image-dims";

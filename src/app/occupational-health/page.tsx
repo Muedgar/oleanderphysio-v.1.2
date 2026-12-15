@@ -1,4 +1,6 @@
 import Image from "next/image";
+
+import { imageAspect } from "../../../content";
 import { Check, Clock } from "lucide-react";
 
 import { occupationalHealth as oh } from "../../../content";
@@ -106,7 +108,7 @@ export default function OccupationalHealth() {
             <div className="grid grid-cols-2 gap-4">
               {oh.photos.map((photo, index) => (
                 <figure key={photo.src} data-reveal="image" data-reveal-delay={String(index * 0.1)}>
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-soft">
+                  <div className="relative overflow-hidden rounded-3xl shadow-soft" style={{ aspectRatio: String(imageAspect(photo.src)) }}>
                     <Image src={photo.src} alt={photo.caption} fill className="object-cover" sizes="(min-width: 1024px) 25vw, 50vw" />
                   </div>
                   <figcaption className="mt-2 text-sm italic text-muted-foreground">{photo.caption}</figcaption>

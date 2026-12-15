@@ -45,7 +45,7 @@ export default function NavBar() {
               src={brandAssets.logo}
               alt={imageAltText.logo}
               width={258}
-              height={90}
+              height={92}
               priority
               className="h-11 w-auto md:h-12"
             />

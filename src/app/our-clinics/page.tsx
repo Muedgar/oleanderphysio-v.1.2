@@ -11,7 +11,6 @@ import { PageHero } from "@/components/layout/page-hero";
 import { Section } from "@/components/layout/section";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { VideoCard } from "@/components/video/video-card";
-import { TeamGrid } from "@/components/story/team-grid";
 
 export const metadata = createPageMetadata("clinics");
 
@@ -29,21 +28,15 @@ export default function OurClinics() {
       />
       <Section className="py-12 md:py-16">
         <Container>
-          <div className="grid items-start gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {clinics.map((clinic, index) => (
               <div key={clinic.id} data-reveal data-reveal-delay={String(index * 0.1)}>
                 <ClinicCard clinic={clinic} />
               </div>
             ))}
           </div>
-          <div className="mt-16">
-            <SectionHeading eyebrow="Our team" title="Who you will" titleLight="meet." />
-            <div className="mt-8">
-              <TeamGrid />
-            </div>
-          </div>
           {tour ? (
-            <div className="mt-14 grid items-center gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+            <div className="mt-16 grid items-center gap-10 md:grid-cols-2">
               <SectionHeading
                 eyebrow="Video tour"
                 title="Inside our"

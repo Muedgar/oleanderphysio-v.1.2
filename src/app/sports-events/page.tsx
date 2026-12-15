@@ -1,4 +1,6 @@
 import Image from "next/image";
+
+import { imageAspect } from "../../../content";
 import { CheckCircle2, Gift, Mail, ShieldAlert } from "lucide-react";
 
 import { sportsEvents } from "../../../content";
@@ -55,10 +57,10 @@ export default function SportsEvents() {
       {/* Gallery */}
       <section className="pb-4">
         <Container>
-          <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
+          <div className="grid gap-4 md:grid-cols-2">
             {sportsEvents.gallery.map((photo, index) => (
               <figure key={photo.src} data-reveal="image" data-reveal-delay={String(index * 0.1)}>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-soft md:aspect-auto md:h-[26rem]">
+                <div className="relative overflow-hidden rounded-3xl shadow-soft" style={{ aspectRatio: String(imageAspect(photo.src)) }}>
                   <Image
                     src={photo.src}
                     alt={photo.alt}
