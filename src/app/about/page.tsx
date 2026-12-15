@@ -1,8 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, HeartPulse, ShieldCheck, Users } from "lucide-react";
 
 import {
   aboutPage,
+  founderNote,
   ourStory,
   publishedPatientStories,
   testimonials,
@@ -26,8 +28,6 @@ export const metadata = createPageMetadata("about");
 const valueIcons = [ShieldCheck, Users, HeartPulse] as const;
 
 export default function About() {
-  const tour = getVideo("clinic-tour-rwanda");
-
   return (
     <>
       <PageHero
@@ -45,7 +45,7 @@ export default function About() {
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <SectionHeading
-                eyebrow="Our story and vision"
+                eyebrow="Our story"
                 title="Two countries today."
                 titleLight="Across Africa tomorrow."
               />
@@ -71,32 +71,39 @@ export default function About() {
               <AfricaMap className="mx-auto w-full max-w-md" />
             </div>
           </div>
+
+          {/* Founder note, kept here in the story rather than on the home page */}
+          <figure
+            className="mt-14 grid items-center gap-6 rounded-3xl border border-clinic-mint bg-clinic-ice p-6 md:grid-cols-[auto_1fr] md:gap-10 md:p-10"
+            data-reveal
+          >
+            <div className="relative mx-auto size-32 overflow-hidden rounded-full border-4 border-white shadow-soft md:size-40">
+              <Image
+                src={founderNote.photo}
+                alt={`${founderNote.name}, ${founderNote.role}`}
+                fill
+                className="object-cover object-top"
+                sizes="10rem"
+              />
+            </div>
+            <div>
+              <p className="editorial-eyebrow">{founderNote.heading} {founderNote.headingLight}</p>
+              <blockquote className="mt-4 space-y-3 text-lg leading-8 text-foreground/85">
+                {founderNote.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </blockquote>
+              <figcaption className="mt-5">
+                <span className="block font-bold">{founderNote.name}</span>
+                <span className="block text-sm text-primary">{founderNote.role}</span>
+              </figcaption>
+            </div>
+          </figure>
         </Container>
       </Section>
 
-      {/* Inside Oleander */}
-      {tour ? (
-        <Section tone="muted">
-          <Container>
-            <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-              <div>
-                <SectionHeading
-                  eyebrow="Inside Oleander Physio Clinic"
-                  title="See where"
-                  titleLight="your recovery happens."
-                  description="Built for rehabilitation: treatment rooms, a rehab room with parallel bars and training stairs, and a dedicated paediatric room."
-                />
-              </div>
-              <div className="mx-auto w-full max-w-xs" data-reveal="image">
-                <VideoCard video={tour} showText={false} />
-              </div>
-            </div>
-          </Container>
-        </Section>
-      ) : null}
-
       {/* Values */}
-      <Section>
+      <Section tone="muted">
         <Container>
           <SectionHeading eyebrow="Our values" title="Move better, recover stronger," titleLight="live healthier." />
           <div className="mt-10 grid gap-4 md:grid-cols-3">
@@ -121,14 +128,13 @@ export default function About() {
         </Container>
       </Section>
 
-      {/* Team */}
-      <Section tone="muted">
+      {/* Team: shown only on this page */}
+      <Section>
         <Container>
           <SectionHeading
             eyebrow="Our team"
             title="The people behind"
             titleLight="your recovery."
-            description="Licensed physiotherapists supported by physiotherapy assistants, nurses and administrative staff."
           />
           <div className="mt-10">
             <TeamGrid />
@@ -138,7 +144,7 @@ export default function About() {
 
       {/* Patient stories */}
       {publishedPatientStories.length ? (
-        <Section>
+        <Section tone="muted">
           <Container>
             <SectionHeading eyebrow="Patient stories" title="Back to the life" titleLight="they know." />
             <div className="mt-10 grid gap-5 md:grid-cols-3">

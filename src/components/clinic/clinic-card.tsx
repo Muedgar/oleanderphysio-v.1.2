@@ -22,13 +22,13 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
       className="flex h-full scroll-mt-28 flex-col overflow-hidden rounded-2xl border border-clinic-mint bg-white shadow-sm"
       aria-labelledby={`${clinic.id}-title`}
     >
-      <div className="relative aspect-[4/3] bg-muted">
+      <div className="relative aspect-[16/10] bg-muted">
         {clinic.photo ? (
           <Image
             src={clinic.photo}
             alt={clinic.photoAlt}
             fill
-            className="editorial-image"
+            className="object-cover"
             sizes="(min-width: 768px) 50vw, 100vw"
           />
         ) : (
@@ -37,7 +37,7 @@ export function ClinicCard({ clinic }: { clinic: Clinic }) {
               src={brandAssets.logo}
               alt={clinic.photoAlt}
               width={258}
-              height={90}
+              height={92}
               className="h-20 w-auto"
             />
           </div>

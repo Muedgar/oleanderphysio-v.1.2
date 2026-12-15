@@ -1,6 +1,7 @@
 // Only Oleander's own photos are used on the site.
 export const brandAssets = {
   logo: "/images/brand/oleander-logo.png",
+  logoWhite: "/images/brand/oleander-logo-white.png",
   favicon: "/favicon.png",
   appleTouchIcon: "/apple-touch-icon.png",
 } as const;

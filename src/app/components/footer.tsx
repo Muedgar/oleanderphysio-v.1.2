@@ -20,14 +20,14 @@ export default function Footer() {
           <div>
             <Link
               href="/"
-              className="inline-flex rounded-md bg-white p-3"
+              className="focus-ring inline-flex rounded-md"
               aria-label={`${siteConfig.name} home`}
             >
               <Image
-                src={brandAssets.logo}
+                src={brandAssets.logoWhite}
                 alt={imageAltText.logo}
                 width={258}
-                height={90}
+                height={92}
                 className="h-14 w-auto"
               />
             </Link>

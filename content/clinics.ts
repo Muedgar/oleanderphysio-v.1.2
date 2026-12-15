@@ -116,8 +116,8 @@ export const clinics: Clinic[] = [
       "Free consultations for neighbours",
       "Physiotherapy health talks in the community and in schools",
     ],
-    photo: "/images/clinic/rwanda-sign.webp",
-    photoAlt: "Oleander Physio Clinic building and sign in Masaka, Kigali",
+    photo: "/images/clinic/rwanda-clinic-exterior.webp",
+    photoAlt: "Entrance of Oleander Physio Clinic in Masaka, Kigali",
     mapsUrl: "https://maps.google.com/maps?cid=1294217400945870437",
     mapEmbedUrl:
       "https://maps.google.com/maps?cid=1294217400945870437&output=embed",

@@ -26,8 +26,8 @@ export const servicesPage = {
   titleLight: "services",
   intro:
     "The same specialist care at each of our clinics. Start with what has changed in your body, then find the pathway closest to the support you need.",
-  heroImage: clinicImages.rwandaRehabRoom,
-  heroImageAlt: imageAltText.rwandaRehabRoom,
+  heroImage: "/images/clinic/treatment-hip-mobilisation.webp",
+  heroImageAlt: "Physiotherapist mobilising a patient's hip at Oleander Physio Clinic",
   groups: serviceGroups,
   services,
   employers: {
@@ -47,9 +47,9 @@ export const aboutPage = {
   title: "About",
   titleLight: "Oleander Physio Clinic",
   intro:
-    "A growing rehabilitation provider with clinics in The Gambia and Rwanda, and a goal to reach the places across Africa where care is needed most.",
-  heroImage: "/images/clinic/rwanda-clinic-exterior.webp",
-  heroImageAlt: "Oleander Physio Clinic building and entrance in Masaka, Kigali",
+    "Our story, our values and the team behind your recovery, in The Gambia and Rwanda.",
+  heroImage: clinicImages.rwandaReception,
+  heroImageAlt: imageAltText.rwandaReception,
 } as const;
 
 export const clinicsPage = {

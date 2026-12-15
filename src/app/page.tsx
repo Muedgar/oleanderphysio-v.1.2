@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, HandHeart } from "lucide-react";
 
@@ -6,7 +5,6 @@ import {
   clinics,
   featuredTestimonial,
   foundationPage,
-  founderNote,
   homePage,
   clinicalServices,
 } from "../../content";
@@ -116,38 +114,6 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* Founder note */}
-      <Section tone="muted">
-        <Container>
-          <div className="grid items-center gap-10 overflow-hidden rounded-3xl bg-clinic-ink text-white md:grid-cols-[0.75fr_1.25fr]">
-            <div className="relative aspect-[4/5] md:h-full md:min-h-[28rem]" data-reveal="image">
-              <Image
-                src={founderNote.photo}
-                alt={`${founderNote.name}, ${founderNote.role}`}
-                fill
-                className="object-cover object-top"
-                sizes="(min-width: 768px) 35vw, 100vw"
-              />
-            </div>
-            <div className="p-6 pb-10 md:p-10" data-reveal>
-              <p className="editorial-eyebrow text-clinic-aqua">Welcome</p>
-              <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">
-                {founderNote.heading}
-                <span className="title-light">{founderNote.headingLight}</span>
-              </h2>
-              <span className="title-bar bg-clinic-aqua" aria-hidden="true" />
-              <div className="mt-6 space-y-4 text-lg leading-8 text-white/85">
-                {founderNote.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-              <p className="mt-6 font-bold">{founderNote.name}</p>
-              <p className="text-sm text-clinic-aqua">{founderNote.role}</p>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
       {/* 2. What we treat */}
       <Section tone="muted">
         <Container>
@@ -184,9 +150,8 @@ export default function Home() {
         <Container>
           <SectionHeading
             eyebrow="Our clinics"
-            title="Two countries today."
-            titleLight="Across Africa tomorrow."
-            description="Call or WhatsApp the clinic nearest to you."
+            title="Find the clinic"
+            titleLight="nearest to you."
           />
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {clinics.map((clinic, index) => (

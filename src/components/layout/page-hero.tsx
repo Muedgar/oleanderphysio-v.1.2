@@ -14,7 +14,7 @@ type PageHeroProps = {
 };
 
 // Light, brochure-style page header: spaced eyebrow, two-tone title, teal bar,
-// and a photo in a rounded-diamond frame.
+// and the photo framed at its own shape.
 export function PageHero({
   eyebrow,
   title,
@@ -27,7 +27,7 @@ export function PageHero({
   return (
     <section className={cn("relative isolate overflow-hidden bg-clinic-mist", className)}>
       <DecoBars />
-      <Container className="grid items-center gap-6 py-14 md:grid-cols-[1.05fr_0.95fr] md:py-16">
+      <Container className="grid items-center gap-6 gap-y-10 py-14 md:grid-cols-2 md:gap-x-12 md:py-16">
         <div className="max-w-2xl">
           {eyebrow ? (
             <p className="editorial-eyebrow animate-rise">{eyebrow}</p>
@@ -52,7 +52,6 @@ export function PageHero({
             src={image}
             alt={imageAlt}
             priority
-            className="mx-auto w-full max-w-[22rem] md:max-w-[30rem]"
           />
         ) : null}
       </Container>
